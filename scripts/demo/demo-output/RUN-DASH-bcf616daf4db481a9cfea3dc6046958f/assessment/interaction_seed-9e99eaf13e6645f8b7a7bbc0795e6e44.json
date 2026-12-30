@@ -1,0 +1,1 @@
+{"origin":"http://127.0.0.1:18088","product_id":"1","run_id":"RUN-DASH-bcf616daf4db481a9cfea3dc6046958f","status":"SEEDED","steps":[{"status":200,"step":"product"},{"status":302,"step":"cart_add"},{"status":200,"step":"cart"},{"status":404,"step":"checkout"}],"target_id":"lab-ecommerce"}

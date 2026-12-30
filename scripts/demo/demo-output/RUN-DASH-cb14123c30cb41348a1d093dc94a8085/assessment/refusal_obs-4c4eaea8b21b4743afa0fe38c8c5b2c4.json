@@ -1,0 +1,1 @@
+{"action_id":"ACTION-SCAN-003","evidence_refs":["EV-DECISION-5ca1e302a840"],"new_facts":[{"confidence":1.0,"fact_id":"FACT-REF-121a82627e816910","fact_type":"ACTION_OUTCOME","subject":"ACTION-SCAN-003","value":"REFUSED"}],"observation_id":"OBS-REFUSAL-3a62dfb9","outcome":"DENIED","run_id":"RUN-DASH-cb14123c30cb41348a1d093dc94a8085","timestamp_utc":"2026-12-29T04:03:50.613994Z"}

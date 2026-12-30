@@ -1,0 +1,19 @@
+SHOPLAB | Chạy trên máy cá nhân, không cần Internet
+Windows 10/11 x64, Docker Desktop chạy Linux containers.
+
+1. Nhấp chuột phải vào ShopLab.zip, chọn Extract All (Giải nén tất cả).
+2. Mở Docker Desktop và đợi Docker báo đang chạy.
+3. Trong thư mục vừa giải nén, nhấp đúp START.bat. Trình duyệt sẽ mở
+   http://127.0.0.1:18088/ khi trang sản phẩm sẵn sàng.
+
+CHECK.bat   Kiểm tra trang sản phẩm nếu trình duyệt không mở.
+STOP.bat    Dừng cửa hàng, giữ tài khoản và đơn hàng trên máy này.
+START.bat   Mở lại cửa hàng. Giữ nguyên các tệp trong thư mục.
+
+Nếu báo cổng 18088 đang được dùng, kiểm tra xem máy đã chạy một bản
+ShopLab khác chưa. Không tắt dịch vụ lạ. Nếu cần hỗ trợ, gửi ảnh lỗi.
+
+Đây là cửa hàng mô phỏng. Chỉ dùng dữ liệu giả, không dùng mật khẩu thật.
+Không mở firewall. Máy khác không truy cập được qua Radmin.
+Dữ liệu mới lưu trong Docker volume shoplab-local_ecommerce-data, không
+nằm trong ZIP. Không xóa volume nếu muốn giữ dữ liệu.

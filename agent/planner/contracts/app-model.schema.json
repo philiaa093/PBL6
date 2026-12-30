@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pbl6.invalid/contracts/app-model.schema.json",
+  "title": "app-model",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "entities", "relations", "flows", "invariants", "unknowns"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "entities": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {"$ref": "#/$defs/entity"}
+    },
+    "relations": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {"$ref": "#/$defs/relation"}
+    },
+    "flows": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {"$ref": "#/$defs/flow"}
+    },
+    "invariants": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {"$ref": "#/$defs/invariant"}
+    },
+    "unknowns": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {"type": "string", "minLength": 1, "maxLength": 200}
+    }
+  },
+  "$defs": {
+    "evidence_ref": {"type": "string", "minLength": 1, "maxLength": 160},
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {"$ref": "#/$defs/evidence_ref"}
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entity_id", "name", "kind", "evidence_refs", "confidence"],
+      "properties": {
+        "entity_id": {"type": "string", "pattern": "^ENT-[A-Z]+-[a-z0-9._/-]{1,120}$"},
+        "name": {"type": "string", "minLength": 1, "maxLength": 160},
+        "kind": {
+          "type": "string",
+          "enum": ["ACCOUNT", "CART", "ORDER", "COUPON", "PAYMENT", "PRODUCT", "SESSION", "OTHER"]
+        },
+        "evidence_refs": {"$ref": "#/$defs/evidence_refs"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "kind", "evidence_refs", "confidence"],
+      "properties": {
+        "from": {"type": "string", "minLength": 1},
+        "to": {"type": "string", "minLength": 1},
+        "kind": {"type": "string", "enum": ["OWNS", "APPLIES_TO", "REQUIRES", "REFERENCES"]},
+        "evidence_refs": {"$ref": "#/$defs/evidence_refs"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "flow_step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["step", "endpoint", "evidence_refs"],
+      "properties": {
+        "step": {"type": "integer", "minimum": 1, "maximum": 128},
+        "endpoint": {"type": "string", "minLength": 1, "maxLength": 512},
+        "method": {"type": ["string", "null"], "enum": ["GET", "POST", null]},
+        "evidence_refs": {"$ref": "#/$defs/evidence_refs"}
+      }
+    },
+    "flow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["flow_id", "name", "steps", "invariants", "evidence_refs"],
+      "properties": {
+        "flow_id": {"type": "string", "pattern": "^FLOW-[A-Z0-9-]{1,60}$"},
+        "name": {"type": "string", "enum": ["AUTH", "BROWSE", "PURCHASE", "COUPON_APPLY", "PAYMENT"]},
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {"$ref": "#/$defs/flow_step"}
+        },
+        "invariants": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {"type": "string"}
+        },
+        "evidence_refs": {"$ref": "#/$defs/evidence_refs"}
+      }
+    },
+    "invariant_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {"type": "string", "enum": ["COMPARISON", "CORRELATION", "PRESENCE"]},
+        "left_fact_type": {"type": "string", "maxLength": 60},
+        "subject_value": {"type": ["string", "null"], "maxLength": 160},
+        "operator": {"type": "string", "enum": ["EQ", "NE", "LT", "LTE", "GT", "GTE", "AFFECTS"]},
+        "right_fact_type": {"type": ["string", "null"], "maxLength": 60},
+        "right_literal": {"type": ["number", "string", "null"]}
+      }
+    },
+    "invariant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["invariant_id", "statement", "check", "confidence", "evidence_refs", "unknowns"],
+      "properties": {
+        "invariant_id": {"type": "string", "pattern": "^INV-[A-Z0-9-]{1,60}$"},
+        "statement": {"type": "string", "minLength": 1, "maxLength": 512},
+        "check": {"$ref": "#/$defs/invariant_check"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence_refs": {"$ref": "#/$defs/evidence_refs"},
+        "unknowns": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {"type": "string", "minLength": 1, "maxLength": 200}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+# YAML | ShopLab | Docker Desktop Linux x64 | Python 3.12
+services:
+  lab-ecommerce:
+    image: shoplab-local-web:d921916db695
+    pull_policy: never
+    environment:
+      TARGET_ID: lab-ecommerce
+      PORT: "8080"
+    volumes: [ecommerce-data:/app/data]
+    networks: [lab]
+  gateway-ecommerce:
+    image: shoplab-local-gateway:ba04b81a3fe1
+    pull_policy: never
+    environment:
+      TARGET_HOST: lab-ecommerce
+      TARGET_PORT: "8080"
+      PORT: "8080"
+    depends_on: [lab-ecommerce]
+    ports: ["127.0.0.1:18088:8080"]
+    networks: [lab, ingress]
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import json, urllib.request
+          with urllib.request.urlopen("http://127.0.0.1:8080/health", timeout=2) as response:
+              assert json.load(response) == {"status": "ok", "target_id": "lab-ecommerce"}
+      interval: 10s
+      start_period: 10s
+      start_interval: 2s
+      timeout: 4s
+      retries: 3
+networks:
+  lab:
+    internal: true
+  ingress: {}
+volumes:
+  ecommerce-data: {}

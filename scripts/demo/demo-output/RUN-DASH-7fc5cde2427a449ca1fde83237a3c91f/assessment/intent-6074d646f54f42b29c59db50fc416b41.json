@@ -1,0 +1,1 @@
+{"action_id":"ACTION-RECON-002","approval_id":"APP-DASH-eebb51e95d3341aeb3066a40c1e1d01e","decision":"DISPATCH_PERMITTED","depth":0,"form_fields":[],"headers":{},"method":"GET","redirect_hops":0,"run_id":"RUN-DASH-7fc5cde2427a449ca1fde83237a3c91f","target_id":"lab-juice-shop","timestamp_utc":"2026-12-29T04:17:28.647670Z","url":"http://127.0.0.1:18089/api/Quantitys"}

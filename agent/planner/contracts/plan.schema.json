@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pbl6.invalid/contracts/plan.schema.json",
+  "title": "plan",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "string"},
+    "plan_id": {"type": "string"},
+    "objective_id": {"type": "string"},
+    "action_id": {"type": "string", "pattern": "^ACTION-[A-Z]+-[0-9]{3}$"},
+    "target_id": {"type": "string", "pattern": "^lab-[a-z0-9-]+$"},
+    "reason_code": {"type": "string"},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "hypothesis_id": {"type": "string"},
+    "resource_ref": {"type": "string"},
+    "parameter_name": {"type": "string"},
+    "arguments": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "view": {"type": "string", "enum": ["PAGE_POSTURE"]},
+        "probe_family": {
+          "type": "string",
+          "enum": ["baseline", "quote", "balance", "inert_tag_marker", "escaped_tag_marker", "traversal_probe", "allowlist_bypass", "cross_identity_read", "negative_boundary", "zero_boundary", "idempotency_first", "idempotency_duplicate", "tamper_boundary", "tamper_null"]
+        },
+        "method": {"type": "string", "enum": ["GET", "POST"]}
+      }
+    },
+    "source_observation_id": {"type": "string"},
+    "evidence_refs": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "plan_version": {"type": "integer", "minimum": 1},
+    "supersedes": {"type": ["string", "null"]},
+    "tool_assessment": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["action_id", "applicable"],
+        "properties": {
+          "action_id": {"type": "string", "pattern": "^ACTION-[A-Z]+-[0-9]{3}$"},
+          "applicable": {"type": "boolean"},
+          "reason_code": {"type": "string", "maxLength": 64},
+          "rationale": {"type": "string", "maxLength": 200}
+        }
+      }
+    },
+    "subgoals": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["subgoal_id", "statement"],
+        "properties": {
+          "subgoal_id": {"type": "string", "pattern": "^SG-[A-Za-z0-9-]{1,32}$"},
+          "statement": {"type": "string", "minLength": 1, "maxLength": 512},
+          "success_predicate": {"type": "string", "maxLength": 512},
+          "parent_subgoal_id": {"type": ["string", "null"]},
+          "status": {"type": "string",
+                     "enum": ["OPEN", "ACTIVE", "SATISFIED", "ABANDONED", "BLOCKED"]},
+          "abandon_reason": {"type": ["string", "null"], "maxLength": 128}
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step", "action_id"],
+        "properties": {
+          "step": {"type": "integer", "minimum": 1},
+          "action_id": {"type": "string"},
+          "linked_subgoal_id": {"type": "string"}
+        }
+      }
+    }
+  },
+  "required": ["objective_id", "action_id", "target_id", "reason_code", "confidence"]
+}

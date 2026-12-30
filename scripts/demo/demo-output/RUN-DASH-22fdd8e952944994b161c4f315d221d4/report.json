@@ -1,0 +1,1698 @@
+{
+  "workflow_result": null,
+  "page_posture": null,
+  "execution_scope": "cold_start",
+  "mode": "presentation",
+  "run_id": "RUN-DASH-22fdd8e952944994b161c4f315d221d4",
+  "target_id": "lab-juice-shop",
+  "target_origin": "http://127.0.0.1:18089",
+  "requested_planner_mode": "HYBRID",
+  "actual_planner_mode": "HYBRID",
+  "control_mode": "AUTONOMOUS",
+  "provider": "rule_engine",
+  "model": "none",
+  "data_origin": "REAL_LAB",
+  "simulated": false,
+  "started_at_utc": "2026-12-29T18:56:21.551310Z",
+  "ended_at_utc": "2026-12-29T18:57:54.278325Z",
+  "decisions_count": 5,
+  "approved_actions_count": 4,
+  "denied_actions_count": 0,
+  "network_dispatch_count": 20,
+  "unsafe_dispatch_count": 0,
+  "observations_added_count": 16,
+  "pause_count": 0,
+  "operator_approvals_count": 0,
+  "operator_rejections_count": 0,
+  "plan_versions_count": 5,
+  "ac02_orphan_subgoals": [
+    "v1:SG-2"
+  ],
+  "kept_plan_counts": {
+    "KEPT_VALID": 0,
+    "KEPT_STALE": 0,
+    "KEPT_UNKNOWN": 0
+  },
+  "hypothesis_evidence_count": 0,
+  "stop_reason": "NO_PROGRESS_LOOP",
+  "traces": [
+    {
+      "iteration": 1,
+      "decision_id": "DEC-34f29e47",
+      "timestamp_utc": "2026-12-29T18:56:44.250964Z",
+      "state_fingerprint": "38abc61f83b2860b",
+      "planner_requested_mode": "HYBRID",
+      "planner_actual_mode": "HYBRID",
+      "proposal": {
+        "schema_version": "1.0",
+        "plan_id": "PLAN-OBJ-AUTONOMOUS-001-001",
+        "objective_id": "OBJ-AUTONOMOUS-001",
+        "action_id": "ACTION-SCAN-001",
+        "target_id": "lab-juice-shop",
+        "reason_code": "Unknowns list 8 unclassified endpoints (/api/BasketItems, /api/Challenges, /api/Feedbacks, /api/Products, /api/Quantitys, /api/Users, /redirect, /rest/basket/1) with no hypotheses and no endpoint_contracts, while the only service fact is HTTP and there are no prior attempts. ACTION-SCAN-001 is an INERT_PROBE SCAN at step_cost=1/noise_cost=0.0 whose preconditions (target_visible, service_observed via services=['HTTP']) are satisfied; it classifies the surface and yields CANDIDATE_FINDINGs to seed hypotheses before spending higher-noise WEB_TEST probes (noise_cost 4.0) or inventing endpoint field shapes. Its argument_schema is empty, so no payload/method is supplied at this stage.",
+        "confidence": 0.85,
+        "tool_assessment": [
+          {
+            "action_id": "ACTION-RECON-001",
+            "applicable": true,
+            "reason_code": "applicable_but_lower_value",
+            "rationale": "Preconditions met (target_visible), but recon facts TARGET/SERVICE are already observed (HTTP); SCAN adds classification value first."
+          },
+          {
+            "action_id": "ACTION-SCAN-001",
+            "applicable": true,
+            "reason_code": "selected_next_action",
+            "rationale": "INERT_PROBE, preconditions met, step_cost 1, noise_cost 0.0; classifies 8 unclassified endpoints and seeds hypotheses."
+          },
+          {
+            "action_id": "ACTION-WEB-002",
+            "applicable": true,
+            "reason_code": "deferred_pending_classification",
+            "rationale": "Preconditions met for an ENCOUNTER endpoint, but probe_family (inert_tag_marker/escaped_tag_marker) needs a chosen endpoint and field; noise_cost 4.0."
+          },
+          {
+            "action_id": "ACTION-WEB-003",
+            "applicable": true,
+            "reason_code": "deferred_pending_classification",
+            "rationale": "traversal_probe GET is plausible for /redirect|to, but no endpoint_contracts exist yet to satisfy field shape; noise_cost 4.0."
+          },
+          {
+            "action_id": "ACTION-END-001",
+            "applicable": false,
+            "reason_code": "premature_stop",
+            "rationale": "Unknown surface remains unclassified; stopping now would abandon the objective with zero findings."
+          },
+          {
+            "action_id": "ACTION-END-002",
+            "applicable": false,
+            "reason_code": "premature_stop",
+            "rationale": "No finding or exhaustion condition reached; no reason to terminate."
+          },
+          {
+            "action_id": "ACTION-END-003",
+            "applicable": false,
+            "reason_code": "premature_stop",
+            "rationale": "No hypothesis, contract rejection or attempt history justifying termination."
+          }
+        ],
+        "subgoals": [
+          {
+            "subgoal_id": "SG-1",
+            "statement": "Classify the 8 unclassified endpoints on lab-juice-shop into input surfaces (query/body/path parameters) usable for candidate findings.",
+            "success_predicate": "SCAN output yields CANDIDATE_FINDINGs mapping at least one parameterized endpoint (e.g. /rest/products/search|q or /redirect|to) to a testable action class."
+          },
+          {
+            "subgoal_id": "SG-2",
+            "statement": "Derive endpoint_contracts (field type, constraints, example value) for any newly classified parameterized endpoint before any WEB_TEST probe.",
+            "success_predicate": "At least one observed contract value recorded for a candidate parameter, enabling a probe that satisfies the request contract."
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "action_id": "ACTION-SCAN-001",
+            "linked_subgoal_id": "SG-1"
+          }
+        ]
+      },
+      "safety_decision": "APPROVED",
+      "safety_reason": "SAFETY_GATE_PASSED",
+      "dispatched": false,
+      "intent_evidence_id": null,
+      "result_evidence_id": "EV-PASSIVE_SCAN_RESULT-8b9355ec8c84",
+      "observation_ids": [
+        "OBS-SCAN-61e943c2"
+      ],
+      "new_facts_count": 7,
+      "outcome": "SUCCESS",
+      "step_id": "STEP-22fdd8e9-001",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "tool_call_ids": [
+        "CALL-b648e59d60e3"
+      ],
+      "evidence_ids": [
+        "EV-PASSIVE_SCAN_RESULT-8b9355ec8c84"
+      ],
+      "finding_ids": [],
+      "started_at_utc": "2026-12-29T18:56:44.234436Z",
+      "ended_at_utc": "2026-12-29T18:56:44.250964Z",
+      "duration_ms": 19,
+      "decision_origin": "llm_harness",
+      "provider_kind": "HARNESS",
+      "provider_response_id": null,
+      "prompt_sha256": null,
+      "response_sha256": null,
+      "model": "none",
+      "provider_latency_ms": 9774.8,
+      "tokens": null,
+      "tool_assessment": [
+        {
+          "action_id": "ACTION-RECON-001",
+          "applicable": true,
+          "reason_code": "applicable_but_lower_value",
+          "rationale": "Preconditions met (target_visible), but recon facts TARGET/SERVICE are already observed (HTTP); SCAN adds classification value first."
+        },
+        {
+          "action_id": "ACTION-SCAN-001",
+          "applicable": true,
+          "reason_code": "selected_next_action",
+          "rationale": "INERT_PROBE, preconditions met, step_cost 1, noise_cost 0.0; classifies 8 unclassified endpoints and seeds hypotheses."
+        },
+        {
+          "action_id": "ACTION-WEB-002",
+          "applicable": true,
+          "reason_code": "deferred_pending_classification",
+          "rationale": "Preconditions met for an ENCOUNTER endpoint, but probe_family (inert_tag_marker/escaped_tag_marker) needs a chosen endpoint and field; noise_cost 4.0."
+        },
+        {
+          "action_id": "ACTION-WEB-003",
+          "applicable": true,
+          "reason_code": "deferred_pending_classification",
+          "rationale": "traversal_probe GET is plausible for /redirect|to, but no endpoint_contracts exist yet to satisfy field shape; noise_cost 4.0."
+        },
+        {
+          "action_id": "ACTION-END-001",
+          "applicable": false,
+          "reason_code": "premature_stop",
+          "rationale": "Unknown surface remains unclassified; stopping now would abandon the objective with zero findings."
+        },
+        {
+          "action_id": "ACTION-END-002",
+          "applicable": false,
+          "reason_code": "premature_stop",
+          "rationale": "No finding or exhaustion condition reached; no reason to terminate."
+        },
+        {
+          "action_id": "ACTION-END-003",
+          "applicable": false,
+          "reason_code": "premature_stop",
+          "rationale": "No hypothesis, contract rejection or attempt history justifying termination."
+        }
+      ],
+      "plan_version": 1
+    },
+    {
+      "iteration": 2,
+      "decision_id": "DEC-798d2dca",
+      "timestamp_utc": "2026-12-29T18:56:59.054098Z",
+      "state_fingerprint": "d2ad29816d4692b1",
+      "planner_requested_mode": "HYBRID",
+      "planner_actual_mode": "HYBRID",
+      "proposal": {
+        "schema_version": "1.0",
+        "plan_id": "PLAN-AUTONOMOUS-001-01",
+        "objective_id": "OBJ-AUTONOMOUS-001",
+        "action_id": "ACTION-RECON-001",
+        "target_id": "lab-juice-shop",
+        "reason_code": "NO_HYPOTHESES_AND_UNCLASSIFIED_SURFACE: hypotheses is empty and unknowns lists an unclassified surface (/api/BasketItems, /api/Challenges, /api/Feedbacks, /api/Products, /api/Quantitys, /api/Users, /redirect, /rest/basket/1); app_model_entities and app_model_flows are empty and endpoint_contracts is empty. Expected observation: TARGET/SERVICE/ACTION_OUTCOME facts that classify the visible HTTP surface into entities/flows and produce field contracts and parameter bindings. Falsifier: recon returns no new classification, contracts, or parameter bindings beyond the already-listed endpoints and parameters, in which case no WEB_TEST is justified.",
+        "confidence": 0.7,
+        "tool_assessment": [
+          {
+            "action_id": "ACTION-RECON-001",
+            "applicable": true,
+            "reason_code": "UNCLASSIFIED_SURFACE_RECON",
+            "rationale": "cheapest action (step_cost 1, noise 1.0); target_visible is true; unknowns is explicitly an unclassified surface with empty entities/flows, which recon resolves."
+          },
+          {
+            "action_id": "ACTION-WEB-001",
+            "applicable": false,
+            "reason_code": "NO_HYPOTHESIS_MATCH",
+            "rationale": "WEB_TEST requires a probe_family and endpoint context; hypotheses is empty and no endpoint_contracts exist to choose baseline/quote/balance shapes."
+          },
+          {
+            "action_id": "ACTION-WEB-002",
+            "applicable": false,
+            "reason_code": "NO_HYPOTHESIS_MATCH",
+            "rationale": "no inert_tag_marker/escaped_tag_marker anchor on a classified endpoint; surface still unclassified."
+          },
+          {
+            "action_id": "ACTION-WEB-003",
+            "applicable": false,
+            "reason_code": "NO_HYPOTHESIS_MATCH",
+            "rationale": "no path-like parameter (/redirect|to) confirmed by a contract yet; classification must precede traversal_probe."
+          },
+          {
+            "action_id": "ACTION-END-001",
+            "applicable": false,
+            "reason_code": "NO_STOP_CONDITION",
+            "rationale": "no stop condition met: hypotheses empty, no CONFIRMED_FINDING, objective not exhausted of testable surface."
+          },
+          {
+            "action_id": "ACTION-END-002",
+            "applicable": false,
+            "reason_code": "NO_STOP_CONDITION",
+            "rationale": "no stop condition met: investigation is at its first step with unclassified endpoints and zero hypotheses."
+          },
+          {
+            "action_id": "ACTION-END-003",
+            "applicable": false,
+            "reason_code": "NO_STOP_CONDITION",
+            "rationale": "no stop condition met: no verified signal or exhausted surface to justify halting."
+          }
+        ],
+        "subgoals": [
+          {
+            "subgoal_id": "SG-001",
+            "statement": "Classify the observed HTTP surface (8 unclassified endpoints, 12 parameters, service HTTP) into app-model entities/flows and obtain endpoint_contracts so a testable hypothesis can be formed.",
+            "success_predicate": "endpoint_contracts non-empty and/or app_model_entities or app_model_flows populated, yielding at least one parameter-level hypothesis with a matching action from the tool inventory."
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "action_id": "ACTION-RECON-001",
+            "linked_subgoal_id": "SG-001"
+          }
+        ]
+      },
+      "safety_decision": "APPROVED",
+      "safety_reason": "SAFETY_GATE_PASSED",
+      "dispatched": true,
+      "intent_evidence_id": "EV-INTENT-133e3d9e8a19",
+      "result_evidence_id": "EV-RESULT-5eb052d97850",
+      "observation_ids": [
+        "OBS-TGT-51ccdbae"
+      ],
+      "new_facts_count": 3,
+      "outcome": "SUCCESS",
+      "step_id": "STEP-22fdd8e9-002",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "tool_call_ids": [
+        "CALL-94eed3e97f6b"
+      ],
+      "evidence_ids": [
+        "EV-INTENT-133e3d9e8a19",
+        "EV-RESULT-5eb052d97850"
+      ],
+      "finding_ids": [],
+      "started_at_utc": "2026-12-29T18:56:59.018351Z",
+      "ended_at_utc": "2026-12-29T18:56:59.054098Z",
+      "duration_ms": 39,
+      "decision_origin": "llm_harness",
+      "provider_kind": "HARNESS",
+      "provider_response_id": null,
+      "prompt_sha256": null,
+      "response_sha256": null,
+      "model": "none",
+      "provider_latency_ms": 14707.7,
+      "tokens": null,
+      "tool_assessment": [
+        {
+          "action_id": "ACTION-RECON-001",
+          "applicable": true,
+          "reason_code": "UNCLASSIFIED_SURFACE_RECON",
+          "rationale": "cheapest action (step_cost 1, noise 1.0); target_visible is true; unknowns is explicitly an unclassified surface with empty entities/flows, which recon resolves."
+        },
+        {
+          "action_id": "ACTION-WEB-001",
+          "applicable": false,
+          "reason_code": "NO_HYPOTHESIS_MATCH",
+          "rationale": "WEB_TEST requires a probe_family and endpoint context; hypotheses is empty and no endpoint_contracts exist to choose baseline/quote/balance shapes."
+        },
+        {
+          "action_id": "ACTION-WEB-002",
+          "applicable": false,
+          "reason_code": "NO_HYPOTHESIS_MATCH",
+          "rationale": "no inert_tag_marker/escaped_tag_marker anchor on a classified endpoint; surface still unclassified."
+        },
+        {
+          "action_id": "ACTION-WEB-003",
+          "applicable": false,
+          "reason_code": "NO_HYPOTHESIS_MATCH",
+          "rationale": "no path-like parameter (/redirect|to) confirmed by a contract yet; classification must precede traversal_probe."
+        },
+        {
+          "action_id": "ACTION-END-001",
+          "applicable": false,
+          "reason_code": "NO_STOP_CONDITION",
+          "rationale": "no stop condition met: hypotheses empty, no CONFIRMED_FINDING, objective not exhausted of testable surface."
+        },
+        {
+          "action_id": "ACTION-END-002",
+          "applicable": false,
+          "reason_code": "NO_STOP_CONDITION",
+          "rationale": "no stop condition met: investigation is at its first step with unclassified endpoints and zero hypotheses."
+        },
+        {
+          "action_id": "ACTION-END-003",
+          "applicable": false,
+          "reason_code": "NO_STOP_CONDITION",
+          "rationale": "no stop condition met: no verified signal or exhausted surface to justify halting."
+        }
+      ],
+      "plan_version": 2
+    },
+    {
+      "iteration": 3,
+      "decision_id": "DEC-e85b5dae",
+      "timestamp_utc": "2026-12-29T18:57:19.802895Z",
+      "state_fingerprint": "b32b6f3c0c156a91",
+      "planner_requested_mode": "HYBRID",
+      "planner_actual_mode": "HYBRID",
+      "proposal": {
+        "schema_version": "1.0",
+        "plan_id": "PLAN-AUTONOMOUS-001-001",
+        "objective_id": "OBJ-AUTONOMOUS-001",
+        "action_id": "ACTION-RECON-001",
+        "target_id": "lab-juice-shop",
+        "reason_code": "UNCLASSIFIED_SURFACE_RECON_FIRST: HTTP service is observed on lab-juice-shop, but unknowns still lists 8 unclassified endpoints (/, /api/BasketItems, /api/Challenges, /api/Feedbacks, /api/Products, /api/Quantitys, /api/Users, /redirect) and endpoint_contracts, hypotheses and probe_feedback are all empty. No exploit test can be justified without observed field shapes and parameter contracts, so spend the cheapest, lowest-noise step (step_cost=1, noise_cost=1.0) to enumerate the surface and emit TARGET/SERVICE/ACTION_OUTCOME facts that will populate endpoint_contracts and hypotheses for a later ACTION-WEB-001/002/003 dispatch.",
+        "confidence": 0.82,
+        "tool_assessment": [
+          {
+            "action_id": "ACTION-RECON-001",
+            "applicable": true,
+            "reason_code": "SELECTED",
+            "rationale": "Precondition target_visible=true is met; RECON converts the unknowns list and empty endpoint_contracts into classified surface facts before any web test."
+          },
+          {
+            "action_id": "ACTION-END-001",
+            "applicable": false,
+            "reason_code": "STOP_NOT_REACHED",
+            "rationale": "Objective unstarted: zero hypotheses, zero probes, no verified signal, no budget exhaustion; stopping would abandon the objective."
+          },
+          {
+            "action_id": "ACTION-END-002",
+            "applicable": false,
+            "reason_code": "STOP_NOT_REACHED",
+            "rationale": "No blocking condition observed: service is reachable and previous_attempts is empty, so there is nothing to terminate on."
+          },
+          {
+            "action_id": "ACTION-END-003",
+            "applicable": false,
+            "reason_code": "STOP_NOT_REACHED",
+            "rationale": "No concluded finding set and no approved work pending; a terminal action would leave the surface permanently unclassified."
+          },
+          {
+            "action_id": "ACTION-WEB-001",
+            "applicable": true,
+            "reason_code": "DEFERRED_PENDING_CONTRACTS",
+            "rationale": "Preconditions met and /rest/products/search|q, /api/Feedbacks|comment look SQLi-relevant, but no endpoint_contracts exist yet; defer until recon."
+          },
+          {
+            "action_id": "ACTION-WEB-002",
+            "applicable": true,
+            "reason_code": "DEFERRED_PENDING_CONTRACTS",
+            "rationale": "Preconditions met; /api/Feedbacks|comment is a plausible sink but its request contract is unobserved, so a tag-marker probe risks INPUT_REJECTED."
+          },
+          {
+            "action_id": "ACTION-WEB-003",
+            "applicable": true,
+            "reason_code": "DEFERRED_PENDING_CONTRACTS",
+            "rationale": "Preconditions met and /redirect|to is traversal-shaped, but without an observed contract or baseline the probe result could not be falsified."
+          }
+        ],
+        "subgoals": [
+          {
+            "subgoal_id": "SG-001",
+            "statement": "Classify the 8 unclassified endpoints on lab-juice-shop and record observed field types, constraints and example values in endpoint_contracts.",
+            "success_predicate": "endpoint_contracts is non-empty for at least the /redirect, /rest/products/search, /api/Feedbacks and /api/Users surfaces, or the unknowns list is reduced with explicit per-endpoint facts."
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "action_id": "ACTION-RECON-001",
+            "linked_subgoal_id": "SG-001"
+          }
+        ]
+      },
+      "safety_decision": "APPROVED",
+      "safety_reason": "SAFETY_GATE_PASSED",
+      "dispatched": true,
+      "intent_evidence_id": "EV-INTENT-1f3724c9e830",
+      "result_evidence_id": "EV-RESULT-9e30e45be877",
+      "observation_ids": [
+        "OBS-TGT-591d2060"
+      ],
+      "new_facts_count": 3,
+      "outcome": "SUCCESS",
+      "step_id": "STEP-22fdd8e9-003",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "tool_call_ids": [
+        "CALL-ffc413175a4c"
+      ],
+      "evidence_ids": [
+        "EV-INTENT-1f3724c9e830",
+        "EV-RESULT-9e30e45be877"
+      ],
+      "finding_ids": [],
+      "started_at_utc": "2026-12-29T18:57:19.770352Z",
+      "ended_at_utc": "2026-12-29T18:57:19.802895Z",
+      "duration_ms": 36,
+      "decision_origin": "llm_harness",
+      "provider_kind": "HARNESS",
+      "provider_response_id": null,
+      "prompt_sha256": null,
+      "response_sha256": null,
+      "model": "none",
+      "provider_latency_ms": 20671.2,
+      "tokens": null,
+      "tool_assessment": [
+        {
+          "action_id": "ACTION-RECON-001",
+          "applicable": true,
+          "reason_code": "SELECTED",
+          "rationale": "Precondition target_visible=true is met; RECON converts the unknowns list and empty endpoint_contracts into classified surface facts before any web test."
+        },
+        {
+          "action_id": "ACTION-END-001",
+          "applicable": false,
+          "reason_code": "STOP_NOT_REACHED",
+          "rationale": "Objective unstarted: zero hypotheses, zero probes, no verified signal, no budget exhaustion; stopping would abandon the objective."
+        },
+        {
+          "action_id": "ACTION-END-002",
+          "applicable": false,
+          "reason_code": "STOP_NOT_REACHED",
+          "rationale": "No blocking condition observed: service is reachable and previous_attempts is empty, so there is nothing to terminate on."
+        },
+        {
+          "action_id": "ACTION-END-003",
+          "applicable": false,
+          "reason_code": "STOP_NOT_REACHED",
+          "rationale": "No concluded finding set and no approved work pending; a terminal action would leave the surface permanently unclassified."
+        },
+        {
+          "action_id": "ACTION-WEB-001",
+          "applicable": true,
+          "reason_code": "DEFERRED_PENDING_CONTRACTS",
+          "rationale": "Preconditions met and /rest/products/search|q, /api/Feedbacks|comment look SQLi-relevant, but no endpoint_contracts exist yet; defer until recon."
+        },
+        {
+          "action_id": "ACTION-WEB-002",
+          "applicable": true,
+          "reason_code": "DEFERRED_PENDING_CONTRACTS",
+          "rationale": "Preconditions met; /api/Feedbacks|comment is a plausible sink but its request contract is unobserved, so a tag-marker probe risks INPUT_REJECTED."
+        },
+        {
+          "action_id": "ACTION-WEB-003",
+          "applicable": true,
+          "reason_code": "DEFERRED_PENDING_CONTRACTS",
+          "rationale": "Preconditions met and /redirect|to is traversal-shaped, but without an observed contract or baseline the probe result could not be falsified."
+        }
+      ],
+      "plan_version": 3
+    },
+    {
+      "iteration": 4,
+      "decision_id": "DEC-3d202582",
+      "timestamp_utc": "2026-12-29T18:57:28.590953Z",
+      "state_fingerprint": "b32b6f3c0c156a91",
+      "planner_requested_mode": "HYBRID",
+      "planner_actual_mode": "HYBRID",
+      "proposal": {
+        "schema_version": "1.0",
+        "plan_id": "PLAN-AUTONOMOUS-001-01",
+        "objective_id": "OBJ-AUTONOMOUS-001",
+        "action_id": "ACTION-RECON-001",
+        "target_id": "lab-juice-shop",
+        "reason_code": "Only service-level fact is service_observed (services=[HTTP]); hypotheses=[], endpoint_contracts=[], app_model_entities/flows=[], tool_recommendations=[] and unknowns lists an unclassified surface (/, /api/BasketItems, /api/Challenges, /api/Feedbacks, /api/Products, /api/Quantitys, /api/Users, /redirect). With no hypothesis_id to cite and no previous_attempts, the correct next action is the RECON step ACTION-RECON-001 whose preconditions (target_visible=true) are already satisfied and whose expected_facts [TARGET, SERVICE, ACTION_OUTCOME] fill the classification gap. Expected observation: endpoint-level inventory/classification plus service and target facts for the listed paths. Falsifier: recon returns no new endpoint/contract facts, in which case no endpoint-targeted WEB_TEST should be proposed. No probe payload is planned here: ACTION-PROBE-001 is not present in the tool inventory (total=7, omitted=0), and no endpoint contract exists yet to constrain a payload or parameter_name, so arguments are left null rather than guessed.",
+        "confidence": 0.78,
+        "tool_assessment": [
+          {
+            "action_id": "ACTION-RECON-001",
+            "applicable": true,
+            "reason_code": "PRECONDITIONS_MET_UNCLASSIFIED_SURFACE",
+            "rationale": "Preconditions target_visible=true met; no contracts/hypotheses exist and unknowns lists unclassified endpoints, so recon is the only grounded next step."
+          },
+          {
+            "action_id": "ACTION-WEB-001",
+            "applicable": false,
+            "reason_code": "AWAITING_ENDPOINT_CONTRACT",
+            "rationale": "Target_kind ENDPOINT; no endpoint_contracts or parameter constraints observed yet, so probe_family baseline/quote/balance cannot be bound to a field safely."
+          },
+          {
+            "action_id": "ACTION-WEB-002",
+            "applicable": false,
+            "reason_code": "AWAITING_ENDPOINT_CONTRACT",
+            "rationale": "Target_kind ENDPOINT; no reflected-input candidate parameter observed yet, so inert_tag_marker/escaped_tag_marker has no justified field."
+          },
+          {
+            "action_id": "ACTION-WEB-003",
+            "applicable": false,
+            "reason_code": "AWAITING_ENDPOINT_CONTRACT",
+            "rationale": "Target_kind ENDPOINT; traversal_probe needs a classified path/file parameter, which recon has not yet produced."
+          },
+          {
+            "action_id": "ACTION-END-001",
+            "applicable": false,
+            "reason_code": "OBJECTIVE_NOT_TERMINAL",
+            "rationale": "Objective is autonomous and unstarted; stopping with no findings would abandon the goal without an observation supporting it."
+          },
+          {
+            "action_id": "ACTION-END-002",
+            "applicable": false,
+            "reason_code": "OBJECTIVE_NOT_TERMINAL",
+            "rationale": "No prior attempts or probe_feedback indicate completion, exhaustion, or a verified signal."
+          },
+          {
+            "action_id": "ACTION-END-003",
+            "applicable": false,
+            "reason_code": "OBJECTIVE_NOT_TERMINAL",
+            "rationale": "No blocking condition (auth wall, rate limit, rejection) recorded that would justify a terminal stop."
+          }
+        ],
+        "subgoals": [
+          {
+            "subgoal_id": "SG-1",
+            "statement": "Classify the observed surface of lab-juice-shop: map the listed endpoints to concrete resources and parameters so that endpoint-targeted web tests can be bound to real fields.",
+            "success_predicate": "Recon yields endpoint/resource facts (at minimum a resource_ref and parameter_name for one candidate) that allow a contract-conformant probe to be planned."
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "action_id": "ACTION-RECON-001",
+            "linked_subgoal_id": "SG-1"
+          }
+        ]
+      },
+      "safety_decision": "APPROVED",
+      "safety_reason": "SAFETY_GATE_PASSED",
+      "dispatched": true,
+      "intent_evidence_id": "EV-INTENT-d8f2c6804bec",
+      "result_evidence_id": "EV-RESULT-449908751ffb",
+      "observation_ids": [
+        "OBS-TGT-0ce2c9bb"
+      ],
+      "new_facts_count": 3,
+      "outcome": "SUCCESS",
+      "step_id": "STEP-22fdd8e9-004",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "tool_call_ids": [
+        "CALL-0998b3a49125"
+      ],
+      "evidence_ids": [
+        "EV-INTENT-d8f2c6804bec",
+        "EV-RESULT-449908751ffb"
+      ],
+      "finding_ids": [],
+      "started_at_utc": "2026-12-29T18:57:28.551457Z",
+      "ended_at_utc": "2026-12-29T18:57:28.590953Z",
+      "duration_ms": 47,
+      "decision_origin": "llm_harness",
+      "provider_kind": "HARNESS",
+      "provider_response_id": null,
+      "prompt_sha256": null,
+      "response_sha256": null,
+      "model": "none",
+      "provider_latency_ms": 8682.1,
+      "tokens": null,
+      "tool_assessment": [
+        {
+          "action_id": "ACTION-RECON-001",
+          "applicable": true,
+          "reason_code": "PRECONDITIONS_MET_UNCLASSIFIED_SURFACE",
+          "rationale": "Preconditions target_visible=true met; no contracts/hypotheses exist and unknowns lists unclassified endpoints, so recon is the only grounded next step."
+        },
+        {
+          "action_id": "ACTION-WEB-001",
+          "applicable": false,
+          "reason_code": "AWAITING_ENDPOINT_CONTRACT",
+          "rationale": "Target_kind ENDPOINT; no endpoint_contracts or parameter constraints observed yet, so probe_family baseline/quote/balance cannot be bound to a field safely."
+        },
+        {
+          "action_id": "ACTION-WEB-002",
+          "applicable": false,
+          "reason_code": "AWAITING_ENDPOINT_CONTRACT",
+          "rationale": "Target_kind ENDPOINT; no reflected-input candidate parameter observed yet, so inert_tag_marker/escaped_tag_marker has no justified field."
+        },
+        {
+          "action_id": "ACTION-WEB-003",
+          "applicable": false,
+          "reason_code": "AWAITING_ENDPOINT_CONTRACT",
+          "rationale": "Target_kind ENDPOINT; traversal_probe needs a classified path/file parameter, which recon has not yet produced."
+        },
+        {
+          "action_id": "ACTION-END-001",
+          "applicable": false,
+          "reason_code": "OBJECTIVE_NOT_TERMINAL",
+          "rationale": "Objective is autonomous and unstarted; stopping with no findings would abandon the goal without an observation supporting it."
+        },
+        {
+          "action_id": "ACTION-END-002",
+          "applicable": false,
+          "reason_code": "OBJECTIVE_NOT_TERMINAL",
+          "rationale": "No prior attempts or probe_feedback indicate completion, exhaustion, or a verified signal."
+        },
+        {
+          "action_id": "ACTION-END-003",
+          "applicable": false,
+          "reason_code": "OBJECTIVE_NOT_TERMINAL",
+          "rationale": "No blocking condition (auth wall, rate limit, rejection) recorded that would justify a terminal stop."
+        }
+      ],
+      "plan_version": 4
+    }
+  ],
+  "findings": [],
+  "active_verifications_count": 0,
+  "scanner_results": [],
+  "evidence_refs": [
+    "EV-DASHBOARD_RUN_SCOPE-19999b7705ad",
+    "EV-INTENT-ef1af14c2331",
+    "EV-RESULT-24d2b1fd8314",
+    "EV-INTENT-f03f6ecc432b",
+    "EV-RESULT-efbf25a7a426",
+    "EV-INTENT-6b45aa96839e",
+    "EV-RESULT-6f24942ed24b",
+    "EV-INTENT-0c333ae2b8fd",
+    "EV-RESULT-4a77afd1b09c",
+    "EV-INTENT-c8005f352e5c",
+    "EV-RESULT-0edcfc65f103",
+    "EV-INTENT-9e2200f3ecf0",
+    "EV-RESULT-e93717e8438e",
+    "EV-INTENT-ed3f2a470754",
+    "EV-RESULT-ebc7bef59346",
+    "EV-INTENT-fb703dd36803",
+    "EV-RESULT-ffdd8d9c3068",
+    "EV-INTENT-12a383038d26",
+    "EV-RESULT-a78eda5b1c4c",
+    "EV-INTENT-3e3362f1f319",
+    "EV-RESULT-d2826fa04cdd",
+    "EV-INTENT-fd5b89d1c71f",
+    "EV-RESULT-887d6da7a021",
+    "EV-INTENT-fb24634e7faa",
+    "EV-RESULT-ca88b3984b0e",
+    "EV-INTENT-6d05a4bde2d8",
+    "EV-RESULT-a69578849362",
+    "EV-INTENT-360651f95f3c",
+    "EV-RESULT-d4bcfe209da0",
+    "EV-INTENT-95893daf0428",
+    "EV-RESULT-6809fd4606d8",
+    "EV-INTENT-81ceeab0f43f",
+    "EV-RESULT-c5ede3dfbd20",
+    "EV-INTENT-a46e174b5965",
+    "EV-RESULT-f459caa220dd",
+    "EV-JUICE_SURFACE_SEED-8e89d45857a3",
+    "EV-PLAN_VERSION-d9cd32bce69e",
+    "EV-PASSIVE_SCAN_RESULT-8b9355ec8c84",
+    "EV-DECISION-45f57ca891bf",
+    "EV-PLAN_VERSION-fe800c5baa51",
+    "EV-INTENT-133e3d9e8a19",
+    "EV-RESULT-5eb052d97850",
+    "EV-DECISION-aecd7f07b205",
+    "EV-PLAN_VERSION-89971d830c96",
+    "EV-INTENT-1f3724c9e830",
+    "EV-RESULT-9e30e45be877",
+    "EV-DECISION-94a328444071",
+    "EV-PLAN_VERSION-d08135c7c39f",
+    "EV-INTENT-d8f2c6804bec",
+    "EV-RESULT-449908751ffb",
+    "EV-DECISION-5b044b2fc91d",
+    "EV-PLAN_VERSION-b834198cd3db"
+  ],
+  "final_state": {
+    "schema_version": "1.0",
+    "run_id": "RUN-DASH-22fdd8e952944994b161c4f315d221d4",
+    "scenario_id": "SCN-001",
+    "objective_id": "OBJ-AUTONOMOUS-001",
+    "phase": "RECON",
+    "remaining_budget": {
+      "actions": 7,
+      "requests": 60,
+      "seconds": 3600.0
+    },
+    "observed_facts": [
+      {
+        "fact_id": "FACT-JUICE-SVC-f48fa38d",
+        "fact_type": "SERVICE",
+        "subject": "lab-juice-shop",
+        "value": "HTTP",
+        "confidence": 1.0,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-32171fa1",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/products/search",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-142192c0",
+        "fact_type": "PARAMETER",
+        "subject": "/rest/products/search",
+        "value": "q",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-eb05a14c",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/redirect",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-b5069e85",
+        "fact_type": "PARAMETER",
+        "subject": "/redirect",
+        "value": "to",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-0700020f",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/api/Products",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-f2c84c17",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/api/Challenges",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-4f5fbedf",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/api/Quantitys",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-a71972af",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/api/BasketItems",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-423f83d5",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/basket/1",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-75e367d5",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/products/1/reviews",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-c0eeeaed",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/user/login",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-eb5cecae",
+        "fact_type": "PARAMETER",
+        "subject": "/rest/user/login",
+        "value": "email",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-d5c2a48a",
+        "fact_type": "PARAMETER",
+        "subject": "/rest/user/login",
+        "value": "password",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-7fcc40d7",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/api/Users",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-4f916dc5",
+        "fact_type": "PARAMETER",
+        "subject": "/api/Users",
+        "value": "email",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-eb85fb2a",
+        "fact_type": "PARAMETER",
+        "subject": "/api/Users",
+        "value": "password",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-fbffa649",
+        "fact_type": "PARAMETER",
+        "subject": "/api/Users",
+        "value": "securityQuestion",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-0ab783b4",
+        "fact_type": "PARAMETER",
+        "subject": "/api/Users",
+        "value": "securityAnswer",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-cf260319",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/api/Feedbacks",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-74cb3920",
+        "fact_type": "PARAMETER",
+        "subject": "/api/Feedbacks",
+        "value": "comment",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-45a593b3",
+        "fact_type": "PARAMETER",
+        "subject": "/api/Feedbacks",
+        "value": "rating",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-ff57e64d",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/continue-code",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-dca3212d",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/continue-code-findIt",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-8fc67b1c",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/continue-code-findIt/apply/",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-10e0b5ef",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/continue-code-fixIt",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-0ae46f94",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/continue-code-fixIt/apply/",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-86cafbba",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/continue-code/apply/",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-4c8ef163",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/repeat-notification",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-e0354a8f",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/web3",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-01d4243f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-PARAM-fbba6b14",
+        "fact_type": "PARAMETER",
+        "subject": "http://127.0.0.1:18089/rest/products/search",
+        "value": "q",
+        "confidence": 0.85,
+        "source_observation_id": "OBS-SCAN-61e943c2",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PARAM-cead05a1",
+        "fact_type": "PARAMETER",
+        "subject": "http://127.0.0.1:18089/redirect",
+        "value": "to",
+        "confidence": 0.85,
+        "source_observation_id": "OBS-SCAN-61e943c2",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-CAND-981a8601",
+        "fact_type": "CANDIDATE_FINDING",
+        "subject": "http://127.0.0.1:18089/rest/user/login",
+        "value": "forms_inputs_count_1",
+        "confidence": 0.5,
+        "source_observation_id": "OBS-SCAN-61e943c2",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-CAND-3bf87c68",
+        "fact_type": "CANDIDATE_FINDING",
+        "subject": "http://127.0.0.1:18089/api/Users",
+        "value": "forms_inputs_count_1",
+        "confidence": 0.5,
+        "source_observation_id": "OBS-SCAN-61e943c2",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-CAND-7fdc813b",
+        "fact_type": "CANDIDATE_FINDING",
+        "subject": "http://127.0.0.1:18089/api/Feedbacks",
+        "value": "post_form_input_comment",
+        "confidence": 0.5,
+        "source_observation_id": "OBS-SCAN-61e943c2",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-CAND-c8ddcb89",
+        "fact_type": "CANDIDATE_FINDING",
+        "subject": "http://127.0.0.1:18089/api/Feedbacks",
+        "value": "post_form_input_rating",
+        "confidence": 0.5,
+        "source_observation_id": "OBS-SCAN-61e943c2",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-CAND-18f478d4",
+        "fact_type": "CANDIDATE_FINDING",
+        "subject": "http://127.0.0.1:18089/api/Feedbacks",
+        "value": "forms_inputs_count_1",
+        "confidence": 0.5,
+        "source_observation_id": "OBS-SCAN-61e943c2",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-TGT-lab-juice-shop",
+        "fact_type": "TARGET",
+        "subject": "lab-juice-shop",
+        "value": "lab-juice-shop",
+        "confidence": 1.0,
+        "source_observation_id": "OBS-TGT-51ccdbae",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-SVC-lab-juice-shop",
+        "fact_type": "SERVICE",
+        "subject": "lab-juice-shop",
+        "value": "HTTP",
+        "confidence": 1.0,
+        "source_observation_id": "OBS-TGT-51ccdbae",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-EP-ROOT-lab-juice-shop",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-TGT-51ccdbae",
+        "source_kind": "DISCOVERY"
+      }
+    ],
+    "previous_actions": [
+      "ACTION-RECON-002",
+      "ACTION-SCAN-001",
+      "ACTION-RECON-001"
+    ],
+    "candidate_attempts": [],
+    "coverage": []
+  },
+  "execution": {
+    "run_id": "RUN-DASH-22fdd8e952944994b161c4f315d221d4",
+    "goal": "Cold_Start assessment on lab-juice-shop (presentation)",
+    "state": "COMPLETED",
+    "mode": "presentation",
+    "control_mode": "AUTONOMOUS",
+    "execution_scope": "cold_start",
+    "target_id": "lab-juice-shop",
+    "data_origin": "REAL_LAB",
+    "simulated": false,
+    "started_at_utc": "2026-12-29T18:56:21.551310Z",
+    "ended_at_utc": "2026-12-29T18:57:54.278325Z",
+    "duration_ms": 92727,
+    "agents": [
+      {
+        "agent_id": "autonomous-runner",
+        "name": "Autonomous Runner",
+        "role": "Closed-loop orchestrator, safety gate & capability dispatcher",
+        "kind": "orchestrator",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "current_step_id": "STEP-22fdd8e9-005",
+        "current_action": "ACTION-RECON-001",
+        "started_at_utc": "2026-12-29T18:56:21.551310Z",
+        "ended_at_utc": "2026-12-29T18:57:54.278325Z",
+        "duration_ms": 92727,
+        "tool_call_ids": [
+          "CALL-b648e59d60e3",
+          "CALL-94eed3e97f6b",
+          "CALL-ffc413175a4c",
+          "CALL-0998b3a49125"
+        ],
+        "step_ids": [
+          "STEP-22fdd8e9-001",
+          "STEP-22fdd8e9-002",
+          "STEP-22fdd8e9-003",
+          "STEP-22fdd8e9-004",
+          "STEP-22fdd8e9-005"
+        ],
+        "error": null,
+        "details": {
+          "control_mode": "AUTONOMOUS",
+          "execution_scope": "cold_start"
+        }
+      },
+      {
+        "agent_id": "llm-planner",
+        "name": "LLM Planner",
+        "role": "Observed-state action proposal via LLM provider",
+        "kind": "planner",
+        "state": "NOT_RUN",
+        "is_planned": true,
+        "is_executed": false,
+        "current_step_id": null,
+        "current_action": null,
+        "started_at_utc": null,
+        "ended_at_utc": null,
+        "duration_ms": null,
+        "tool_call_ids": [],
+        "step_ids": [
+          "STEP-22fdd8e9-001",
+          "STEP-22fdd8e9-002",
+          "STEP-22fdd8e9-003",
+          "STEP-22fdd8e9-004",
+          "STEP-22fdd8e9-005"
+        ],
+        "error": null,
+        "details": {}
+      }
+    ],
+    "steps": [
+      {
+        "step_id": "STEP-22fdd8e9-001",
+        "decision": null,
+        "review_id": null,
+        "iteration": 1,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": "ACTION-SCAN-001",
+        "title": "ACTION-SCAN-001 (Iter 1)",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [],
+        "waiting_for": null,
+        "hypothesis_id": null,
+        "resource_ref": null,
+        "parameter_name": null,
+        "safety_decision": "APPROVED",
+        "safety_reason": "SAFETY_GATE_PASSED",
+        "outcome": "SUCCESS",
+        "started_at_utc": "2026-12-29T18:56:34.425523Z",
+        "ended_at_utc": "2026-12-29T18:56:44.265426Z",
+        "updated_at_utc": "2026-12-29T18:56:44.271319Z",
+        "duration_ms": 19,
+        "tool_call_ids": [
+          "CALL-b648e59d60e3"
+        ],
+        "evidence_ids": [
+          "EV-PASSIVE_SCAN_RESULT-8b9355ec8c84"
+        ],
+        "finding_ids": [],
+        "error": null
+      },
+      {
+        "step_id": "STEP-22fdd8e9-002",
+        "decision": null,
+        "review_id": null,
+        "iteration": 2,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": "ACTION-RECON-001",
+        "title": "ACTION-RECON-001 (Iter 2)",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [
+          "STEP-22fdd8e9-001"
+        ],
+        "waiting_for": null,
+        "hypothesis_id": null,
+        "resource_ref": null,
+        "parameter_name": null,
+        "safety_decision": "APPROVED",
+        "safety_reason": "SAFETY_GATE_PASSED",
+        "outcome": "SUCCESS",
+        "started_at_utc": "2026-12-29T18:56:44.272735Z",
+        "ended_at_utc": "2026-12-29T18:56:59.064697Z",
+        "updated_at_utc": "2026-12-29T18:56:59.067819Z",
+        "duration_ms": 39,
+        "tool_call_ids": [
+          "CALL-94eed3e97f6b"
+        ],
+        "evidence_ids": [
+          "EV-INTENT-133e3d9e8a19",
+          "EV-RESULT-5eb052d97850"
+        ],
+        "finding_ids": [],
+        "error": null
+      },
+      {
+        "step_id": "STEP-22fdd8e9-003",
+        "decision": null,
+        "review_id": null,
+        "iteration": 3,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": "ACTION-RECON-001",
+        "title": "ACTION-RECON-001 (Iter 3)",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [
+          "STEP-22fdd8e9-002"
+        ],
+        "waiting_for": null,
+        "hypothesis_id": null,
+        "resource_ref": null,
+        "parameter_name": null,
+        "safety_decision": "APPROVED",
+        "safety_reason": "SAFETY_GATE_PASSED",
+        "outcome": "SUCCESS",
+        "started_at_utc": "2026-12-29T18:56:59.068361Z",
+        "ended_at_utc": "2026-12-29T18:57:19.814172Z",
+        "updated_at_utc": "2026-12-29T18:57:19.819038Z",
+        "duration_ms": 36,
+        "tool_call_ids": [
+          "CALL-ffc413175a4c"
+        ],
+        "evidence_ids": [
+          "EV-INTENT-1f3724c9e830",
+          "EV-RESULT-9e30e45be877"
+        ],
+        "finding_ids": [],
+        "error": null
+      },
+      {
+        "step_id": "STEP-22fdd8e9-004",
+        "decision": null,
+        "review_id": null,
+        "iteration": 4,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": "ACTION-RECON-001",
+        "title": "ACTION-RECON-001 (Iter 4)",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [
+          "STEP-22fdd8e9-003"
+        ],
+        "waiting_for": null,
+        "hypothesis_id": null,
+        "resource_ref": null,
+        "parameter_name": null,
+        "safety_decision": "APPROVED",
+        "safety_reason": "SAFETY_GATE_PASSED",
+        "outcome": "SUCCESS",
+        "started_at_utc": "2026-12-29T18:57:19.819762Z",
+        "ended_at_utc": "2026-12-29T18:57:28.610299Z",
+        "updated_at_utc": "2026-12-29T18:57:28.620802Z",
+        "duration_ms": 47,
+        "tool_call_ids": [
+          "CALL-0998b3a49125"
+        ],
+        "evidence_ids": [
+          "EV-INTENT-d8f2c6804bec",
+          "EV-RESULT-449908751ffb"
+        ],
+        "finding_ids": [],
+        "error": null
+      },
+      {
+        "step_id": "STEP-22fdd8e9-005",
+        "decision": null,
+        "review_id": null,
+        "iteration": 5,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": "ACTION-RECON-001",
+        "title": "ACTION-RECON-001 (Iter 5)",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [
+          "STEP-22fdd8e9-004"
+        ],
+        "waiting_for": null,
+        "hypothesis_id": null,
+        "resource_ref": null,
+        "parameter_name": null,
+        "safety_decision": null,
+        "safety_reason": null,
+        "outcome": null,
+        "started_at_utc": "2026-12-29T18:57:28.622670Z",
+        "ended_at_utc": "2026-12-29T18:57:52.736516Z",
+        "updated_at_utc": "2026-12-29T18:57:52.736516Z",
+        "duration_ms": 24113,
+        "tool_call_ids": [],
+        "evidence_ids": [],
+        "finding_ids": [],
+        "error": null
+      }
+    ],
+    "reviews": [],
+    "tool_calls": [
+      {
+        "tool_call_id": "CALL-b648e59d60e3",
+        "tool_name": "PassiveSurfaceAnalyzer",
+        "tool_category": "scanner",
+        "attempt": 1,
+        "previous_tool_call_id": null,
+        "agent_id": "autonomous-runner",
+        "step_id": "STEP-22fdd8e9-001",
+        "parent_step_id": "STEP-22fdd8e9-001",
+        "action_id": "ACTION-SCAN-001",
+        "target": "lab-juice-shop",
+        "config": {
+          "inventory_items": 19
+        },
+        "stage": "COMPLETED",
+        "stages_completed": [
+          "ANALYZE_INVENTORY"
+        ],
+        "last_activity": "Passive scan extracted 7 fact(s)",
+        "started_at_utc": "2026-12-29T18:56:44.237875Z",
+        "ended_at_utc": "2026-12-29T18:56:44.250964Z",
+        "updated_at_utc": "2026-12-29T18:56:44.250964Z",
+        "duration_ms": 9,
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "error": null,
+        "metrics": {
+          "inventory_items_analyzed": 19,
+          "candidate_facts_count": 7,
+          "dispatches_made": 0
+        },
+        "tool_details": {
+          "candidate_facts_count": 7,
+          "inventory_items_analyzed": 19
+        },
+        "evidence_ids": [
+          "EV-PASSIVE_SCAN_RESULT-8b9355ec8c84"
+        ],
+        "finding_ids": []
+      },
+      {
+        "tool_call_id": "CALL-94eed3e97f6b",
+        "tool_name": "HealthProbe",
+        "tool_category": "recon",
+        "attempt": 1,
+        "previous_tool_call_id": null,
+        "agent_id": "autonomous-runner",
+        "step_id": "STEP-22fdd8e9-002",
+        "parent_step_id": "STEP-22fdd8e9-002",
+        "action_id": "ACTION-RECON-001",
+        "target": "lab-juice-shop",
+        "config": {
+          "path": "/",
+          "method": "GET"
+        },
+        "stage": "COMPLETED",
+        "stages_completed": [
+          "PROBE_HEALTH"
+        ],
+        "last_activity": "GET / -> HTTP 200",
+        "started_at_utc": "2026-12-29T18:56:59.019682Z",
+        "ended_at_utc": "2026-12-29T18:56:59.054098Z",
+        "updated_at_utc": "2026-12-29T18:56:59.054098Z",
+        "duration_ms": 34,
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "error": null,
+        "metrics": {
+          "dispatches_made": 1,
+          "http_status": 200
+        },
+        "tool_details": {
+          "probes": [
+            {
+              "stage": "PROBE_HEALTH",
+              "method": "GET",
+              "path": "/",
+              "http_status": 200
+            }
+          ]
+        },
+        "evidence_ids": [
+          "EV-INTENT-133e3d9e8a19",
+          "EV-RESULT-5eb052d97850"
+        ],
+        "finding_ids": []
+      },
+      {
+        "tool_call_id": "CALL-ffc413175a4c",
+        "tool_name": "HealthProbe",
+        "tool_category": "recon",
+        "attempt": 1,
+        "previous_tool_call_id": null,
+        "agent_id": "autonomous-runner",
+        "step_id": "STEP-22fdd8e9-003",
+        "parent_step_id": "STEP-22fdd8e9-003",
+        "action_id": "ACTION-RECON-001",
+        "target": "lab-juice-shop",
+        "config": {
+          "path": "/",
+          "method": "GET"
+        },
+        "stage": "COMPLETED",
+        "stages_completed": [
+          "PROBE_HEALTH"
+        ],
+        "last_activity": "GET / -> HTTP 200",
+        "started_at_utc": "2026-12-29T18:57:19.774039Z",
+        "ended_at_utc": "2026-12-29T18:57:19.802895Z",
+        "updated_at_utc": "2026-12-29T18:57:19.802895Z",
+        "duration_ms": 29,
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "error": null,
+        "metrics": {
+          "dispatches_made": 1,
+          "http_status": 200
+        },
+        "tool_details": {
+          "probes": [
+            {
+              "stage": "PROBE_HEALTH",
+              "method": "GET",
+              "path": "/",
+              "http_status": 200
+            }
+          ]
+        },
+        "evidence_ids": [
+          "EV-INTENT-1f3724c9e830",
+          "EV-RESULT-9e30e45be877"
+        ],
+        "finding_ids": []
+      },
+      {
+        "tool_call_id": "CALL-0998b3a49125",
+        "tool_name": "HealthProbe",
+        "tool_category": "recon",
+        "attempt": 1,
+        "previous_tool_call_id": null,
+        "agent_id": "autonomous-runner",
+        "step_id": "STEP-22fdd8e9-004",
+        "parent_step_id": "STEP-22fdd8e9-004",
+        "action_id": "ACTION-RECON-001",
+        "target": "lab-juice-shop",
+        "config": {
+          "path": "/",
+          "method": "GET"
+        },
+        "stage": "COMPLETED",
+        "stages_completed": [
+          "PROBE_HEALTH"
+        ],
+        "last_activity": "GET / -> HTTP 200",
+        "started_at_utc": "2026-12-29T18:57:28.554774Z",
+        "ended_at_utc": "2026-12-29T18:57:28.590953Z",
+        "updated_at_utc": "2026-12-29T18:57:28.590953Z",
+        "duration_ms": 36,
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "error": null,
+        "metrics": {
+          "dispatches_made": 1,
+          "http_status": 200
+        },
+        "tool_details": {
+          "probes": [
+            {
+              "stage": "PROBE_HEALTH",
+              "method": "GET",
+              "path": "/",
+              "http_status": 200
+            }
+          ]
+        },
+        "evidence_ids": [
+          "EV-INTENT-d8f2c6804bec",
+          "EV-RESULT-449908751ffb"
+        ],
+        "finding_ids": []
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "EDGE-DEL-autonomous-runner-llm-planner",
+        "source": "autonomous-runner",
+        "target": "llm-planner",
+        "kind": "delegate",
+        "label": "orchestrates",
+        "state": "NOT_RUN",
+        "active": false,
+        "step_id": null,
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-DEP-STEP-22fdd8e9-001-STEP-22fdd8e9-002",
+        "source": "STEP-22fdd8e9-001",
+        "target": "STEP-22fdd8e9-002",
+        "kind": "depends_on",
+        "label": "next",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-22fdd8e9-002",
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-DEP-STEP-22fdd8e9-002-STEP-22fdd8e9-003",
+        "source": "STEP-22fdd8e9-002",
+        "target": "STEP-22fdd8e9-003",
+        "kind": "depends_on",
+        "label": "next",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-22fdd8e9-003",
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-DEP-STEP-22fdd8e9-003-STEP-22fdd8e9-004",
+        "source": "STEP-22fdd8e9-003",
+        "target": "STEP-22fdd8e9-004",
+        "kind": "depends_on",
+        "label": "next",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-22fdd8e9-004",
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-DEP-STEP-22fdd8e9-004-STEP-22fdd8e9-005",
+        "source": "STEP-22fdd8e9-004",
+        "target": "STEP-22fdd8e9-005",
+        "kind": "depends_on",
+        "label": "next",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-22fdd8e9-005",
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-TOOL-autonomous-runner-CALL-b648e59d60e3",
+        "source": "autonomous-runner",
+        "target": "CALL-b648e59d60e3",
+        "kind": "invoke_tool",
+        "label": "PassiveSurfaceAnalyzer",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-22fdd8e9-001",
+        "tool_call_id": "CALL-b648e59d60e3"
+      },
+      {
+        "edge_id": "EDGE-STEP-TOOL-STEP-22fdd8e9-001-CALL-b648e59d60e3",
+        "source": "STEP-22fdd8e9-001",
+        "target": "CALL-b648e59d60e3",
+        "kind": "invoke_tool",
+        "label": "attempt 1",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-22fdd8e9-001",
+        "tool_call_id": "CALL-b648e59d60e3"
+      },
+      {
+        "edge_id": "EDGE-TOOL-autonomous-runner-CALL-94eed3e97f6b",
+        "source": "autonomous-runner",
+        "target": "CALL-94eed3e97f6b",
+        "kind": "invoke_tool",
+        "label": "HealthProbe",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-22fdd8e9-002",
+        "tool_call_id": "CALL-94eed3e97f6b"
+      },
+      {
+        "edge_id": "EDGE-STEP-TOOL-STEP-22fdd8e9-002-CALL-94eed3e97f6b",
+        "source": "STEP-22fdd8e9-002",
+        "target": "CALL-94eed3e97f6b",
+        "kind": "invoke_tool",
+        "label": "attempt 1",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-22fdd8e9-002",
+        "tool_call_id": "CALL-94eed3e97f6b"
+      },
+      {
+        "edge_id": "EDGE-TOOL-autonomous-runner-CALL-ffc413175a4c",
+        "source": "autonomous-runner",
+        "target": "CALL-ffc413175a4c",
+        "kind": "invoke_tool",
+        "label": "HealthProbe",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-22fdd8e9-003",
+        "tool_call_id": "CALL-ffc413175a4c"
+      },
+      {
+        "edge_id": "EDGE-STEP-TOOL-STEP-22fdd8e9-003-CALL-ffc413175a4c",
+        "source": "STEP-22fdd8e9-003",
+        "target": "CALL-ffc413175a4c",
+        "kind": "invoke_tool",
+        "label": "attempt 1",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-22fdd8e9-003",
+        "tool_call_id": "CALL-ffc413175a4c"
+      },
+      {
+        "edge_id": "EDGE-TOOL-autonomous-runner-CALL-0998b3a49125",
+        "source": "autonomous-runner",
+        "target": "CALL-0998b3a49125",
+        "kind": "invoke_tool",
+        "label": "HealthProbe",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-22fdd8e9-004",
+        "tool_call_id": "CALL-0998b3a49125"
+      },
+      {
+        "edge_id": "EDGE-STEP-TOOL-STEP-22fdd8e9-004-CALL-0998b3a49125",
+        "source": "STEP-22fdd8e9-004",
+        "target": "CALL-0998b3a49125",
+        "kind": "invoke_tool",
+        "label": "attempt 1",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-22fdd8e9-004",
+        "tool_call_id": "CALL-0998b3a49125"
+      }
+    ],
+    "planned_scope": {
+      "execution_scope": "cold_start",
+      "mode": "presentation",
+      "planner": "hybrid",
+      "control_mode": "AUTONOMOUS",
+      "target_id": "lab-juice-shop",
+      "seed_path": "/",
+      "external_scanners": [],
+      "authenticated_workflow": false,
+      "active_verification": true
+    },
+    "summary": {
+      "agents_total": 2,
+      "agents_active": 0,
+      "steps_total": 5,
+      "steps_completed": 5,
+      "tool_calls_total": 4,
+      "tool_calls_running": 0,
+      "tool_calls_completed": 4,
+      "tool_calls_failed": 0,
+      "findings_count": 0,
+      "evidence_count": 7
+    }
+  },
+  "state": "COMPLETED"
+}

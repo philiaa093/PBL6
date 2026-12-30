@@ -1,0 +1,1 @@
+{"family":"XSS","parameter_name":"q","resource_ref":"/search","run_id":"RUN-DASH-41e8daa98fa840d0bd6e995973946bc2","sentinel":"PBL6_XSS_OK","source":"FIXED_LAB_SEED","target_id":"lab-xss-001"}

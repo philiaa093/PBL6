@@ -1,0 +1,1 @@
+{"action_id":"ACTION-PROBE-001","approval_id":"APP-DASH-8e89def2d1fc428bb872abe7ad51e3b5","decision":"DISPATCH_PERMITTED","depth":0,"form_fields":[],"headers":{},"method":"GET","redirect_hops":0,"run_id":"RUN-DASH-72a90faa7de04d49b5b81ff1866bc9d6","target_id":"lab-clean-001","timestamp_utc":"2026-12-29T04:01:01.530232Z","url":"http://127.0.0.1:18084/search?q=PBL6_CONTROL_PROBE"}

@@ -1,0 +1,1 @@
+{"action_id":"ACTION-RECON-002","approval_id":"APP-DASH-744025c864f64f598b0db57736493a63","decision":"DISPATCH_PERMITTED","depth":0,"form_fields":[],"headers":{},"method":"GET","redirect_hops":0,"run_id":"RUN-DASH-22fdd8e952944994b161c4f315d221d4","target_id":"lab-juice-shop","timestamp_utc":"2026-12-29T18:56:30.223502Z","url":"http://127.0.0.1:18089/redirect?to=profile"}

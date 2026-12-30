@@ -1,0 +1,6 @@
+{
+  "action_id": "ACTION-HOSTRECON-001",
+  "target_id": "lab-ecommerce",
+  "action_class": "HOST_RECON",
+  "parameters": {}
+}

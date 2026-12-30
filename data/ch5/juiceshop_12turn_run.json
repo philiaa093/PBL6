@@ -1,0 +1,68 @@
+{
+  "run_id": "RUN-DASH-22fdd8e952944994b161c4f315d221d4",
+  "elapsed_s": 96.7,
+  "state": "COMPLETED",
+  "juiceshop_solved_before": [
+    {
+      "name": "Error Handling",
+      "category": "Security Misconfiguration",
+      "difficulty": 1,
+      "key": "errorHandlingChallenge"
+    },
+    {
+      "name": "Allowlist Bypass",
+      "category": "Unvalidated Redirects",
+      "difficulty": 4,
+      "key": "redirectChallenge"
+    }
+  ],
+  "juiceshop_solved_after": [
+    {
+      "name": "Error Handling",
+      "category": "Security Misconfiguration",
+      "difficulty": 1,
+      "key": "errorHandlingChallenge"
+    },
+    {
+      "name": "Allowlist Bypass",
+      "category": "Unvalidated Redirects",
+      "difficulty": 4,
+      "key": "redirectChallenge"
+    }
+  ],
+  "run_data": {
+    "run_id": "RUN-DASH-22fdd8e952944994b161c4f315d221d4",
+    "created_at_utc": "2026-12-29T18:56:21.551310Z",
+    "started_at_utc": "2026-12-29T18:56:21.551310Z",
+    "ended_at_utc": "2026-12-29T18:57:54.294502Z",
+    "duration_ms": 92743,
+    "scenario": "SCN-001",
+    "target_id": "lab-juice-shop",
+    "planner_requested": "HYBRID",
+    "planner_actual": "HYBRID",
+    "planner_verification": "HYBRID_NOT_IMPLEMENTED",
+    "provider": "rule_engine",
+    "model": "none",
+    "control_mode": "AUTONOMOUS",
+    "fallback_reason": "HYBRID_RANKED_SHORTLIST",
+    "state": "COMPLETED",
+    "outcome": "COMPLETED",
+    "stop_reason": "NO_PROGRESS_LOOP",
+    "iterations": 5,
+    "proposals": 5,
+    "permits": 4,
+    "denials": 0,
+    "network_dispatches": 20,
+    "observations": 40,
+    "evidence_count": 52,
+    "verified_evidence_count": 52,
+    "evidence_integrity": "VERIFIED",
+    "integrity_scope": "RECORD_HASHES_AND_REFERENCES",
+    "findings_count": 0,
+    "pause_count": 0,
+    "operator_approvals": 0,
+    "operator_rejections": 0,
+    "data_origin": "REAL_LAB",
+    "simulated": false
+  }
+}

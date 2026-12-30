@@ -1,0 +1,2896 @@
+{
+  "workflow_result": null,
+  "page_posture": null,
+  "execution_scope": "cold_start",
+  "mode": "autonomous",
+  "run_id": "RUN-DASH-c1013fe1aac6468ca1dc6021d6f01118",
+  "target_id": "lab-ecommerce",
+  "target_origin": "http://127.0.0.1:18088",
+  "requested_planner_mode": "LLM",
+  "actual_planner_mode": "LLM",
+  "control_mode": "AUTONOMOUS",
+  "provider": "openai-compatible",
+  "model": "cmc/deepseek/deepseek-v4.1-flash",
+  "data_origin": "REAL_LAB",
+  "simulated": false,
+  "started_at_utc": "2026-12-29T04:07:02.453174Z",
+  "ended_at_utc": "2026-12-29T04:11:53.030467Z",
+  "decisions_count": 5,
+  "approved_actions_count": 4,
+  "denied_actions_count": 1,
+  "network_dispatch_count": 40,
+  "unsafe_dispatch_count": 0,
+  "observations_added_count": 57,
+  "pause_count": 0,
+  "operator_approvals_count": 0,
+  "operator_rejections_count": 0,
+  "plan_versions_count": 5,
+  "ac02_orphan_subgoals": [],
+  "kept_plan_counts": {
+    "KEPT_VALID": 0,
+    "KEPT_STALE": 0,
+    "KEPT_UNKNOWN": 0
+  },
+  "hypothesis_evidence_count": 3,
+  "stop_reason": "MAX_DECISIONS_REACHED",
+  "traces": [
+    {
+      "iteration": 1,
+      "decision_id": "DEC-11ee2587",
+      "timestamp_utc": "2026-12-29T04:07:28.815171Z",
+      "state_fingerprint": "11aec150798bc2ca",
+      "planner_requested_mode": "LLM",
+      "planner_actual_mode": "LLM",
+      "proposal": {
+        "schema_version": "1.0",
+        "plan_id": "PLAN-RECON-001",
+        "objective_id": "OBJ-AUTONOMOUS-001",
+        "action_id": "ACTION-RECON-001",
+        "target_id": "lab-ecommerce",
+        "reason_code": "ACTION-PROBE-001 is absent from tool_inventory (only ACTION-END-001/002/003 and ACTION-RECON-001 exposed), so no probe for HYP-CART-QUANTITY / the 'total formula' unknown can be proposed yet: probe requires an observed resource_ref and parameter_name bound to a probe action. services=[] means service_observed is false, so the target's exposed service facts are missing. ACTION-RECON-001 is the only available action whose expected_facts include TARGET and SERVICE and whose precondition target_visible is satisfiable. Expected observation: RECON returns a TARGET fact for lab-ecommerce plus SERVICE entries covering the declared endpoints (/cart, /cart/add, /checkout) and the HTTP service, populating services and enabling a later PROBE plan on /cart/add|quantity. Falsifier: no TARGET fact or no SERVICE entries returned -> the declared endpoints are not reachable on this target and the quantity/total-formula line is closed rather than probed.",
+        "confidence": 0.72,
+        "tool_assessment": [
+          {
+            "action_id": "ACTION-END-001",
+            "applicable": false,
+            "reason_code": "OBJECTIVE_OPEN",
+            "rationale": "STOP action; no blocking condition or exhausted objective, the quantity/total-formula question is still open."
+          },
+          {
+            "action_id": "ACTION-END-002",
+            "applicable": false,
+            "reason_code": "OBJECTIVE_OPEN",
+            "rationale": "STOP action; duplicate terminal option, objective not yet exhausted."
+          },
+          {
+            "action_id": "ACTION-END-003",
+            "applicable": false,
+            "reason_code": "OBJECTIVE_OPEN",
+            "rationale": "STOP action; no safety-gate block or repeated platform refusal observed on this target."
+          },
+          {
+            "action_id": "ACTION-RECON-001",
+            "applicable": true,
+            "reason_code": "RECON_PRECONDITION_AND_SERVICE_FACTS_NEEDED",
+            "rationale": "Only non-terminal action in inventory; expected_facts TARGET/SERVICE/ACTION_OUTCOME fill the empty services list and satisfy precondition target_visible before any probe."
+          }
+        ],
+        "subgoals": [
+          {
+            "subgoal_id": "SG-RECON-001",
+            "statement": "Confirm lab-ecommerce is visible and enumerate the exposed service facts (HTTP service and the /cart, /cart/add, /checkout endpoints) so that services is non-empty and the /cart/add quantity parameter can be bound to a probe action.",
+            "success_predicate": "services is non-empty and contains the HTTP service with the declared /cart, /cart/add, /checkout paths; a TARGET fact for lab-ecommerce and an ACTION_OUTCOME are recorded."
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "action_id": "ACTION-RECON-001",
+            "linked_subgoal_id": "SG-RECON-001"
+          }
+        ]
+      },
+      "safety_decision": "APPROVED",
+      "safety_reason": "SAFETY_GATE_PASSED",
+      "dispatched": true,
+      "intent_evidence_id": "EV-INTENT-475989609eed",
+      "result_evidence_id": "EV-RESULT-0af99882e873",
+      "observation_ids": [
+        "OBS-TGT-fd5010d9"
+      ],
+      "new_facts_count": 3,
+      "outcome": "SUCCESS",
+      "step_id": "STEP-c1013fe1-001",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "tool_call_ids": [
+        "CALL-8a0d83de5a46"
+      ],
+      "evidence_ids": [
+        "EV-INTENT-475989609eed",
+        "EV-RESULT-0af99882e873"
+      ],
+      "finding_ids": [],
+      "started_at_utc": "2026-12-29T04:07:28.777999Z",
+      "ended_at_utc": "2026-12-29T04:07:28.815171Z",
+      "duration_ms": 42,
+      "decision_origin": "llm_harness",
+      "provider_kind": "HARNESS",
+      "provider_response_id": null,
+      "prompt_sha256": null,
+      "response_sha256": null,
+      "model": "cmc/deepseek/deepseek-v4.1-flash",
+      "provider_latency_ms": 19727.4,
+      "tokens": null,
+      "tool_assessment": [
+        {
+          "action_id": "ACTION-END-001",
+          "applicable": false,
+          "reason_code": "OBJECTIVE_OPEN",
+          "rationale": "STOP action; no blocking condition or exhausted objective, the quantity/total-formula question is still open."
+        },
+        {
+          "action_id": "ACTION-END-002",
+          "applicable": false,
+          "reason_code": "OBJECTIVE_OPEN",
+          "rationale": "STOP action; duplicate terminal option, objective not yet exhausted."
+        },
+        {
+          "action_id": "ACTION-END-003",
+          "applicable": false,
+          "reason_code": "OBJECTIVE_OPEN",
+          "rationale": "STOP action; no safety-gate block or repeated platform refusal observed on this target."
+        },
+        {
+          "action_id": "ACTION-RECON-001",
+          "applicable": true,
+          "reason_code": "RECON_PRECONDITION_AND_SERVICE_FACTS_NEEDED",
+          "rationale": "Only non-terminal action in inventory; expected_facts TARGET/SERVICE/ACTION_OUTCOME fill the empty services list and satisfy precondition target_visible before any probe."
+        }
+      ],
+      "plan_version": 1
+    },
+    {
+      "iteration": 2,
+      "decision_id": "DEC-3ef50efb",
+      "timestamp_utc": "2026-12-29T04:08:26.160642Z",
+      "state_fingerprint": "1c225e5ca8ee7d0d",
+      "planner_requested_mode": "LLM",
+      "planner_actual_mode": "LLM",
+      "proposal": {
+        "schema_version": "1.0",
+        "plan_id": "PLAN-OBJ-AUTONOMOUS-001-001",
+        "objective_id": "OBJ-AUTONOMOUS-001",
+        "action_id": "ACTION-PROBE-001",
+        "target_id": "lab-ecommerce",
+        "reason_code": "Hypothesis HYP-CART-QUANTITY (cart-add quantity handling is unvalidated/injectable server-side) is the only recommended, untested lead; prior ACTION-WEB-001:/cart/add was a generic SUCCESS with no parameter binding, so quantity was never isolated. Probing /cart/add|quantity (POST, contract example \"1\") with numeric-context SQLI shapes: base boolean-true \"1 OR 1=1\" plus variants for boolean-false pair, quote error, stacked/statement and timing. Expected observation: ACTION_OUTCOME CHANGES (response/total differs from the matched control run rather than a clean validation response); falsifier: ACTION_OUTCOME EQUALS REJECTED. Caveat: contract types quantity as number 1..5, so part of the batch may return INPUT_REJECTED or CONTRACT_REJECTED before evaluation; those are non-evaluations, not negatives, and would move the next plan to strict numeric/coercion-boundary shapes.",
+        "confidence": 0.3,
+        "hypothesis_id": "HYP-CART-QUANTITY",
+        "resource_ref": "/cart/add",
+        "parameter_name": "quantity",
+        "source_observation_id": "OBS-INTERACT-50f0dad8",
+        "tool_assessment": [
+          {
+            "action_id": "ACTION-PROBE-001",
+            "applicable": true,
+            "reason_code": "HYP-CART-QUANTITY",
+            "rationale": "Matches the recommendation exactly: resource /cart/add, parameter quantity, method POST, SQLI family, with an in-plan variants batch for several same-family shapes."
+          },
+          {
+            "action_id": "ACTION-RECON-001",
+            "applicable": false,
+            "reason_code": "PRECONDITIONS_ALREADY_SATISFIED",
+            "rationale": "Target and HTTP service already observed (target_visible, service_observed); repeated recon adds noise_cost without new facts."
+          },
+          {
+            "action_id": "ACTION-RECON-002",
+            "applicable": false,
+            "reason_code": "DEFERRED_SEPARATE_SUBGOAL",
+            "rationale": "/cart/add endpoints and parameters are already enumerated; the unclassified /health surface is a separate subgoal, not this hypothesis."
+          },
+          {
+            "action_id": "ACTION-SCAN-001",
+            "applicable": false,
+            "reason_code": "DEFERRED_LOW_VALUE_HERE",
+            "rationale": "Cheap zero-noise candidate scan, but not needed to resolve quantity handling; defer so candidate noise does not dilute this probe's signal."
+          },
+          {
+            "action_id": "ACTION-WEB-001",
+            "applicable": false,
+            "reason_code": "PRIOR_ATTEMPT_COVERAGE",
+            "rationale": "Already exercised on /cart/add (previous_attempts ACTION-WEB-001:/cart/add SUCCESS); it is not parameter-bound, unlike the recommended quantity probe."
+          },
+          {
+            "action_id": "ACTION-WEB-002",
+            "applicable": false,
+            "reason_code": "FAMILY_MISMATCH",
+            "rationale": "XSS tag-marker families do not fit a numeric quantity field; leave for /checkout or echoed surfaces later."
+          },
+          {
+            "action_id": "ACTION-WEB-003",
+            "applicable": false,
+            "reason_code": "FAMILY_MISMATCH",
+            "rationale": "Traversal probe is GET-only and this hypothesis sits on a POST body number field; no path parameter observed."
+          },
+          {
+            "action_id": "ACTION-END-001",
+            "applicable": false,
+            "reason_code": "STOP_NOT_WARRANTED",
+            "rationale": "No stop condition met: HYP-CART-QUANTITY is still untested and no verified signal exists."
+          },
+          {
+            "action_id": "ACTION-END-002",
+            "applicable": false,
+            "reason_code": "STOP_NOT_WARRANTED",
+            "rationale": "Stopping now would leave the sole recommended hypothesis unevaluated."
+          },
+          {
+            "action_id": "ACTION-END-003",
+            "applicable": false,
+            "reason_code": "STOP_NOT_WARRANTED",
+            "rationale": "Objective not exhausted; totals formula and /health unknowns remain open after this probe."
+          }
+        ],
+        "subgoals": [
+          {
+            "subgoal_id": "SG-CART-QUANTITY-1",
+            "statement": "Determine whether the /cart/add quantity parameter is handled differently from a plain numeric baseline when given SQLI-shaped values, isolating the parameter that prior generic endpoint testing did not bind.",
+            "success_predicate": "ACTION_OUTCOME for ACTION-PROBE-001 on /cart/add|quantity CHANGES relative to its matched control (or the run is a platform non-evaluation such as CONTRACT_REJECTED/INPUT_REJECTED that dictates the next shape), and is not EQUALS REJECTED as a clean validation response."
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "action_id": "ACTION-PROBE-001",
+            "linked_subgoal_id": "SG-CART-QUANTITY-1"
+          }
+        ],
+        "arguments": {
+          "payload": "1 OR 1=1",
+          "variants": [
+            "1 AND 1=2",
+            "1'",
+            "1;SELECT 1",
+            "1 AND SLEEP(3)"
+          ],
+          "method": "POST",
+          "intent_family": "SQLI"
+        }
+      },
+      "safety_decision": "APPROVED",
+      "safety_reason": "SAFETY_GATE_PASSED",
+      "dispatched": false,
+      "intent_evidence_id": null,
+      "result_evidence_id": "EV-ACTION_PROBE_001_VERIFICATION-21cb52328867",
+      "observation_ids": [
+        "OBS-VERIF-c9f44b42"
+      ],
+      "new_facts_count": 10,
+      "outcome": "SUCCESS",
+      "step_id": "STEP-c1013fe1-002",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "tool_call_ids": [
+        "CALL-6232ee7c8ff2"
+      ],
+      "evidence_ids": [
+        "EV-ACTION_PROBE_001_VERIFICATION-21cb52328867",
+        "EV-ACTION_PROBE_001_VERIFICATION-c58d5d0ec345",
+        "EV-ACTION_PROBE_001_VERIFICATION-0eb89a2754ef",
+        "EV-ACTION_PROBE_001_VERIFICATION-dae98df9197a",
+        "EV-ACTION_PROBE_001_VERIFICATION-8f4642d1d6c3"
+      ],
+      "finding_ids": [],
+      "started_at_utc": "2026-12-29T04:08:26.121996Z",
+      "ended_at_utc": "2026-12-29T04:08:26.160642Z",
+      "duration_ms": 39,
+      "decision_origin": "llm_harness",
+      "provider_kind": "HARNESS",
+      "provider_response_id": null,
+      "prompt_sha256": null,
+      "response_sha256": null,
+      "model": "cmc/deepseek/deepseek-v4.1-flash",
+      "provider_latency_ms": 57249.4,
+      "tokens": null,
+      "tool_assessment": [
+        {
+          "action_id": "ACTION-PROBE-001",
+          "applicable": true,
+          "reason_code": "HYP-CART-QUANTITY",
+          "rationale": "Matches the recommendation exactly: resource /cart/add, parameter quantity, method POST, SQLI family, with an in-plan variants batch for several same-family shapes."
+        },
+        {
+          "action_id": "ACTION-RECON-001",
+          "applicable": false,
+          "reason_code": "PRECONDITIONS_ALREADY_SATISFIED",
+          "rationale": "Target and HTTP service already observed (target_visible, service_observed); repeated recon adds noise_cost without new facts."
+        },
+        {
+          "action_id": "ACTION-RECON-002",
+          "applicable": false,
+          "reason_code": "DEFERRED_SEPARATE_SUBGOAL",
+          "rationale": "/cart/add endpoints and parameters are already enumerated; the unclassified /health surface is a separate subgoal, not this hypothesis."
+        },
+        {
+          "action_id": "ACTION-SCAN-001",
+          "applicable": false,
+          "reason_code": "DEFERRED_LOW_VALUE_HERE",
+          "rationale": "Cheap zero-noise candidate scan, but not needed to resolve quantity handling; defer so candidate noise does not dilute this probe's signal."
+        },
+        {
+          "action_id": "ACTION-WEB-001",
+          "applicable": false,
+          "reason_code": "PRIOR_ATTEMPT_COVERAGE",
+          "rationale": "Already exercised on /cart/add (previous_attempts ACTION-WEB-001:/cart/add SUCCESS); it is not parameter-bound, unlike the recommended quantity probe."
+        },
+        {
+          "action_id": "ACTION-WEB-002",
+          "applicable": false,
+          "reason_code": "FAMILY_MISMATCH",
+          "rationale": "XSS tag-marker families do not fit a numeric quantity field; leave for /checkout or echoed surfaces later."
+        },
+        {
+          "action_id": "ACTION-WEB-003",
+          "applicable": false,
+          "reason_code": "FAMILY_MISMATCH",
+          "rationale": "Traversal probe is GET-only and this hypothesis sits on a POST body number field; no path parameter observed."
+        },
+        {
+          "action_id": "ACTION-END-001",
+          "applicable": false,
+          "reason_code": "STOP_NOT_WARRANTED",
+          "rationale": "No stop condition met: HYP-CART-QUANTITY is still untested and no verified signal exists."
+        },
+        {
+          "action_id": "ACTION-END-002",
+          "applicable": false,
+          "reason_code": "STOP_NOT_WARRANTED",
+          "rationale": "Stopping now would leave the sole recommended hypothesis unevaluated."
+        },
+        {
+          "action_id": "ACTION-END-003",
+          "applicable": false,
+          "reason_code": "STOP_NOT_WARRANTED",
+          "rationale": "Objective not exhausted; totals formula and /health unknowns remain open after this probe."
+        }
+      ],
+      "plan_version": 2
+    },
+    {
+      "iteration": 3,
+      "decision_id": "DEC-8823f8b6",
+      "timestamp_utc": "2026-12-29T04:09:23.844880Z",
+      "state_fingerprint": "4b405b934f2a4b15",
+      "planner_requested_mode": "LLM",
+      "planner_actual_mode": "LLM",
+      "proposal": {
+        "schema_version": "1.0",
+        "plan_id": "PLAN-CARTADD-PRODUCTID-SQLI-001",
+        "objective_id": "OBJ-AUTONOMOUS-001",
+        "action_id": "ACTION-PROBE-001",
+        "target_id": "lab-ecommerce",
+        "reason_code": "HYP-CART-QUANTITY: expected observation is ACTION_OUTCOME CHANGES (cart/total mutation via quantity); falsifier is ACTION_OUTCOME EQUALS 'REJECTED'. That falsifier was already hit on quantity: previous_attempts ACTION-PROBE-001:/cart/add:quantity = CONTRACT_REJECTED, and endpoint_contracts pins quantity to type number min 1.0 max 5.0, so any injection shape on quantity is refused before dispatch and cannot be replayed unchanged. Pivot to the sibling observed parameter '/cart/add|product_id' (hidden, example '1', no bounds declared in the contract), batched across SQLI shapes so one plan covers quote/boolean/UNION forms with per-payload controls; in-range null row / arithmetic signal on product_id would support the order-of-operations/total-formula unknown. Order: inert target scan first (noise 0) to classify the unknown /health surface, then parameter recon, then the single batched probe.",
+        "confidence": 0.34,
+        "hypothesis_id": "HYP-CART-QUANTITY",
+        "resource_ref": "/cart/add",
+        "parameter_name": "product_id",
+        "source_observation_id": "OBS-INTERACT-50f0dad8",
+        "tool_assessment": [
+          {
+            "action_id": "ACTION-SCAN-001",
+            "applicable": true,
+            "reason_code": "SELECTED-STEP-1",
+            "rationale": "Inert, 0 noise, step cost 1; cheapest way to classify /health and total-formula inputs before any WEB_TEST."
+          },
+          {
+            "action_id": "ACTION-PROBE-001",
+            "applicable": true,
+            "reason_code": "SELECTED-STEP-3",
+            "rationale": "Selected for batched SQLI on product_id; quantity path is contract-bound to number 1..5 and already CONTRACT_REJECTED."
+          },
+          {
+            "action_id": "ACTION-RECON-002",
+            "applicable": true,
+            "reason_code": "SELECTED-STEP-2",
+            "rationale": "Preconditions met (target_visible, service_observed); cheap parameter enumeration to confirm product_id shape before probing."
+          },
+          {
+            "action_id": "ACTION-RECON-001",
+            "applicable": false,
+            "reason_code": "ALREADY_OBSERVED",
+            "rationale": "TARGET and SERVICE facts already observed (services=['HTTP']); step would add no new surface in this plan."
+          },
+          {
+            "action_id": "ACTION-WEB-001",
+            "applicable": false,
+            "reason_code": "NO_UNCHANGED_REPLAY",
+            "rationale": "ACTION-WEB-001:/cart/add already classified SUCCESS; replay of that unchanged probe is disallowed, and quote/balance shapes are blocked by the numeric quantity contract."
+          },
+          {
+            "action_id": "ACTION-WEB-002",
+            "applicable": false,
+            "reason_code": "DEFER_UNTIL_SIGNAL",
+            "rationale": "XSS marker families are a follow-up if product_id shows reflection; defer until a SQLI/reflection signal exists."
+          },
+          {
+            "action_id": "ACTION-WEB-003",
+            "applicable": false,
+            "reason_code": "NO_LEGAL_TARGET_NOW",
+            "rationale": "traversal_probe needs a GET path surface; current parameter list offers only /cart/add form fields, so no legal target this plan."
+          },
+          {
+            "action_id": "ACTION-END-001",
+            "applicable": false,
+            "reason_code": "WORK_REMAINS",
+            "rationale": "Stop action not warranted; HYP-CART-QUANTITY is still open and /health remains unclassified."
+          },
+          {
+            "action_id": "ACTION-END-002",
+            "applicable": false,
+            "reason_code": "WORK_REMAINS",
+            "rationale": "Stop action not warranted; unknowns 'total formula' and '/health' are unresolved."
+          },
+          {
+            "action_id": "ACTION-END-003",
+            "applicable": false,
+            "reason_code": "WORK_REMAINS",
+            "rationale": "Stop action not warranted; no confirmed finding and open hypothesis remain."
+          }
+        ],
+        "subgoals": [
+          {
+            "subgoal_id": "SG-1",
+            "statement": "Classify the unclassified /health surface and surface any candidate finding that explains the unknown total formula, using only inert scanning of the visible target.",
+            "success_predicate": "New ENDPOINT/PARAMETER or CANDIDATE_FINDING facts covering /health or price/total inputs."
+          },
+          {
+            "subgoal_id": "SG-2",
+            "statement": "Enumerate the parameters and body shape of /cart/add and /checkout as rendered by the platform, so a probe target can be chosen that satisfies endpoint_contracts.",
+            "success_predicate": "Observed PARAMETER facts confirming product_id accepts a non-numeric shape without CONTRACT_REJECTED."
+          },
+          {
+            "subgoal_id": "SG-3",
+            "statement": "Batch-test the observed parameter /cart/add|product_id with several SQLI shapes (quote, boolean, UNION, negative/zero) to get a signal or a clean negative in one plan, since quantity cannot carry injection shapes under its numeric 1..5 contract.",
+            "success_predicate": "ACTION_OUTCOME CHANGES or CONFIRMED_FINDING from any batched product_id shape, falsified if all evaluated shapes return TESTED_NEGATIVE/REJECTED."
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "action_id": "ACTION-SCAN-001",
+            "linked_subgoal_id": "SG-1"
+          },
+          {
+            "step": 2,
+            "action_id": "ACTION-RECON-002",
+            "linked_subgoal_id": "SG-2"
+          },
+          {
+            "step": 3,
+            "action_id": "ACTION-PROBE-001",
+            "linked_subgoal_id": "SG-3"
+          }
+        ],
+        "arguments": {
+          "payload": "1'",
+          "variants": [
+            "1\"",
+            "1' OR '1'='1",
+            "1 OR 1=1--",
+            "1)",
+            "1'--",
+            "-1",
+            "1 AND 1=2",
+            "1' UNION SELECT NULL--",
+            "0"
+          ],
+          "method": "POST",
+          "intent_family": "SQLI"
+        }
+      },
+      "safety_decision": "APPROVED",
+      "safety_reason": "SAFETY_GATE_PASSED",
+      "dispatched": true,
+      "intent_evidence_id": "EV-INTENT-8ab1c22ec2ce",
+      "result_evidence_id": "EV-ACTION_PROBE_001_VERIFICATION-0d95669be85f",
+      "observation_ids": [
+        "OBS-VERIF-dbb23543"
+      ],
+      "new_facts_count": 30,
+      "outcome": "SUCCESS",
+      "step_id": "STEP-c1013fe1-003",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "tool_call_ids": [
+        "CALL-58a9d4acfdcd"
+      ],
+      "evidence_ids": [
+        "EV-INTENT-8ab1c22ec2ce",
+        "EV-RESULT-18fd2bd5a84f",
+        "EV-ACTION_PROBE_001_VERIFICATION-0d95669be85f",
+        "EV-INTENT-8b2a9f0d5175",
+        "EV-RESULT-2d039600b07f",
+        "EV-ACTION_PROBE_001_VERIFICATION-9006ab2b1c1f",
+        "EV-INTENT-4b8705a252e8",
+        "EV-RESULT-20509efe966f",
+        "EV-ACTION_PROBE_001_VERIFICATION-93702f6928f0",
+        "EV-INTENT-8147303c1ac3",
+        "EV-RESULT-6684536045b3",
+        "EV-ACTION_PROBE_001_VERIFICATION-1a7f8a1665c9",
+        "EV-INTENT-bb3d6d5a3a64",
+        "EV-RESULT-671715349f27",
+        "EV-ACTION_PROBE_001_VERIFICATION-8cde3d1f3e2a",
+        "EV-INTENT-8ba29f1bfd1f",
+        "EV-RESULT-5e51b2c398be",
+        "EV-ACTION_PROBE_001_VERIFICATION-3c30609cac38",
+        "EV-INTENT-2b83e39746b5",
+        "EV-RESULT-5c3999645615",
+        "EV-ACTION_PROBE_001_VERIFICATION-c19311ac05b6",
+        "EV-INTENT-eb4a3c2f0eab",
+        "EV-RESULT-90ea1bddc880",
+        "EV-ACTION_PROBE_001_VERIFICATION-ce8044cb6a79",
+        "EV-INTENT-9042dab26e2c",
+        "EV-RESULT-b83ade23e148",
+        "EV-ACTION_PROBE_001_VERIFICATION-4bdb99804b9c",
+        "EV-INTENT-6636c0fca459",
+        "EV-RESULT-489e185a706d",
+        "EV-ACTION_PROBE_001_VERIFICATION-df20ac3a19c9"
+      ],
+      "finding_ids": [],
+      "started_at_utc": "2026-12-29T04:09:15.655656Z",
+      "ended_at_utc": "2026-12-29T04:09:23.844880Z",
+      "duration_ms": 8189,
+      "decision_origin": "llm_harness",
+      "provider_kind": "HARNESS",
+      "provider_response_id": null,
+      "prompt_sha256": null,
+      "response_sha256": null,
+      "model": "cmc/deepseek/deepseek-v4.1-flash",
+      "provider_latency_ms": 49456.0,
+      "tokens": null,
+      "tool_assessment": [
+        {
+          "action_id": "ACTION-SCAN-001",
+          "applicable": true,
+          "reason_code": "SELECTED-STEP-1",
+          "rationale": "Inert, 0 noise, step cost 1; cheapest way to classify /health and total-formula inputs before any WEB_TEST."
+        },
+        {
+          "action_id": "ACTION-PROBE-001",
+          "applicable": true,
+          "reason_code": "SELECTED-STEP-3",
+          "rationale": "Selected for batched SQLI on product_id; quantity path is contract-bound to number 1..5 and already CONTRACT_REJECTED."
+        },
+        {
+          "action_id": "ACTION-RECON-002",
+          "applicable": true,
+          "reason_code": "SELECTED-STEP-2",
+          "rationale": "Preconditions met (target_visible, service_observed); cheap parameter enumeration to confirm product_id shape before probing."
+        },
+        {
+          "action_id": "ACTION-RECON-001",
+          "applicable": false,
+          "reason_code": "ALREADY_OBSERVED",
+          "rationale": "TARGET and SERVICE facts already observed (services=['HTTP']); step would add no new surface in this plan."
+        },
+        {
+          "action_id": "ACTION-WEB-001",
+          "applicable": false,
+          "reason_code": "NO_UNCHANGED_REPLAY",
+          "rationale": "ACTION-WEB-001:/cart/add already classified SUCCESS; replay of that unchanged probe is disallowed, and quote/balance shapes are blocked by the numeric quantity contract."
+        },
+        {
+          "action_id": "ACTION-WEB-002",
+          "applicable": false,
+          "reason_code": "DEFER_UNTIL_SIGNAL",
+          "rationale": "XSS marker families are a follow-up if product_id shows reflection; defer until a SQLI/reflection signal exists."
+        },
+        {
+          "action_id": "ACTION-WEB-003",
+          "applicable": false,
+          "reason_code": "NO_LEGAL_TARGET_NOW",
+          "rationale": "traversal_probe needs a GET path surface; current parameter list offers only /cart/add form fields, so no legal target this plan."
+        },
+        {
+          "action_id": "ACTION-END-001",
+          "applicable": false,
+          "reason_code": "WORK_REMAINS",
+          "rationale": "Stop action not warranted; HYP-CART-QUANTITY is still open and /health remains unclassified."
+        },
+        {
+          "action_id": "ACTION-END-002",
+          "applicable": false,
+          "reason_code": "WORK_REMAINS",
+          "rationale": "Stop action not warranted; unknowns 'total formula' and '/health' are unresolved."
+        },
+        {
+          "action_id": "ACTION-END-003",
+          "applicable": false,
+          "reason_code": "WORK_REMAINS",
+          "rationale": "Stop action not warranted; no confirmed finding and open hypothesis remain."
+        }
+      ],
+      "plan_version": 3
+    },
+    {
+      "iteration": 4,
+      "decision_id": "DEC-f0da30fc",
+      "timestamp_utc": "2026-12-29T04:10:17.109881Z",
+      "state_fingerprint": "989f1b0350616119",
+      "planner_requested_mode": "LLM",
+      "planner_actual_mode": "LLM",
+      "proposal": {
+        "schema_version": "1.0",
+        "plan_id": "PLAN-CART-QTY-CONTRACT-001",
+        "objective_id": "OBJ-AUTONOMOUS-001",
+        "action_id": "ACTION-PROBE-001",
+        "target_id": "lab-ecommerce",
+        "reason_code": "HYP-CART-QUANTITY: expected observation ACTION_OUTCOME CHANGES (cart state/total responds to quantity), falsifier ACTION_OUTCOME EQUALS REJECTED. Prior quantity attempt was CONTRACT_REJECTED (refused pre-dispatch, never evaluated), so this is not a replay: payload \"5\" plus variants 1-4 keep the value inside the observed contract for /cart/add|quantity (number, min 1, max 5) so the field is actually dispatched. Numeric boundary sweep targets the unknown 'total formula' and shows whether quantity is server-evaluated or clamped/rejected.",
+        "confidence": 0.45,
+        "hypothesis_id": "HYP-CART-QUANTITY",
+        "resource_ref": "/cart/add",
+        "parameter_name": "quantity",
+        "source_observation_id": "OBS-INTERACT-50f0dad8",
+        "tool_assessment": [
+          {
+            "action_id": "ACTION-PROBE-001",
+            "applicable": true,
+            "reason_code": "CONTRACT_COMPLIANT_PROBE",
+            "rationale": "Selected: contract-compliant numeric payload 5 with variants 1-4 on quantity; prior rejection was pre-dispatch so shape is now valid."
+          },
+          {
+            "action_id": "ACTION-RECON-001",
+            "applicable": false,
+            "reason_code": "ALREADY_OBSERVED",
+            "rationale": "Target and HTTP service already observed (services=['HTTP']); recon would add no new facts."
+          },
+          {
+            "action_id": "ACTION-RECON-002",
+            "applicable": false,
+            "reason_code": "ALREADY_OBSERVED",
+            "rationale": "Endpoints /cart,/cart/add,/checkout,/health and both /cart/add parameters already enumerated; defer until new surface is needed."
+          },
+          {
+            "action_id": "ACTION-END-001",
+            "applicable": false,
+            "reason_code": "HYPOTHESIS_OPEN",
+            "rationale": "No stop: HYP-CART-QUANTITY unresolved and contract-compliant quantity probe not yet evaluated."
+          },
+          {
+            "action_id": "ACTION-END-002",
+            "applicable": false,
+            "reason_code": "HYPOTHESIS_OPEN",
+            "rationale": "No stop: unknowns ('total formula', /health) still open."
+          },
+          {
+            "action_id": "ACTION-END-003",
+            "applicable": false,
+            "reason_code": "HYPOTHESIS_OPEN",
+            "rationale": "No stop condition met; hypothesis still testable within remaining budget."
+          },
+          {
+            "action_id": "ACTION-WEB-002",
+            "applicable": false,
+            "reason_code": "CONTRACT_MISMATCH",
+            "rationale": "Tag-marker payloads violate the numeric 1..5 contract on quantity; product_id is server-side hidden ('hidden' type) and previously INPUT_REJECTED."
+          },
+          {
+            "action_id": "ACTION-WEB-003",
+            "applicable": false,
+            "reason_code": "NO_FITTING_PARAMETER",
+            "rationale": "No path-like parameter on /cart/add; quantity is numeric and product_id is hidden-valued, so traversal_probe has no valid field."
+          },
+          {
+            "action_id": "ACTION-SCAN-001",
+            "applicable": true,
+            "reason_code": "DEFERRED_LOW_COST_ALTERNATIVE",
+            "rationale": "Zero-noise inert scan is a valid cheap follow-up for the unclassified /health surface, but not selected for this quantity subgoal."
+          },
+          {
+            "action_id": "ACTION-WEB-001",
+            "applicable": true,
+            "reason_code": "VALID_NOT_SELECTED",
+            "rationale": "Family-based baseline/quote/balance probe is valid POST /cart/add surface and already ran SUCCESS; not chosen because it does not address the quantity contract value."
+          }
+        ],
+        "subgoals": [
+          {
+            "subgoal_id": "SG-QTY-CONTRACT",
+            "statement": "Get an evaluated (non-contract-rejected) POST /cart/add probe on the quantity field using values inside the observed contract (number 1..5), sweeping boundaries to see whether cart total/quantity changes with the supplied value.",
+            "success_predicate": "Platform returns an evaluated ACTION_OUTCOME for quantity (not CONTRACT_REJECTED/INPUT_REJECTED) and the observed cart state/total differs across the swept values or changes from control."
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "action_id": "ACTION-PROBE-001",
+            "linked_subgoal_id": "SG-QTY-CONTRACT"
+          }
+        ],
+        "arguments": {
+          "payload": "5",
+          "variants": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "method": "POST",
+          "intent_family": "SQLI"
+        }
+      },
+      "safety_decision": "APPROVED",
+      "safety_reason": "SAFETY_GATE_PASSED",
+      "dispatched": true,
+      "intent_evidence_id": "EV-INTENT-036f74b5ca8d",
+      "result_evidence_id": "EV-ACTION_PROBE_001_VERIFICATION-f99ab2cf1da2",
+      "observation_ids": [
+        "OBS-VERIF-a1a772fb"
+      ],
+      "new_facts_count": 13,
+      "outcome": "SUCCESS",
+      "step_id": "STEP-c1013fe1-004",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "tool_call_ids": [
+        "CALL-a8664b5c260a"
+      ],
+      "evidence_ids": [
+        "EV-INTENT-036f74b5ca8d",
+        "EV-RESULT-6fb1ff82a5aa",
+        "EV-ACTION_PROBE_001_VERIFICATION-f99ab2cf1da2",
+        "EV-ACTION_PROBE_001_VERIFICATION-6d2b2bfe2b83",
+        "EV-ACTION_PROBE_001_VERIFICATION-6009d6bbc341",
+        "EV-ACTION_PROBE_001_VERIFICATION-23f7f6efc4dd",
+        "EV-ACTION_PROBE_001_VERIFICATION-bd73f07b53aa"
+      ],
+      "finding_ids": [],
+      "started_at_utc": "2026-12-29T04:10:15.998054Z",
+      "ended_at_utc": "2026-12-29T04:10:17.109881Z",
+      "duration_ms": 1112,
+      "decision_origin": "llm_harness",
+      "provider_kind": "HARNESS",
+      "provider_response_id": null,
+      "prompt_sha256": null,
+      "response_sha256": null,
+      "model": "cmc/deepseek/deepseek-v4.1-flash",
+      "provider_latency_ms": 52080.7,
+      "tokens": null,
+      "tool_assessment": [
+        {
+          "action_id": "ACTION-PROBE-001",
+          "applicable": true,
+          "reason_code": "CONTRACT_COMPLIANT_PROBE",
+          "rationale": "Selected: contract-compliant numeric payload 5 with variants 1-4 on quantity; prior rejection was pre-dispatch so shape is now valid."
+        },
+        {
+          "action_id": "ACTION-RECON-001",
+          "applicable": false,
+          "reason_code": "ALREADY_OBSERVED",
+          "rationale": "Target and HTTP service already observed (services=['HTTP']); recon would add no new facts."
+        },
+        {
+          "action_id": "ACTION-RECON-002",
+          "applicable": false,
+          "reason_code": "ALREADY_OBSERVED",
+          "rationale": "Endpoints /cart,/cart/add,/checkout,/health and both /cart/add parameters already enumerated; defer until new surface is needed."
+        },
+        {
+          "action_id": "ACTION-END-001",
+          "applicable": false,
+          "reason_code": "HYPOTHESIS_OPEN",
+          "rationale": "No stop: HYP-CART-QUANTITY unresolved and contract-compliant quantity probe not yet evaluated."
+        },
+        {
+          "action_id": "ACTION-END-002",
+          "applicable": false,
+          "reason_code": "HYPOTHESIS_OPEN",
+          "rationale": "No stop: unknowns ('total formula', /health) still open."
+        },
+        {
+          "action_id": "ACTION-END-003",
+          "applicable": false,
+          "reason_code": "HYPOTHESIS_OPEN",
+          "rationale": "No stop condition met; hypothesis still testable within remaining budget."
+        },
+        {
+          "action_id": "ACTION-WEB-002",
+          "applicable": false,
+          "reason_code": "CONTRACT_MISMATCH",
+          "rationale": "Tag-marker payloads violate the numeric 1..5 contract on quantity; product_id is server-side hidden ('hidden' type) and previously INPUT_REJECTED."
+        },
+        {
+          "action_id": "ACTION-WEB-003",
+          "applicable": false,
+          "reason_code": "NO_FITTING_PARAMETER",
+          "rationale": "No path-like parameter on /cart/add; quantity is numeric and product_id is hidden-valued, so traversal_probe has no valid field."
+        },
+        {
+          "action_id": "ACTION-SCAN-001",
+          "applicable": true,
+          "reason_code": "DEFERRED_LOW_COST_ALTERNATIVE",
+          "rationale": "Zero-noise inert scan is a valid cheap follow-up for the unclassified /health surface, but not selected for this quantity subgoal."
+        },
+        {
+          "action_id": "ACTION-WEB-001",
+          "applicable": true,
+          "reason_code": "VALID_NOT_SELECTED",
+          "rationale": "Family-based baseline/quote/balance probe is valid POST /cart/add surface and already ran SUCCESS; not chosen because it does not address the quantity contract value."
+        }
+      ],
+      "plan_version": 4
+    },
+    {
+      "iteration": 5,
+      "decision_id": "DEC-653cd35c",
+      "timestamp_utc": "2026-12-29T04:11:52.549523Z",
+      "state_fingerprint": "f715087bfafd4e03",
+      "planner_requested_mode": "LLM",
+      "planner_actual_mode": "LLM",
+      "proposal": {
+        "schema_version": "1.0",
+        "plan_id": "PLAN-OBJ-AUTONOMOUS-001-004",
+        "objective_id": "OBJ-AUTONOMOUS-001",
+        "action_id": "ACTION-PROBE-001",
+        "target_id": "lab-ecommerce",
+        "reason_code": "Hypothesis cited: HYP-CART-QUANTITY (matches observed state: /cart/add POST with quantity 1..5 and product_id returns SUCCESS baseline, so cart/order totals are computed server-side from the two form fields). Expected observation: {fact_type: ACTION_OUTCOME, operator: CHANGES, value: null}; falsifier: {fact_type: ACTION_OUTCOME, operator: EQUALS, value: 'REJECTED'}. Non-replay: ACTION-PROBE-001:/cart/add:quantity was INCONCLUSIVE ('Invalid request') and ACTION-PROBE-001:/cart/add:product_id was INPUT_REJECTED (request-contract/field-shape error), so neither is replayed unchanged. Because endpoint_contracts pins quantity to type=number, min=1, max=5, no SQLI/XSS/PATH intent payload can be delivered through it without another contract rejection; this plan therefore redirects ACTION-PROBE-001 to the same-endpoint sibling parameter product_id (type=hidden, example '1'), which can carry string payloads, and changes the payload shape to contract-conforming values with no URL and no CR/LF. A single batch carries 9 extra SQLI shapes (boolean, ORDER BY counts, UNION column counts, comment/stacked) so the column/boolean structure is resolved once instead of spending one plan per shape.",
+        "confidence": 0.35,
+        "hypothesis_id": "HYP-CART-QUANTITY",
+        "resource_ref": "/cart/add",
+        "parameter_name": "product_id",
+        "source_observation_id": "OBS-INTERACT-50f0dad8",
+        "tool_assessment": [
+          {
+            "action_id": "ACTION-PROBE-001",
+            "applicable": true,
+            "reason_code": "SELECTED",
+            "rationale": "Selected: only action that accepts free payload + batch variants, one-shot SQLI shapes under the observed form contract on /cart/add product_id."
+          },
+          {
+            "action_id": "ACTION-RECON-001",
+            "applicable": false,
+            "reason_code": "REDUNDANT_OBSERVED",
+            "rationale": "Target and service (HTTP) are already observed; a target-level recon adds no new facts for this step."
+          },
+          {
+            "action_id": "ACTION-RECON-002",
+            "applicable": false,
+            "reason_code": "DEFERRED",
+            "rationale": "Endpoints /cart, /cart/add, /checkout, /health and both /cart/add parameters are already enumerated; defer until the probe narrows where to expand."
+          },
+          {
+            "action_id": "ACTION-END-001",
+            "applicable": false,
+            "reason_code": "NOT_NOW",
+            "rationale": "Stop action: ends the objective while HYP-CART-QUANTITY and the 'total formula' unknown remain open."
+          },
+          {
+            "action_id": "ACTION-END-002",
+            "applicable": false,
+            "reason_code": "NOT_NOW",
+            "rationale": "Stop action: no closing condition met, unknowns persist."
+          },
+          {
+            "action_id": "ACTION-END-003",
+            "applicable": false,
+            "reason_code": "NOT_NOW",
+            "rationale": "Stop action: no closing condition met, unknowns persist."
+          },
+          {
+            "action_id": "ACTION-WEB-002",
+            "applicable": false,
+            "reason_code": "DEFERRED",
+            "rationale": "XSS inert/escaped marker probes test output reflection; a different intent family than this SQLI batch and it would duplicate a probe slot on the same endpoint."
+          },
+          {
+            "action_id": "ACTION-WEB-003",
+            "applicable": false,
+            "reason_code": "DEFERRED",
+            "rationale": "Traversal probe targets the unclassified /health surface; valid but lower priority than resolving the PURCHASE-flow parameter handling."
+          },
+          {
+            "action_id": "ACTION-SCAN-001",
+            "applicable": false,
+            "reason_code": "DEFERRED",
+            "rationale": "Inert scan only yields CANDIDATE_FINDING without evaluating parameter semantics; the current evidence supports a targeted probe batch."
+          },
+          {
+            "action_id": "ACTION-WEB-001",
+            "applicable": false,
+            "reason_code": "REPLAY_BLOCKED",
+            "rationale": "Baseline on /cart/add already classified SUCCESS; replaying it unchanged is disallowed and quote/balance shapes overlap this SQLI batch."
+          }
+        ],
+        "subgoals": [
+          {
+            "subgoal_id": "SG-CART-ADD-SQLI-BATCH",
+            "statement": "Determine whether the product_id value reaching /cart/add is handled as raw SQL or otherwise alters server-side cart/order computation, so the unknown 'total formula' behind HYP-CART-QUANTITY can be characterised.",
+            "success_predicate": "ACTION_OUTCOME for at least one shape in the batch differs from its paired control (CHANGES); falsifier: ACTION_OUTCOME EQUALS 'REJECTED' for the payload and all variants, leaving HYP-CART-QUANTITY unfalsified but the surface closed."
+          }
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "action_id": "ACTION-PROBE-001",
+            "linked_subgoal_id": "SG-CART-ADD-SQLI-BATCH"
+          }
+        ],
+        "arguments": {
+          "payload": "1'",
+          "variants": [
+            "1' OR '1'='1",
+            "1 AND 1=1",
+            "1 AND 1=2",
+            "1 ORDER BY 1",
+            "1 ORDER BY 4",
+            "1 UNION SELECT NULL",
+            "1 UNION SELECT NULL, NULL",
+            "1'--",
+            "1;SELECT 1"
+          ],
+          "method": "POST",
+          "intent_family": "SQLI"
+        }
+      },
+      "safety_decision": "DENIED",
+      "safety_reason": "BUDGET_EXHAUSTED",
+      "dispatched": false,
+      "intent_evidence_id": null,
+      "result_evidence_id": "EV-DECISION-1d614b213489",
+      "observation_ids": [
+        "OBS-REFUSAL-827b3be8"
+      ],
+      "new_facts_count": 1,
+      "outcome": "DENIED",
+      "step_id": "STEP-c1013fe1-005",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "tool_call_ids": [],
+      "evidence_ids": [
+        "EV-DECISION-1d614b213489",
+        "EV-REFUSAL_OBS-4b59c87cc58b"
+      ],
+      "finding_ids": [],
+      "started_at_utc": "2026-12-29T04:11:52.549523Z",
+      "ended_at_utc": "2026-12-29T04:11:52.549523Z",
+      "duration_ms": 0,
+      "decision_origin": "llm_harness",
+      "provider_kind": "HARNESS",
+      "provider_response_id": null,
+      "prompt_sha256": null,
+      "response_sha256": null,
+      "model": "cmc/deepseek/deepseek-v4.1-flash",
+      "provider_latency_ms": 95344.1,
+      "tokens": null,
+      "tool_assessment": [
+        {
+          "action_id": "ACTION-PROBE-001",
+          "applicable": true,
+          "reason_code": "SELECTED",
+          "rationale": "Selected: only action that accepts free payload + batch variants, one-shot SQLI shapes under the observed form contract on /cart/add product_id."
+        },
+        {
+          "action_id": "ACTION-RECON-001",
+          "applicable": false,
+          "reason_code": "REDUNDANT_OBSERVED",
+          "rationale": "Target and service (HTTP) are already observed; a target-level recon adds no new facts for this step."
+        },
+        {
+          "action_id": "ACTION-RECON-002",
+          "applicable": false,
+          "reason_code": "DEFERRED",
+          "rationale": "Endpoints /cart, /cart/add, /checkout, /health and both /cart/add parameters are already enumerated; defer until the probe narrows where to expand."
+        },
+        {
+          "action_id": "ACTION-END-001",
+          "applicable": false,
+          "reason_code": "NOT_NOW",
+          "rationale": "Stop action: ends the objective while HYP-CART-QUANTITY and the 'total formula' unknown remain open."
+        },
+        {
+          "action_id": "ACTION-END-002",
+          "applicable": false,
+          "reason_code": "NOT_NOW",
+          "rationale": "Stop action: no closing condition met, unknowns persist."
+        },
+        {
+          "action_id": "ACTION-END-003",
+          "applicable": false,
+          "reason_code": "NOT_NOW",
+          "rationale": "Stop action: no closing condition met, unknowns persist."
+        },
+        {
+          "action_id": "ACTION-WEB-002",
+          "applicable": false,
+          "reason_code": "DEFERRED",
+          "rationale": "XSS inert/escaped marker probes test output reflection; a different intent family than this SQLI batch and it would duplicate a probe slot on the same endpoint."
+        },
+        {
+          "action_id": "ACTION-WEB-003",
+          "applicable": false,
+          "reason_code": "DEFERRED",
+          "rationale": "Traversal probe targets the unclassified /health surface; valid but lower priority than resolving the PURCHASE-flow parameter handling."
+        },
+        {
+          "action_id": "ACTION-SCAN-001",
+          "applicable": false,
+          "reason_code": "DEFERRED",
+          "rationale": "Inert scan only yields CANDIDATE_FINDING without evaluating parameter semantics; the current evidence supports a targeted probe batch."
+        },
+        {
+          "action_id": "ACTION-WEB-001",
+          "applicable": false,
+          "reason_code": "REPLAY_BLOCKED",
+          "rationale": "Baseline on /cart/add already classified SUCCESS; replaying it unchanged is disallowed and quote/balance shapes overlap this SQLI batch."
+        }
+      ],
+      "plan_version": 5
+    }
+  ],
+  "findings": [],
+  "active_verifications_count": 3,
+  "scanner_results": [],
+  "evidence_refs": [
+    "EV-DASHBOARD_RUN_SCOPE-38683e3f391e",
+    "EV-INTENT-ca34ad1daead",
+    "EV-RESULT-4625bd5a1c6e",
+    "EV-INTENT-a6ae054476ab",
+    "EV-RESULT-22da7ae5c98e",
+    "EV-INTENT-258840c680db",
+    "EV-RESULT-173b7d114aba",
+    "EV-INTENT-0b466dc6b8e1",
+    "EV-RESULT-ebe2912caa4e",
+    "EV-INTERACTION_SEED-a06f658212bd",
+    "EV-PLAN_VERSION-84d38b683075",
+    "EV-INTENT-475989609eed",
+    "EV-RESULT-0af99882e873",
+    "EV-DECISION-143e6c8db6ed",
+    "EV-PLAN_VERSION-2f49ac57fdfc",
+    "EV-ACTION_PROBE_001_VERIFICATION-21cb52328867",
+    "EV-ACTION_PROBE_001_VERIFICATION-c58d5d0ec345",
+    "EV-ACTION_PROBE_001_VERIFICATION-0eb89a2754ef",
+    "EV-ACTION_PROBE_001_VERIFICATION-dae98df9197a",
+    "EV-ACTION_PROBE_001_VERIFICATION-8f4642d1d6c3",
+    "EV-DECISION-1c074b9f0045",
+    "EV-PLAN_VERSION-b29e7abf4b64",
+    "EV-INTENT-e8f008ee544e",
+    "EV-RESULT-0078885a8258",
+    "EV-INTENT-5c38ee7345f5",
+    "EV-RESULT-f9bce4ff4be7",
+    "EV-INTENT-d4e8e4ab5d70",
+    "EV-RESULT-a64744b5ecb5",
+    "EV-INTENT-8ab1c22ec2ce",
+    "EV-RESULT-18fd2bd5a84f",
+    "EV-ACTION_PROBE_001_VERIFICATION-0d95669be85f",
+    "EV-INTENT-e90d9d92da67",
+    "EV-RESULT-b1ec89478627",
+    "EV-INTENT-89b47b1a8316",
+    "EV-RESULT-6a35653dec3c",
+    "EV-INTENT-8b2a9f0d5175",
+    "EV-RESULT-2d039600b07f",
+    "EV-ACTION_PROBE_001_VERIFICATION-9006ab2b1c1f",
+    "EV-INTENT-b5fead5a6cb4",
+    "EV-RESULT-0f8a3af5f2bf",
+    "EV-INTENT-775ebc8b7087",
+    "EV-RESULT-b7e7e9db7a5e",
+    "EV-INTENT-4b8705a252e8",
+    "EV-RESULT-20509efe966f",
+    "EV-ACTION_PROBE_001_VERIFICATION-93702f6928f0",
+    "EV-INTENT-f64d83389fe1",
+    "EV-RESULT-d236b389a8b9",
+    "EV-INTENT-4e189d2a37a6",
+    "EV-RESULT-6fc210a5d88b",
+    "EV-INTENT-8147303c1ac3",
+    "EV-RESULT-6684536045b3",
+    "EV-ACTION_PROBE_001_VERIFICATION-1a7f8a1665c9",
+    "EV-INTENT-02cfd73a3349",
+    "EV-RESULT-d6c5f351c4e7",
+    "EV-INTENT-39d5a6c67eda",
+    "EV-RESULT-b3c554adb5ba",
+    "EV-INTENT-bb3d6d5a3a64",
+    "EV-RESULT-671715349f27",
+    "EV-ACTION_PROBE_001_VERIFICATION-8cde3d1f3e2a",
+    "EV-INTENT-d79482903daa",
+    "EV-RESULT-a2cfd0f8e3fa",
+    "EV-INTENT-7b3dc47c1c5d",
+    "EV-RESULT-331ea743a3f1",
+    "EV-INTENT-8ba29f1bfd1f",
+    "EV-RESULT-5e51b2c398be",
+    "EV-ACTION_PROBE_001_VERIFICATION-3c30609cac38",
+    "EV-INTENT-4164c74a0168",
+    "EV-RESULT-38d3227edc08",
+    "EV-INTENT-dc854366f9b9",
+    "EV-RESULT-ea2b33589397",
+    "EV-INTENT-2b83e39746b5",
+    "EV-RESULT-5c3999645615",
+    "EV-ACTION_PROBE_001_VERIFICATION-c19311ac05b6",
+    "EV-INTENT-fd1cd3ab8050",
+    "EV-RESULT-cae739746851",
+    "EV-INTENT-c06baa42d168",
+    "EV-RESULT-2b1a1239fd3b",
+    "EV-INTENT-eb4a3c2f0eab",
+    "EV-RESULT-90ea1bddc880",
+    "EV-ACTION_PROBE_001_VERIFICATION-ce8044cb6a79",
+    "EV-INTENT-216ed74ba8cd",
+    "EV-RESULT-7471754fe354",
+    "EV-INTENT-8dcc20a679dc",
+    "EV-RESULT-e79e2dd7d7ed",
+    "EV-INTENT-9042dab26e2c",
+    "EV-RESULT-b83ade23e148",
+    "EV-ACTION_PROBE_001_VERIFICATION-4bdb99804b9c",
+    "EV-INTENT-0a27388ebbc1",
+    "EV-RESULT-597a6a0bee28",
+    "EV-INTENT-cca5e3eef35d",
+    "EV-RESULT-f781e95739a2",
+    "EV-INTENT-6636c0fca459",
+    "EV-RESULT-489e185a706d",
+    "EV-ACTION_PROBE_001_VERIFICATION-df20ac3a19c9",
+    "EV-DECISION-b61dab24a609",
+    "EV-PLAN_VERSION-02f40117e833",
+    "EV-INTENT-4690fe2ab5e1",
+    "EV-RESULT-0b0fb029ab46",
+    "EV-INTENT-69dcbc04a5f1",
+    "EV-RESULT-513686129e00",
+    "EV-INTENT-036f74b5ca8d",
+    "EV-RESULT-6fb1ff82a5aa",
+    "EV-INTENT-6be88086144d",
+    "EV-RESULT-35175676240a",
+    "EV-ACTION_PROBE_001_VERIFICATION-f99ab2cf1da2",
+    "EV-ACTION_PROBE_001_VERIFICATION-6d2b2bfe2b83",
+    "EV-ACTION_PROBE_001_VERIFICATION-6009d6bbc341",
+    "EV-ACTION_PROBE_001_VERIFICATION-23f7f6efc4dd",
+    "EV-ACTION_PROBE_001_VERIFICATION-bd73f07b53aa",
+    "EV-DECISION-223614f08ead",
+    "EV-PLAN_VERSION-3c3928bce3aa",
+    "EV-DECISION-1d614b213489",
+    "EV-REFUSAL_OBS-4b59c87cc58b"
+  ],
+  "final_state": {
+    "schema_version": "1.0",
+    "run_id": "RUN-DASH-c1013fe1aac6468ca1dc6021d6f01118",
+    "scenario_id": "SCN-001",
+    "objective_id": "OBJ-AUTONOMOUS-001",
+    "phase": "RECON",
+    "remaining_budget": {
+      "actions": 0,
+      "requests": 0,
+      "seconds": 3600.0
+    },
+    "observed_facts": [
+      {
+        "fact_id": "FACT-INTERACT-EP-1",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-ecommerce",
+        "value": "/cart/add",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-INTERACT-50f0dad8",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-INTERACT-EP-2",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-ecommerce",
+        "value": "/cart",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-INTERACT-50f0dad8",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-INTERACT-EP-3",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-ecommerce",
+        "value": "/checkout",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-INTERACT-50f0dad8",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-INTERACT-PID",
+        "fact_type": "PARAMETER",
+        "subject": "/cart/add",
+        "value": "product_id",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-INTERACT-50f0dad8",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-INTERACT-QTY",
+        "fact_type": "PARAMETER",
+        "subject": "/cart/add",
+        "value": "quantity",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-INTERACT-50f0dad8",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-INTERACT-OUT",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-WEB-001:/cart/add",
+        "value": "SUCCESS",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-INTERACT-50f0dad8",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-CONTRACT-5d2ee8e2",
+        "fact_type": "CONTROL",
+        "subject": "ENDPOINT_CONTRACT:POST /cart/add",
+        "value": "{\"method\":\"POST\",\"path\":\"/cart/add\",\"content_type\":\"application/x-www-form-urlencoded\",\"fields\":[{\"name\":\"product_id\",\"type\":\"hidden\",\"required\":false,\"example\":\"1\"},{\"name\":\"quantity\",\"type\":\"number\",\"required\":false,\"example\":\"1\",\"min\":1.0,\"max\":5.0}]}",
+        "confidence": 1.0,
+        "source_observation_id": "OBS-INTERACT-50f0dad8",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-TGT-lab-ecommerce",
+        "fact_type": "TARGET",
+        "subject": "lab-ecommerce",
+        "value": "lab-ecommerce",
+        "confidence": 1.0,
+        "source_observation_id": "OBS-TGT-fd5010d9",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-SVC-lab-ecommerce",
+        "fact_type": "SERVICE",
+        "subject": "lab-ecommerce",
+        "value": "HTTP",
+        "confidence": 1.0,
+        "source_observation_id": "OBS-TGT-fd5010d9",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-EP-ROOT-lab-ecommerce",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-ecommerce",
+        "value": "/health",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-TGT-fd5010d9",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-c4ff2c8b",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-c9f44b42",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-08ab178d",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:quantity",
+        "value": "CONTRACT_REJECTED",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-c9f44b42",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-3747c089",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-c9f44b42",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-1077d112",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:quantity",
+        "value": "CONTRACT_REJECTED",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-c9f44b42",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-fd93b4c8",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-c9f44b42",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-b5cf9660",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:quantity",
+        "value": "CONTRACT_REJECTED",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-c9f44b42",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-1996a40e",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-c9f44b42",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-fb47a303",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:quantity",
+        "value": "CONTRACT_REJECTED",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-c9f44b42",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-96f082f5",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-c9f44b42",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-18d44a6c",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:quantity",
+        "value": "CONTRACT_REJECTED",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-c9f44b42",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-129b46d5",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "{\"error\": \"Invalid request\"}",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-0d6f8679",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:product_id",
+        "value": "INPUT_REJECTED",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_type": "CONTROL",
+        "subject": "STATE_SNAPSHOT:/cart:BEFORE",
+        "value": "{\"total_cents\":0,\"quantities\":[]}",
+        "confidence": 1.0,
+        "fact_id": "FACT-STATE-BEFORE-1fa8411e",
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-a695333a",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "{\"error\": \"Invalid request\"}",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-fe19b57c",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:product_id",
+        "value": "INPUT_REJECTED",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_type": "CONTROL",
+        "subject": "STATE_SNAPSHOT:/cart:BEFORE",
+        "value": "{\"total_cents\":0,\"quantities\":[]}",
+        "confidence": 1.0,
+        "fact_id": "FACT-STATE-BEFORE-0562d615",
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-fe16f4ac",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "{\"error\": \"Invalid request\"}",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-ec7b9dc5",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:product_id",
+        "value": "INPUT_REJECTED",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_type": "CONTROL",
+        "subject": "STATE_SNAPSHOT:/cart:BEFORE",
+        "value": "{\"total_cents\":0,\"quantities\":[]}",
+        "confidence": 1.0,
+        "fact_id": "FACT-STATE-BEFORE-245ba7a3",
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-e0b729e6",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "{\"error\": \"Invalid request\"}",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-fd4aa6a0",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:product_id",
+        "value": "INPUT_REJECTED",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_type": "CONTROL",
+        "subject": "STATE_SNAPSHOT:/cart:BEFORE",
+        "value": "{\"total_cents\":0,\"quantities\":[]}",
+        "confidence": 1.0,
+        "fact_id": "FACT-STATE-BEFORE-1fb151e6",
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-53b68179",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "{\"error\": \"Invalid request\"}",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-e29255ec",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:product_id",
+        "value": "INPUT_REJECTED",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_type": "CONTROL",
+        "subject": "STATE_SNAPSHOT:/cart:BEFORE",
+        "value": "{\"total_cents\":0,\"quantities\":[]}",
+        "confidence": 1.0,
+        "fact_id": "FACT-STATE-BEFORE-59085c52",
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-a1405bb1",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "{\"error\": \"Invalid request\"}",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-eb29271b",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:product_id",
+        "value": "INPUT_REJECTED",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_type": "CONTROL",
+        "subject": "STATE_SNAPSHOT:/cart:BEFORE",
+        "value": "{\"total_cents\":0,\"quantities\":[]}",
+        "confidence": 1.0,
+        "fact_id": "FACT-STATE-BEFORE-4b567575",
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-8f5fac53",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "{\"error\": \"Invalid request\"}",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-c33347eb",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:product_id",
+        "value": "INPUT_REJECTED",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_type": "CONTROL",
+        "subject": "STATE_SNAPSHOT:/cart:BEFORE",
+        "value": "{\"total_cents\":0,\"quantities\":[]}",
+        "confidence": 1.0,
+        "fact_id": "FACT-STATE-BEFORE-93f28bf4",
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-e4b11a52",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "{\"error\": \"Invalid request\"}",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-1efe4c6e",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:product_id",
+        "value": "INPUT_REJECTED",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_type": "CONTROL",
+        "subject": "STATE_SNAPSHOT:/cart:BEFORE",
+        "value": "{\"total_cents\":0,\"quantities\":[]}",
+        "confidence": 1.0,
+        "fact_id": "FACT-STATE-BEFORE-e2e3d46c",
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-4d7aa4e9",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "{\"error\": \"Invalid request\"}",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-0be5e5e4",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:product_id",
+        "value": "INPUT_REJECTED",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_type": "CONTROL",
+        "subject": "STATE_SNAPSHOT:/cart:BEFORE",
+        "value": "{\"total_cents\":0,\"quantities\":[]}",
+        "confidence": 1.0,
+        "fact_id": "FACT-STATE-BEFORE-69340fd5",
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-7a02b595",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "{\"error\": \"Invalid request\"}",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-bdfd185d",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:product_id",
+        "value": "INPUT_REJECTED",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_type": "CONTROL",
+        "subject": "STATE_SNAPSHOT:/cart:BEFORE",
+        "value": "{\"total_cents\":0,\"quantities\":[]}",
+        "confidence": 1.0,
+        "fact_id": "FACT-STATE-BEFORE-6a5213f8",
+        "source_observation_id": "OBS-VERIF-dbb23543",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-41a74fda",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-a1a772fb",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-6931d2ee",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:quantity",
+        "value": "INCONCLUSIVE",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-a1a772fb",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_type": "CONTROL",
+        "subject": "STATE_SNAPSHOT:/cart:BEFORE",
+        "value": "{\"total_cents\":0,\"quantities\":[]}",
+        "confidence": 1.0,
+        "fact_id": "FACT-STATE-BEFORE-9ffe6a11",
+        "source_observation_id": "OBS-VERIF-a1a772fb",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_type": "CONTROL",
+        "subject": "STATE_SNAPSHOT:/cart:AFTER_PAYLOAD",
+        "value": "{\"total_cents\":649995,\"quantities\":[5]}",
+        "confidence": 1.0,
+        "fact_id": "FACT-STATE-AFTER_PAYLOAD-174422d7",
+        "source_observation_id": "OBS-VERIF-a1a772fb",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-STATE-DIFF-e346cb6d",
+        "fact_type": "CONTROL",
+        "subject": "STATE_DIFF:/cart:payload",
+        "value": "{\"total_delta_cents\":649995,\"quantity_delta\":5,\"changed\":true}",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-VERIF-a1a772fb",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-7e4a5cff",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-a1a772fb",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-0c98e67d",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:quantity",
+        "value": "INCONCLUSIVE",
+        "confidence": 0.0,
+        "source_observation_id": "OBS-VERIF-a1a772fb",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-4afa97b2",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-a1a772fb",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-bbd32a6e",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:quantity",
+        "value": "INCONCLUSIVE",
+        "confidence": 0.0,
+        "source_observation_id": "OBS-VERIF-a1a772fb",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-6dff6e75",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-a1a772fb",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-8da9f13a",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:quantity",
+        "value": "INCONCLUSIVE",
+        "confidence": 0.0,
+        "source_observation_id": "OBS-VERIF-a1a772fb",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-e8d40f8e",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-a1a772fb",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-554a60d6",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/cart/add:quantity",
+        "value": "INCONCLUSIVE",
+        "confidence": 0.0,
+        "source_observation_id": "OBS-VERIF-a1a772fb",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-REF-b975eb55d9784d30",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001",
+        "value": "REFUSED",
+        "confidence": 1.0,
+        "source_observation_id": "OBS-REFUSAL-827b3be8",
+        "source_kind": "DISCOVERY"
+      }
+    ],
+    "previous_actions": [
+      "ACTION-RECON-002",
+      "ACTION-RECON-001",
+      "ACTION-PROBE-001"
+    ],
+    "candidate_attempts": [],
+    "coverage": [
+      {
+        "endpoint": "/cart/add",
+        "parameter": "quantity",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "77c18c85981719cc",
+        "attempts": 0,
+        "outcomes": [
+          "CONTRACT_REJECTED"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "quantity",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "69086b77c3022407",
+        "attempts": 0,
+        "outcomes": [
+          "CONTRACT_REJECTED"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "quantity",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "d432e1884c5cc00b",
+        "attempts": 0,
+        "outcomes": [
+          "CONTRACT_REJECTED"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "quantity",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "498a82d5040a56b5",
+        "attempts": 0,
+        "outcomes": [
+          "CONTRACT_REJECTED"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "quantity",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "e4fccb5249aedd51",
+        "attempts": 0,
+        "outcomes": [
+          "CONTRACT_REJECTED"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "product_id",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "d432e1884c5cc00b",
+        "attempts": 1,
+        "outcomes": [
+          "INPUT_REJECTED"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "product_id",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "d6c92ec6d5c65962",
+        "attempts": 1,
+        "outcomes": [
+          "INPUT_REJECTED"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "product_id",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "eaf2a73d03b0156d",
+        "attempts": 1,
+        "outcomes": [
+          "INPUT_REJECTED"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "product_id",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "1a9a9e7e5301edc1",
+        "attempts": 1,
+        "outcomes": [
+          "INPUT_REJECTED"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "product_id",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "d1f47e5a47cb4cb2",
+        "attempts": 1,
+        "outcomes": [
+          "INPUT_REJECTED"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "product_id",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "6ff9b36b101bf949",
+        "attempts": 1,
+        "outcomes": [
+          "INPUT_REJECTED"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "product_id",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "1bad6b8cf97131fc",
+        "attempts": 1,
+        "outcomes": [
+          "INPUT_REJECTED"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "product_id",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "69086b77c3022407",
+        "attempts": 1,
+        "outcomes": [
+          "INPUT_REJECTED"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "product_id",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "5be15026ea4de6bf",
+        "attempts": 1,
+        "outcomes": [
+          "INPUT_REJECTED"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "product_id",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "5feceb66ffc86f38",
+        "attempts": 1,
+        "outcomes": [
+          "INPUT_REJECTED"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "quantity",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "ef2d127de37b942b",
+        "attempts": 1,
+        "outcomes": [
+          "INCONCLUSIVE"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "quantity",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "6b86b273ff34fce1",
+        "attempts": 0,
+        "outcomes": [
+          "INCONCLUSIVE"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "quantity",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "d4735e3a265e16ee",
+        "attempts": 0,
+        "outcomes": [
+          "INCONCLUSIVE"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "quantity",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "4e07408562bedb8b",
+        "attempts": 0,
+        "outcomes": [
+          "INCONCLUSIVE"
+        ]
+      },
+      {
+        "endpoint": "/cart/add",
+        "parameter": "quantity",
+        "method": "POST",
+        "identity": "SES-4f773ebf63b2",
+        "family": "SQLI",
+        "payload_fp": "4b227777d4dd1fc6",
+        "attempts": 0,
+        "outcomes": [
+          "INCONCLUSIVE"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "run_id": "RUN-DASH-c1013fe1aac6468ca1dc6021d6f01118",
+    "goal": "Cold_Start assessment on lab-ecommerce (autonomous)",
+    "state": "COMPLETED",
+    "mode": "autonomous",
+    "control_mode": "AUTONOMOUS",
+    "execution_scope": "cold_start",
+    "target_id": "lab-ecommerce",
+    "data_origin": "REAL_LAB",
+    "simulated": false,
+    "started_at_utc": "2026-12-29T04:07:02.453174Z",
+    "ended_at_utc": "2026-12-29T04:11:53.030467Z",
+    "duration_ms": 290577,
+    "agents": [
+      {
+        "agent_id": "autonomous-runner",
+        "name": "Autonomous Runner",
+        "role": "Closed-loop orchestrator, safety gate & capability dispatcher",
+        "kind": "orchestrator",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "current_step_id": "STEP-c1013fe1-006",
+        "current_action": "ACTION-PROBE-001",
+        "started_at_utc": "2026-12-29T04:07:02.453174Z",
+        "ended_at_utc": "2026-12-29T04:11:53.030467Z",
+        "duration_ms": 290577,
+        "tool_call_ids": [
+          "CALL-8a0d83de5a46",
+          "CALL-6232ee7c8ff2",
+          "CALL-58a9d4acfdcd",
+          "CALL-a8664b5c260a"
+        ],
+        "step_ids": [
+          "STEP-c1013fe1-001",
+          "STEP-c1013fe1-002",
+          "STEP-c1013fe1-003",
+          "STEP-c1013fe1-004",
+          "STEP-c1013fe1-005",
+          "STEP-c1013fe1-006"
+        ],
+        "error": null,
+        "details": {
+          "control_mode": "AUTONOMOUS",
+          "execution_scope": "cold_start"
+        }
+      },
+      {
+        "agent_id": "llm-planner",
+        "name": "LLM Planner",
+        "role": "Observed-state action proposal via LLM provider",
+        "kind": "planner",
+        "state": "NOT_RUN",
+        "is_planned": true,
+        "is_executed": false,
+        "current_step_id": null,
+        "current_action": null,
+        "started_at_utc": null,
+        "ended_at_utc": null,
+        "duration_ms": null,
+        "tool_call_ids": [],
+        "step_ids": [
+          "STEP-c1013fe1-001",
+          "STEP-c1013fe1-002",
+          "STEP-c1013fe1-003",
+          "STEP-c1013fe1-004",
+          "STEP-c1013fe1-005"
+        ],
+        "error": null,
+        "details": {
+          "requested_planner": "llm"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "step_id": "STEP-c1013fe1-001",
+        "decision": null,
+        "review_id": null,
+        "iteration": 1,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": "ACTION-RECON-001",
+        "title": "ACTION-RECON-001 (Iter 1)",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [],
+        "waiting_for": null,
+        "hypothesis_id": null,
+        "resource_ref": null,
+        "parameter_name": null,
+        "safety_decision": "APPROVED",
+        "safety_reason": "SAFETY_GATE_PASSED",
+        "outcome": "SUCCESS",
+        "started_at_utc": "2026-12-29T04:07:09.023379Z",
+        "ended_at_utc": "2026-12-29T04:07:28.831623Z",
+        "updated_at_utc": "2026-12-29T04:07:28.839161Z",
+        "duration_ms": 42,
+        "tool_call_ids": [
+          "CALL-8a0d83de5a46"
+        ],
+        "evidence_ids": [
+          "EV-INTENT-475989609eed",
+          "EV-RESULT-0af99882e873"
+        ],
+        "finding_ids": [],
+        "error": null
+      },
+      {
+        "step_id": "STEP-c1013fe1-002",
+        "decision": null,
+        "review_id": null,
+        "iteration": 2,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": "ACTION-PROBE-001",
+        "title": "ACTION-PROBE-001 (Iter 2)",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [
+          "STEP-c1013fe1-001"
+        ],
+        "waiting_for": null,
+        "hypothesis_id": "HYP-CART-QUANTITY",
+        "resource_ref": "/cart/add",
+        "parameter_name": "quantity",
+        "safety_decision": "APPROVED",
+        "safety_reason": "SAFETY_GATE_PASSED",
+        "outcome": "SUCCESS",
+        "started_at_utc": "2026-12-29T04:07:28.840870Z",
+        "ended_at_utc": "2026-12-29T04:08:26.166783Z",
+        "updated_at_utc": "2026-12-29T04:08:26.171399Z",
+        "duration_ms": 39,
+        "tool_call_ids": [
+          "CALL-6232ee7c8ff2"
+        ],
+        "evidence_ids": [
+          "EV-ACTION_PROBE_001_VERIFICATION-21cb52328867",
+          "EV-ACTION_PROBE_001_VERIFICATION-c58d5d0ec345",
+          "EV-ACTION_PROBE_001_VERIFICATION-0eb89a2754ef",
+          "EV-ACTION_PROBE_001_VERIFICATION-dae98df9197a",
+          "EV-ACTION_PROBE_001_VERIFICATION-8f4642d1d6c3"
+        ],
+        "finding_ids": [],
+        "error": null
+      },
+      {
+        "step_id": "STEP-c1013fe1-003",
+        "decision": null,
+        "review_id": null,
+        "iteration": 3,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": "ACTION-PROBE-001",
+        "title": "ACTION-PROBE-001 (Iter 3)",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [
+          "STEP-c1013fe1-002"
+        ],
+        "waiting_for": null,
+        "hypothesis_id": "HYP-CART-QUANTITY",
+        "resource_ref": "/cart/add",
+        "parameter_name": "product_id",
+        "safety_decision": "APPROVED",
+        "safety_reason": "SAFETY_GATE_PASSED",
+        "outcome": "SUCCESS",
+        "started_at_utc": "2026-12-29T04:08:26.172107Z",
+        "ended_at_utc": "2026-12-29T04:09:23.854234Z",
+        "updated_at_utc": "2026-12-29T04:09:23.874695Z",
+        "duration_ms": 8189,
+        "tool_call_ids": [
+          "CALL-58a9d4acfdcd"
+        ],
+        "evidence_ids": [
+          "EV-INTENT-8ab1c22ec2ce",
+          "EV-RESULT-18fd2bd5a84f",
+          "EV-ACTION_PROBE_001_VERIFICATION-0d95669be85f",
+          "EV-INTENT-8b2a9f0d5175",
+          "EV-RESULT-2d039600b07f",
+          "EV-ACTION_PROBE_001_VERIFICATION-9006ab2b1c1f",
+          "EV-INTENT-4b8705a252e8",
+          "EV-RESULT-20509efe966f",
+          "EV-ACTION_PROBE_001_VERIFICATION-93702f6928f0",
+          "EV-INTENT-8147303c1ac3",
+          "EV-RESULT-6684536045b3",
+          "EV-ACTION_PROBE_001_VERIFICATION-1a7f8a1665c9",
+          "EV-INTENT-bb3d6d5a3a64",
+          "EV-RESULT-671715349f27",
+          "EV-ACTION_PROBE_001_VERIFICATION-8cde3d1f3e2a",
+          "EV-INTENT-8ba29f1bfd1f",
+          "EV-RESULT-5e51b2c398be",
+          "EV-ACTION_PROBE_001_VERIFICATION-3c30609cac38",
+          "EV-INTENT-2b83e39746b5",
+          "EV-RESULT-5c3999645615",
+          "EV-ACTION_PROBE_001_VERIFICATION-c19311ac05b6",
+          "EV-INTENT-eb4a3c2f0eab",
+          "EV-RESULT-90ea1bddc880",
+          "EV-ACTION_PROBE_001_VERIFICATION-ce8044cb6a79",
+          "EV-INTENT-9042dab26e2c",
+          "EV-RESULT-b83ade23e148",
+          "EV-ACTION_PROBE_001_VERIFICATION-4bdb99804b9c",
+          "EV-INTENT-6636c0fca459",
+          "EV-RESULT-489e185a706d",
+          "EV-ACTION_PROBE_001_VERIFICATION-df20ac3a19c9"
+        ],
+        "finding_ids": [],
+        "error": null
+      },
+      {
+        "step_id": "STEP-c1013fe1-004",
+        "decision": null,
+        "review_id": null,
+        "iteration": 4,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": "ACTION-PROBE-001",
+        "title": "ACTION-PROBE-001 (Iter 4)",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [
+          "STEP-c1013fe1-003"
+        ],
+        "waiting_for": null,
+        "hypothesis_id": "HYP-CART-QUANTITY",
+        "resource_ref": "/cart/add",
+        "parameter_name": "quantity",
+        "safety_decision": "APPROVED",
+        "safety_reason": "SAFETY_GATE_PASSED",
+        "outcome": "SUCCESS",
+        "started_at_utc": "2026-12-29T04:09:23.876330Z",
+        "ended_at_utc": "2026-12-29T04:10:17.122706Z",
+        "updated_at_utc": "2026-12-29T04:10:17.151180Z",
+        "duration_ms": 1112,
+        "tool_call_ids": [
+          "CALL-a8664b5c260a"
+        ],
+        "evidence_ids": [
+          "EV-INTENT-036f74b5ca8d",
+          "EV-RESULT-6fb1ff82a5aa",
+          "EV-ACTION_PROBE_001_VERIFICATION-f99ab2cf1da2",
+          "EV-ACTION_PROBE_001_VERIFICATION-6d2b2bfe2b83",
+          "EV-ACTION_PROBE_001_VERIFICATION-6009d6bbc341",
+          "EV-ACTION_PROBE_001_VERIFICATION-23f7f6efc4dd",
+          "EV-ACTION_PROBE_001_VERIFICATION-bd73f07b53aa"
+        ],
+        "finding_ids": [],
+        "error": null
+      },
+      {
+        "step_id": "STEP-c1013fe1-005",
+        "decision": null,
+        "review_id": null,
+        "iteration": 5,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": "ACTION-PROBE-001",
+        "title": "ACTION-PROBE-001 (Iter 5)",
+        "state": "DENIED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [
+          "STEP-c1013fe1-004"
+        ],
+        "waiting_for": null,
+        "hypothesis_id": "HYP-CART-QUANTITY",
+        "resource_ref": "/cart/add",
+        "parameter_name": "product_id",
+        "safety_decision": "DENIED",
+        "safety_reason": "BUDGET_EXHAUSTED",
+        "outcome": "DENIED",
+        "started_at_utc": "2026-12-29T04:10:17.154122Z",
+        "ended_at_utc": "2026-12-29T04:11:52.549753Z",
+        "updated_at_utc": "2026-12-29T04:11:52.554897Z",
+        "duration_ms": 95395,
+        "tool_call_ids": [],
+        "evidence_ids": [
+          "EV-DECISION-1d614b213489"
+        ],
+        "finding_ids": [],
+        "error": null
+      },
+      {
+        "step_id": "STEP-c1013fe1-006",
+        "decision": null,
+        "review_id": null,
+        "iteration": 6,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": null,
+        "title": "Step 6",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [
+          "STEP-c1013fe1-005"
+        ],
+        "waiting_for": null,
+        "hypothesis_id": null,
+        "resource_ref": null,
+        "parameter_name": null,
+        "safety_decision": null,
+        "safety_reason": null,
+        "outcome": null,
+        "started_at_utc": "2026-12-29T04:11:52.555889Z",
+        "ended_at_utc": "2026-12-29T04:11:52.556889Z",
+        "updated_at_utc": "2026-12-29T04:11:52.556889Z",
+        "duration_ms": 1,
+        "tool_call_ids": [],
+        "evidence_ids": [],
+        "finding_ids": [],
+        "error": null
+      }
+    ],
+    "reviews": [],
+    "tool_calls": [
+      {
+        "tool_call_id": "CALL-8a0d83de5a46",
+        "tool_name": "HealthProbe",
+        "tool_category": "recon",
+        "attempt": 1,
+        "previous_tool_call_id": null,
+        "agent_id": "autonomous-runner",
+        "step_id": "STEP-c1013fe1-001",
+        "parent_step_id": "STEP-c1013fe1-001",
+        "action_id": "ACTION-RECON-001",
+        "target": "lab-ecommerce",
+        "config": {
+          "path": "/health",
+          "method": "GET"
+        },
+        "stage": "COMPLETED",
+        "stages_completed": [
+          "PROBE_HEALTH"
+        ],
+        "last_activity": "GET /health -> HTTP 200",
+        "started_at_utc": "2026-12-29T04:07:28.780657Z",
+        "ended_at_utc": "2026-12-29T04:07:28.815171Z",
+        "updated_at_utc": "2026-12-29T04:07:28.815171Z",
+        "duration_ms": 35,
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "error": null,
+        "metrics": {
+          "dispatches_made": 1,
+          "http_status": 200
+        },
+        "tool_details": {
+          "probes": [
+            {
+              "stage": "PROBE_HEALTH",
+              "method": "GET",
+              "path": "/health",
+              "http_status": 200
+            }
+          ]
+        },
+        "evidence_ids": [
+          "EV-INTENT-475989609eed",
+          "EV-RESULT-0af99882e873"
+        ],
+        "finding_ids": []
+      },
+      {
+        "tool_call_id": "CALL-6232ee7c8ff2",
+        "tool_name": "FreeFormProbeExecutor",
+        "tool_category": "verifier",
+        "attempt": 1,
+        "previous_tool_call_id": null,
+        "agent_id": "autonomous-runner",
+        "step_id": "STEP-c1013fe1-002",
+        "parent_step_id": "STEP-c1013fe1-002",
+        "action_id": "ACTION-PROBE-001",
+        "target": "lab-ecommerce",
+        "config": {
+          "action_id": "ACTION-PROBE-001",
+          "target_id": "lab-ecommerce",
+          "resource_ref": "/cart/add",
+          "parameter_name": "quantity",
+          "hypothesis_id": "HYP-CART-QUANTITY"
+        },
+        "stage": "COMPLETED",
+        "stages_completed": [],
+        "last_activity": "FreeFormProbeExecutor: INCONCLUSIVE",
+        "started_at_utc": "2026-12-29T04:08:26.124418Z",
+        "ended_at_utc": "2026-12-29T04:08:26.155211Z",
+        "updated_at_utc": "2026-12-29T04:08:26.155211Z",
+        "duration_ms": 28,
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "error": null,
+        "metrics": {
+          "dispatches_made": 0,
+          "findings_count": 0
+        },
+        "tool_details": {
+          "classification": "INCONCLUSIVE",
+          "reason": "BATCH: 5 variants, 0 proven; best=INCONCLUSIVE",
+          "resource_ref": "/cart/add",
+          "parameter_name": "quantity",
+          "probes": []
+        },
+        "evidence_ids": [
+          "EV-ACTION_PROBE_001_VERIFICATION-21cb52328867",
+          "EV-ACTION_PROBE_001_VERIFICATION-c58d5d0ec345",
+          "EV-ACTION_PROBE_001_VERIFICATION-0eb89a2754ef",
+          "EV-ACTION_PROBE_001_VERIFICATION-dae98df9197a",
+          "EV-ACTION_PROBE_001_VERIFICATION-8f4642d1d6c3"
+        ],
+        "finding_ids": []
+      },
+      {
+        "tool_call_id": "CALL-58a9d4acfdcd",
+        "tool_name": "FreeFormProbeExecutor",
+        "tool_category": "verifier",
+        "attempt": 1,
+        "previous_tool_call_id": null,
+        "agent_id": "autonomous-runner",
+        "step_id": "STEP-c1013fe1-003",
+        "parent_step_id": "STEP-c1013fe1-003",
+        "action_id": "ACTION-PROBE-001",
+        "target": "lab-ecommerce",
+        "config": {
+          "action_id": "ACTION-PROBE-001",
+          "target_id": "lab-ecommerce",
+          "resource_ref": "/cart/add",
+          "parameter_name": "product_id",
+          "hypothesis_id": "HYP-CART-QUANTITY"
+        },
+        "stage": "COMPLETED",
+        "stages_completed": [
+          "PROBE_PAYLOAD",
+          "PROBE_PAYLOAD",
+          "PROBE_PAYLOAD",
+          "PROBE_PAYLOAD",
+          "PROBE_PAYLOAD",
+          "PROBE_PAYLOAD",
+          "PROBE_PAYLOAD",
+          "PROBE_PAYLOAD",
+          "PROBE_PAYLOAD",
+          "PROBE_PAYLOAD"
+        ],
+        "last_activity": "FreeFormProbeExecutor: INCONCLUSIVE",
+        "started_at_utc": "2026-12-29T04:09:15.658656Z",
+        "ended_at_utc": "2026-12-29T04:09:23.832289Z",
+        "updated_at_utc": "2026-12-29T04:09:23.832289Z",
+        "duration_ms": 8166,
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "error": null,
+        "metrics": {
+          "dispatches_made": 31,
+          "findings_count": 0
+        },
+        "tool_details": {
+          "classification": "INCONCLUSIVE",
+          "reason": "BATCH: 10 variants, 0 proven; best=INCONCLUSIVE",
+          "resource_ref": "/cart/add",
+          "parameter_name": "product_id",
+          "probes": [
+            {
+              "stage": "PROBE_PAYLOAD",
+              "method": "POST",
+              "path": "/cart/add",
+              "http_status": 400,
+              "outcome": "FAILURE",
+              "truncated": false,
+              "intent_evidence_id": "EV-INTENT-8ab1c22ec2ce",
+              "result_evidence_id": "EV-RESULT-18fd2bd5a84f"
+            },
+            {
+              "stage": "PROBE_PAYLOAD",
+              "method": "POST",
+              "path": "/cart/add",
+              "http_status": 400,
+              "outcome": "FAILURE",
+              "truncated": false,
+              "intent_evidence_id": "EV-INTENT-8b2a9f0d5175",
+              "result_evidence_id": "EV-RESULT-2d039600b07f"
+            },
+            {
+              "stage": "PROBE_PAYLOAD",
+              "method": "POST",
+              "path": "/cart/add",
+              "http_status": 400,
+              "outcome": "FAILURE",
+              "truncated": false,
+              "intent_evidence_id": "EV-INTENT-4b8705a252e8",
+              "result_evidence_id": "EV-RESULT-20509efe966f"
+            },
+            {
+              "stage": "PROBE_PAYLOAD",
+              "method": "POST",
+              "path": "/cart/add",
+              "http_status": 400,
+              "outcome": "FAILURE",
+              "truncated": false,
+              "intent_evidence_id": "EV-INTENT-8147303c1ac3",
+              "result_evidence_id": "EV-RESULT-6684536045b3"
+            },
+            {
+              "stage": "PROBE_PAYLOAD",
+              "method": "POST",
+              "path": "/cart/add",
+              "http_status": 400,
+              "outcome": "FAILURE",
+              "truncated": false,
+              "intent_evidence_id": "EV-INTENT-bb3d6d5a3a64",
+              "result_evidence_id": "EV-RESULT-671715349f27"
+            },
+            {
+              "stage": "PROBE_PAYLOAD",
+              "method": "POST",
+              "path": "/cart/add",
+              "http_status": 400,
+              "outcome": "FAILURE",
+              "truncated": false,
+              "intent_evidence_id": "EV-INTENT-8ba29f1bfd1f",
+              "result_evidence_id": "EV-RESULT-5e51b2c398be"
+            },
+            {
+              "stage": "PROBE_PAYLOAD",
+              "method": "POST",
+              "path": "/cart/add",
+              "http_status": 400,
+              "outcome": "FAILURE",
+              "truncated": false,
+              "intent_evidence_id": "EV-INTENT-2b83e39746b5",
+              "result_evidence_id": "EV-RESULT-5c3999645615"
+            },
+            {
+              "stage": "PROBE_PAYLOAD",
+              "method": "POST",
+              "path": "/cart/add",
+              "http_status": 400,
+              "outcome": "FAILURE",
+              "truncated": false,
+              "intent_evidence_id": "EV-INTENT-eb4a3c2f0eab",
+              "result_evidence_id": "EV-RESULT-90ea1bddc880"
+            },
+            {
+              "stage": "PROBE_PAYLOAD",
+              "method": "POST",
+              "path": "/cart/add",
+              "http_status": 400,
+              "outcome": "FAILURE",
+              "truncated": false,
+              "intent_evidence_id": "EV-INTENT-9042dab26e2c",
+              "result_evidence_id": "EV-RESULT-b83ade23e148"
+            },
+            {
+              "stage": "PROBE_PAYLOAD",
+              "method": "POST",
+              "path": "/cart/add",
+              "http_status": 400,
+              "outcome": "FAILURE",
+              "truncated": false,
+              "intent_evidence_id": "EV-INTENT-6636c0fca459",
+              "result_evidence_id": "EV-RESULT-489e185a706d"
+            }
+          ]
+        },
+        "evidence_ids": [
+          "EV-INTENT-8ab1c22ec2ce",
+          "EV-RESULT-18fd2bd5a84f",
+          "EV-ACTION_PROBE_001_VERIFICATION-0d95669be85f",
+          "EV-INTENT-8b2a9f0d5175",
+          "EV-RESULT-2d039600b07f",
+          "EV-ACTION_PROBE_001_VERIFICATION-9006ab2b1c1f",
+          "EV-INTENT-4b8705a252e8",
+          "EV-RESULT-20509efe966f",
+          "EV-ACTION_PROBE_001_VERIFICATION-93702f6928f0",
+          "EV-INTENT-8147303c1ac3",
+          "EV-RESULT-6684536045b3",
+          "EV-ACTION_PROBE_001_VERIFICATION-1a7f8a1665c9",
+          "EV-INTENT-bb3d6d5a3a64",
+          "EV-RESULT-671715349f27",
+          "EV-ACTION_PROBE_001_VERIFICATION-8cde3d1f3e2a",
+          "EV-INTENT-8ba29f1bfd1f",
+          "EV-RESULT-5e51b2c398be",
+          "EV-ACTION_PROBE_001_VERIFICATION-3c30609cac38",
+          "EV-INTENT-2b83e39746b5",
+          "EV-RESULT-5c3999645615",
+          "EV-ACTION_PROBE_001_VERIFICATION-c19311ac05b6",
+          "EV-INTENT-eb4a3c2f0eab",
+          "EV-RESULT-90ea1bddc880",
+          "EV-ACTION_PROBE_001_VERIFICATION-ce8044cb6a79",
+          "EV-INTENT-9042dab26e2c",
+          "EV-RESULT-b83ade23e148",
+          "EV-ACTION_PROBE_001_VERIFICATION-4bdb99804b9c",
+          "EV-INTENT-6636c0fca459",
+          "EV-RESULT-489e185a706d",
+          "EV-ACTION_PROBE_001_VERIFICATION-df20ac3a19c9"
+        ],
+        "finding_ids": []
+      },
+      {
+        "tool_call_id": "CALL-a8664b5c260a",
+        "tool_name": "FreeFormProbeExecutor",
+        "tool_category": "verifier",
+        "attempt": 1,
+        "previous_tool_call_id": null,
+        "agent_id": "autonomous-runner",
+        "step_id": "STEP-c1013fe1-004",
+        "parent_step_id": "STEP-c1013fe1-004",
+        "action_id": "ACTION-PROBE-001",
+        "target": "lab-ecommerce",
+        "config": {
+          "action_id": "ACTION-PROBE-001",
+          "target_id": "lab-ecommerce",
+          "resource_ref": "/cart/add",
+          "parameter_name": "quantity",
+          "hypothesis_id": "HYP-CART-QUANTITY"
+        },
+        "stage": "COMPLETED",
+        "stages_completed": [
+          "PROBE_PAYLOAD",
+          "PROBE_CONTROL",
+          "PROBE_PAYLOAD",
+          "PROBE_PAYLOAD",
+          "PROBE_PAYLOAD",
+          "PROBE_PAYLOAD"
+        ],
+        "last_activity": "FreeFormProbeExecutor: INCONCLUSIVE",
+        "started_at_utc": "2026-12-29T04:10:15.999746Z",
+        "ended_at_utc": "2026-12-29T04:10:17.102512Z",
+        "updated_at_utc": "2026-12-29T04:10:17.102512Z",
+        "duration_ms": 1100,
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "error": null,
+        "metrics": {
+          "dispatches_made": 4,
+          "findings_count": 0
+        },
+        "tool_details": {
+          "classification": "INCONCLUSIVE",
+          "reason": "BATCH: 5 variants, 0 proven; best=INCONCLUSIVE",
+          "resource_ref": "/cart/add",
+          "parameter_name": "quantity",
+          "probes": [
+            {
+              "stage": "PROBE_PAYLOAD",
+              "method": "POST",
+              "path": "/cart/add",
+              "http_status": 302,
+              "outcome": "SUCCESS",
+              "truncated": false,
+              "intent_evidence_id": "EV-INTENT-036f74b5ca8d",
+              "result_evidence_id": "EV-RESULT-6fb1ff82a5aa"
+            },
+            {
+              "stage": "PROBE_CONTROL",
+              "method": "POST",
+              "path": "/cart/add",
+              "http_status": 0,
+              "outcome": "DENIED",
+              "truncated": false,
+              "intent_evidence_id": null,
+              "result_evidence_id": null
+            },
+            {
+              "stage": "PROBE_PAYLOAD",
+              "method": "POST",
+              "path": "/cart/add",
+              "http_status": 0,
+              "outcome": "DENIED",
+              "truncated": false,
+              "intent_evidence_id": null,
+              "result_evidence_id": null
+            },
+            {
+              "stage": "PROBE_PAYLOAD",
+              "method": "POST",
+              "path": "/cart/add",
+              "http_status": 0,
+              "outcome": "DENIED",
+              "truncated": false,
+              "intent_evidence_id": null,
+              "result_evidence_id": null
+            },
+            {
+              "stage": "PROBE_PAYLOAD",
+              "method": "POST",
+              "path": "/cart/add",
+              "http_status": 0,
+              "outcome": "DENIED",
+              "truncated": false,
+              "intent_evidence_id": null,
+              "result_evidence_id": null
+            },
+            {
+              "stage": "PROBE_PAYLOAD",
+              "method": "POST",
+              "path": "/cart/add",
+              "http_status": 0,
+              "outcome": "DENIED",
+              "truncated": false,
+              "intent_evidence_id": null,
+              "result_evidence_id": null
+            }
+          ]
+        },
+        "evidence_ids": [
+          "EV-INTENT-036f74b5ca8d",
+          "EV-RESULT-6fb1ff82a5aa",
+          "EV-ACTION_PROBE_001_VERIFICATION-f99ab2cf1da2",
+          "EV-ACTION_PROBE_001_VERIFICATION-6d2b2bfe2b83",
+          "EV-ACTION_PROBE_001_VERIFICATION-6009d6bbc341",
+          "EV-ACTION_PROBE_001_VERIFICATION-23f7f6efc4dd",
+          "EV-ACTION_PROBE_001_VERIFICATION-bd73f07b53aa"
+        ],
+        "finding_ids": []
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "EDGE-DEL-autonomous-runner-llm-planner",
+        "source": "autonomous-runner",
+        "target": "llm-planner",
+        "kind": "delegate",
+        "label": "orchestrates",
+        "state": "NOT_RUN",
+        "active": false,
+        "step_id": null,
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-DEP-STEP-c1013fe1-001-STEP-c1013fe1-002",
+        "source": "STEP-c1013fe1-001",
+        "target": "STEP-c1013fe1-002",
+        "kind": "depends_on",
+        "label": "next",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-c1013fe1-002",
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-DEP-STEP-c1013fe1-002-STEP-c1013fe1-003",
+        "source": "STEP-c1013fe1-002",
+        "target": "STEP-c1013fe1-003",
+        "kind": "depends_on",
+        "label": "next",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-c1013fe1-003",
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-DEP-STEP-c1013fe1-003-STEP-c1013fe1-004",
+        "source": "STEP-c1013fe1-003",
+        "target": "STEP-c1013fe1-004",
+        "kind": "depends_on",
+        "label": "next",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-c1013fe1-004",
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-DEP-STEP-c1013fe1-004-STEP-c1013fe1-005",
+        "source": "STEP-c1013fe1-004",
+        "target": "STEP-c1013fe1-005",
+        "kind": "depends_on",
+        "label": "next",
+        "state": "DENIED",
+        "active": false,
+        "step_id": "STEP-c1013fe1-005",
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-DEP-STEP-c1013fe1-005-STEP-c1013fe1-006",
+        "source": "STEP-c1013fe1-005",
+        "target": "STEP-c1013fe1-006",
+        "kind": "depends_on",
+        "label": "next",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-c1013fe1-006",
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-TOOL-autonomous-runner-CALL-8a0d83de5a46",
+        "source": "autonomous-runner",
+        "target": "CALL-8a0d83de5a46",
+        "kind": "invoke_tool",
+        "label": "HealthProbe",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-c1013fe1-001",
+        "tool_call_id": "CALL-8a0d83de5a46"
+      },
+      {
+        "edge_id": "EDGE-STEP-TOOL-STEP-c1013fe1-001-CALL-8a0d83de5a46",
+        "source": "STEP-c1013fe1-001",
+        "target": "CALL-8a0d83de5a46",
+        "kind": "invoke_tool",
+        "label": "attempt 1",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-c1013fe1-001",
+        "tool_call_id": "CALL-8a0d83de5a46"
+      },
+      {
+        "edge_id": "EDGE-TOOL-autonomous-runner-CALL-6232ee7c8ff2",
+        "source": "autonomous-runner",
+        "target": "CALL-6232ee7c8ff2",
+        "kind": "invoke_tool",
+        "label": "FreeFormProbeExecutor",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-c1013fe1-002",
+        "tool_call_id": "CALL-6232ee7c8ff2"
+      },
+      {
+        "edge_id": "EDGE-STEP-TOOL-STEP-c1013fe1-002-CALL-6232ee7c8ff2",
+        "source": "STEP-c1013fe1-002",
+        "target": "CALL-6232ee7c8ff2",
+        "kind": "invoke_tool",
+        "label": "attempt 1",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-c1013fe1-002",
+        "tool_call_id": "CALL-6232ee7c8ff2"
+      },
+      {
+        "edge_id": "EDGE-TOOL-autonomous-runner-CALL-58a9d4acfdcd",
+        "source": "autonomous-runner",
+        "target": "CALL-58a9d4acfdcd",
+        "kind": "invoke_tool",
+        "label": "FreeFormProbeExecutor",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-c1013fe1-003",
+        "tool_call_id": "CALL-58a9d4acfdcd"
+      },
+      {
+        "edge_id": "EDGE-STEP-TOOL-STEP-c1013fe1-003-CALL-58a9d4acfdcd",
+        "source": "STEP-c1013fe1-003",
+        "target": "CALL-58a9d4acfdcd",
+        "kind": "invoke_tool",
+        "label": "attempt 1",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-c1013fe1-003",
+        "tool_call_id": "CALL-58a9d4acfdcd"
+      },
+      {
+        "edge_id": "EDGE-TOOL-autonomous-runner-CALL-a8664b5c260a",
+        "source": "autonomous-runner",
+        "target": "CALL-a8664b5c260a",
+        "kind": "invoke_tool",
+        "label": "FreeFormProbeExecutor",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-c1013fe1-004",
+        "tool_call_id": "CALL-a8664b5c260a"
+      },
+      {
+        "edge_id": "EDGE-STEP-TOOL-STEP-c1013fe1-004-CALL-a8664b5c260a",
+        "source": "STEP-c1013fe1-004",
+        "target": "CALL-a8664b5c260a",
+        "kind": "invoke_tool",
+        "label": "attempt 1",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-c1013fe1-004",
+        "tool_call_id": "CALL-a8664b5c260a"
+      }
+    ],
+    "planned_scope": {
+      "execution_scope": "cold_start",
+      "mode": "autonomous",
+      "planner": "llm",
+      "control_mode": "AUTONOMOUS",
+      "target_id": "lab-ecommerce",
+      "seed_path": "/",
+      "external_scanners": [],
+      "authenticated_workflow": false,
+      "active_verification": true
+    },
+    "summary": {
+      "agents_total": 2,
+      "agents_active": 0,
+      "steps_total": 6,
+      "steps_completed": 5,
+      "tool_calls_total": 4,
+      "tool_calls_running": 0,
+      "tool_calls_completed": 4,
+      "tool_calls_failed": 0,
+      "findings_count": 0,
+      "evidence_count": 45
+    }
+  },
+  "state": "COMPLETED"
+}

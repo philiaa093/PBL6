@@ -1,0 +1,1 @@
+{"action_id":"ACTION-PROBE-001","approval_id":"APP-DASH-a7b989c9b49845008859305158172224","decision":"DISPATCH_PERMITTED","depth":0,"form_fields":[],"headers":{"Cookie":"[REDACTED]"},"method":"GET","redirect_hops":0,"run_id":"RUN-DASH-c1013fe1aac6468ca1dc6021d6f01118","target_id":"lab-ecommerce","timestamp_utc":"2026-12-29T04:09:18.345110Z","url":"http://127.0.0.1:18088/cart"}

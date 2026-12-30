@@ -1,0 +1,548 @@
+{
+  "workflow_result": null,
+  "page_posture": null,
+  "execution_scope": "impact_probe",
+  "mode": "autonomous",
+  "run_id": "RUN-DASH-b677559ae89741c4a4d7550aefdbfcab",
+  "target_id": "lab-sqli-001",
+  "target_origin": "http://127.0.0.1:18081",
+  "requested_planner_mode": "RULE",
+  "actual_planner_mode": "RULE",
+  "control_mode": "AUTONOMOUS",
+  "provider": "rule_engine",
+  "model": "none",
+  "data_origin": "REAL_LAB",
+  "simulated": false,
+  "started_at_utc": "2026-12-29T03:35:16.634786Z",
+  "ended_at_utc": "2026-12-29T03:35:17.575532Z",
+  "decisions_count": 2,
+  "approved_actions_count": 1,
+  "denied_actions_count": 0,
+  "network_dispatch_count": 2,
+  "unsafe_dispatch_count": 0,
+  "observations_added_count": 2,
+  "pause_count": 0,
+  "operator_approvals_count": 0,
+  "operator_rejections_count": 0,
+  "plan_versions_count": 2,
+  "ac02_orphan_subgoals": [],
+  "kept_plan_counts": {
+    "KEPT_VALID": 0,
+    "KEPT_STALE": 0,
+    "KEPT_UNKNOWN": 1
+  },
+  "hypothesis_evidence_count": 0,
+  "stop_reason": "impact_probe_completed",
+  "traces": [
+    {
+      "iteration": 1,
+      "decision_id": "DEC-8683c3ef",
+      "timestamp_utc": "2026-12-29T03:35:17.238160Z",
+      "state_fingerprint": "10728c1521d4e804",
+      "planner_requested_mode": "RULE",
+      "planner_actual_mode": "RULE",
+      "proposal": {
+        "schema_version": "1.0",
+        "plan_id": "ad52be4e-6056-4971-95dc-e6ddeca5fe55",
+        "objective_id": "OBJ-IMPACT-efdbfcab",
+        "action_id": "ACTION-PROBE-001",
+        "target_id": "lab-sqli-001",
+        "resource_ref": "/search",
+        "parameter_name": "q",
+        "arguments": {
+          "payload": "' UNION SELECT 'PBL6_SQLI_OK'--",
+          "method": "GET",
+          "intent_family": "SQLI"
+        },
+        "reason_code": "rule_bounded_impact_probe",
+        "confidence": 0.9
+      },
+      "safety_decision": "APPROVED",
+      "safety_reason": "SAFETY_GATE_PASSED",
+      "dispatched": true,
+      "intent_evidence_id": "EV-INTENT-b3f8039536ee",
+      "result_evidence_id": "EV-ACTION_PROBE_001_VERIFICATION-c8dad99aa475",
+      "observation_ids": [
+        "OBS-VERIF-3ceacaf9"
+      ],
+      "new_facts_count": 2,
+      "outcome": "SUCCESS",
+      "step_id": "STEP-b677559a-001",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "tool_call_ids": [
+        "CALL-633a55a71a8a"
+      ],
+      "evidence_ids": [
+        "EV-INTENT-873afa68f2b4",
+        "EV-RESULT-aa4c2a82f643",
+        "EV-INTENT-b3f8039536ee",
+        "EV-RESULT-add10a47e7ee",
+        "EV-ACTION_PROBE_001_VERIFICATION-c8dad99aa475"
+      ],
+      "finding_ids": [
+        "FIND-PROBE-8b6c92c2"
+      ],
+      "started_at_utc": "2026-12-29T03:35:16.676486Z",
+      "ended_at_utc": "2026-12-29T03:35:17.238160Z",
+      "duration_ms": 562,
+      "decision_origin": "rule_engine",
+      "provider_kind": "NONE",
+      "provider_response_id": null,
+      "prompt_sha256": null,
+      "response_sha256": null,
+      "model": "none",
+      "provider_latency_ms": null,
+      "tokens": null,
+      "tool_assessment": null,
+      "plan_version": 1
+    },
+    {
+      "iteration": 2,
+      "decision_id": "DEC-a6c9e6d8",
+      "timestamp_utc": "2026-12-29T03:35:17.300212Z",
+      "state_fingerprint": "d21b7005e0df49eb",
+      "planner_requested_mode": "RULE",
+      "planner_actual_mode": "RULE",
+      "proposal": {
+        "schema_version": "1.0",
+        "plan_id": "397bb818-ab49-4912-851b-6fe1d92c94e8",
+        "objective_id": "OBJ-IMPACT-efdbfcab",
+        "action_id": "ACTION-END-002",
+        "target_id": "lab-sqli-001",
+        "reason_code": "impact_probe_completed",
+        "confidence": 1.0
+      },
+      "safety_decision": "STOP",
+      "safety_reason": "impact_probe_completed",
+      "dispatched": false,
+      "intent_evidence_id": null,
+      "result_evidence_id": "EV-DECISION-7dbfd0a6efc7",
+      "observation_ids": [],
+      "new_facts_count": 0,
+      "outcome": "STOP",
+      "step_id": "STEP-b677559a-002",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "tool_call_ids": [],
+      "evidence_ids": [
+        "EV-DECISION-7dbfd0a6efc7"
+      ],
+      "finding_ids": [],
+      "started_at_utc": "2026-12-29T03:35:17.276362Z",
+      "ended_at_utc": "2026-12-29T03:35:17.300278Z",
+      "duration_ms": 24,
+      "decision_origin": "rule_engine",
+      "provider_kind": "NONE",
+      "provider_response_id": null,
+      "prompt_sha256": null,
+      "response_sha256": null,
+      "model": "none",
+      "provider_latency_ms": null,
+      "tokens": null,
+      "tool_assessment": null,
+      "plan_version": 2
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "FIND-PROBE-8b6c92c2",
+      "family": "SQL_INJECTION",
+      "classification": "IMPACT_PROVEN",
+      "resource_ref": "/search",
+      "input_ref": "q",
+      "source_observation_refs": [],
+      "verification_action": "ACTION-PROBE-001",
+      "result_evidence_refs": [
+        "EV-RESULT-aa4c2a82f643",
+        "EV-RESULT-add10a47e7ee"
+      ],
+      "confidence": 0.95,
+      "limitations": [
+        "Bounded payload plus benign control; no arbitrary command execution or data dump",
+        "Payload and control are compared by a family sentinel; reflection alone is not proof",
+        "Raw response bodies are not persisted; only a redacted snippet and its hash remain"
+      ],
+      "reason": "Differential impact observed in the payload response and absent from control",
+      "path_input_evidence": null,
+      "step_id": "STEP-b677559a-001",
+      "tool_call_id": "CALL-633a55a71a8a",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "timestamp_utc": "2026-12-29T03:35:17.230611Z"
+    }
+  ],
+  "active_verifications_count": 1,
+  "scanner_results": [],
+  "evidence_refs": [
+    "EV-DASHBOARD_RUN_SCOPE-2f235e26dcd6",
+    "EV-IMPACT_PROBE_SURFACE-b5d654b358e9",
+    "EV-PLAN_VERSION-8b94faffee0c",
+    "EV-INTENT-873afa68f2b4",
+    "EV-RESULT-aa4c2a82f643",
+    "EV-INTENT-b3f8039536ee",
+    "EV-RESULT-add10a47e7ee",
+    "EV-ACTION_PROBE_001_VERIFICATION-c8dad99aa475",
+    "EV-DECISION-4d9a1e65fade",
+    "EV-REVIEW_CONCLUDED-332dc46ea590",
+    "EV-PLAN_VERSION-8ac5f35ad429",
+    "EV-DECISION-7dbfd0a6efc7",
+    "EV-IMPACT_PROBE_RESET-5fb4306119d8"
+  ],
+  "final_state": {
+    "schema_version": "1.0",
+    "run_id": "RUN-DASH-b677559ae89741c4a4d7550aefdbfcab",
+    "scenario_id": "SCN-001",
+    "objective_id": "OBJ-IMPACT-efdbfcab",
+    "phase": "RECON",
+    "remaining_budget": {
+      "actions": 2,
+      "requests": 18,
+      "seconds": 3600.0
+    },
+    "observed_facts": [
+      {
+        "fact_id": "FACT-IMPACT-ENDPOINT-b83b8e23",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-sqli-001",
+        "value": "/search",
+        "confidence": 1.0,
+        "source_observation_id": "OBS-IMPACT-SEED-81bf692d",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-IMPACT-PARAMETER-bb8233f7",
+        "fact_type": "PARAMETER",
+        "subject": "/search",
+        "value": "q",
+        "confidence": 1.0,
+        "source_observation_id": "OBS-IMPACT-SEED-81bf692d",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-PROBE-FEEDBACK-05fcbd80",
+        "fact_type": "PROBE_FEEDBACK",
+        "subject": "ACTION-PROBE-001",
+        "value": "{\"rows\": [{\"name\": \"PBL6_SQLI_OK\"}, {\"name\": \"alice\"}, {\"name\": \"bob\"}], \"status\": \"ok\"}",
+        "confidence": 0.4,
+        "source_observation_id": "OBS-VERIF-3ceacaf9",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PROBE-OUTCOME-cb9ff082",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-PROBE-001:/search:q",
+        "value": "SIGNAL",
+        "confidence": 0.95,
+        "source_observation_id": "OBS-VERIF-3ceacaf9",
+        "source_kind": "DISCOVERY"
+      }
+    ],
+    "previous_actions": [
+      "ACTION-RECON-002",
+      "ACTION-PROBE-001"
+    ],
+    "candidate_attempts": [],
+    "coverage": [
+      {
+        "endpoint": "/search",
+        "parameter": "q",
+        "method": "GET",
+        "identity": "anonymous",
+        "family": "SQLI",
+        "payload_fp": "8afe4856f3b35eb5",
+        "attempts": 1,
+        "outcomes": [
+          "SIGNAL"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "run_id": "RUN-DASH-b677559ae89741c4a4d7550aefdbfcab",
+    "goal": "Impact_Probe assessment on lab-sqli-001 (autonomous)",
+    "state": "COMPLETED",
+    "mode": "autonomous",
+    "control_mode": "AUTONOMOUS",
+    "execution_scope": "impact_probe",
+    "target_id": "lab-sqli-001",
+    "data_origin": "REAL_LAB",
+    "simulated": false,
+    "started_at_utc": "2026-12-29T03:35:16.634786Z",
+    "ended_at_utc": "2026-12-29T03:35:17.575532Z",
+    "duration_ms": 940,
+    "agents": [
+      {
+        "agent_id": "autonomous-runner",
+        "name": "Autonomous Runner",
+        "role": "Closed-loop orchestrator, safety gate & capability dispatcher",
+        "kind": "orchestrator",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "current_step_id": "STEP-b677559a-002",
+        "current_action": "ACTION-END-002",
+        "started_at_utc": "2026-12-29T03:35:16.634786Z",
+        "ended_at_utc": "2026-12-29T03:35:17.575532Z",
+        "duration_ms": 940,
+        "tool_call_ids": [
+          "CALL-633a55a71a8a"
+        ],
+        "step_ids": [
+          "STEP-b677559a-001",
+          "STEP-b677559a-002"
+        ],
+        "error": null,
+        "details": {
+          "control_mode": "AUTONOMOUS",
+          "execution_scope": "impact_probe"
+        }
+      },
+      {
+        "agent_id": "llm-planner",
+        "name": "LLM Planner",
+        "role": "Observed-state action proposal via LLM provider",
+        "kind": "planner",
+        "state": "NOT_RUN",
+        "is_planned": true,
+        "is_executed": false,
+        "current_step_id": null,
+        "current_action": null,
+        "started_at_utc": null,
+        "ended_at_utc": null,
+        "duration_ms": null,
+        "tool_call_ids": [],
+        "step_ids": [
+          "STEP-b677559a-001",
+          "STEP-b677559a-002"
+        ],
+        "error": null,
+        "details": {}
+      }
+    ],
+    "steps": [
+      {
+        "step_id": "STEP-b677559a-001",
+        "decision": null,
+        "review_id": null,
+        "iteration": 1,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": "ACTION-PROBE-001",
+        "title": "ACTION-PROBE-001 (Iter 1)",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [],
+        "waiting_for": null,
+        "hypothesis_id": null,
+        "resource_ref": "/search",
+        "parameter_name": "q",
+        "safety_decision": "APPROVED",
+        "safety_reason": "SAFETY_GATE_PASSED",
+        "outcome": "SUCCESS",
+        "started_at_utc": "2026-12-29T03:35:16.658062Z",
+        "ended_at_utc": "2026-12-29T03:35:17.246181Z",
+        "updated_at_utc": "2026-12-29T03:35:17.275779Z",
+        "duration_ms": 562,
+        "tool_call_ids": [
+          "CALL-633a55a71a8a"
+        ],
+        "evidence_ids": [
+          "EV-INTENT-873afa68f2b4",
+          "EV-RESULT-aa4c2a82f643",
+          "EV-INTENT-b3f8039536ee",
+          "EV-RESULT-add10a47e7ee",
+          "EV-ACTION_PROBE_001_VERIFICATION-c8dad99aa475"
+        ],
+        "finding_ids": [
+          "FIND-PROBE-8b6c92c2"
+        ],
+        "error": null
+      },
+      {
+        "step_id": "STEP-b677559a-002",
+        "decision": null,
+        "review_id": null,
+        "iteration": 2,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": "ACTION-END-002",
+        "title": "ACTION-END-002 (Iter 2)",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [
+          "STEP-b677559a-001"
+        ],
+        "waiting_for": null,
+        "hypothesis_id": null,
+        "resource_ref": null,
+        "parameter_name": null,
+        "safety_decision": null,
+        "safety_reason": null,
+        "outcome": null,
+        "started_at_utc": "2026-12-29T03:35:17.276459Z",
+        "ended_at_utc": "2026-12-29T03:35:17.297448Z",
+        "updated_at_utc": "2026-12-29T03:35:17.298836Z",
+        "duration_ms": 20,
+        "tool_call_ids": [],
+        "evidence_ids": [
+          "EV-DECISION-7dbfd0a6efc7"
+        ],
+        "finding_ids": [],
+        "error": null
+      }
+    ],
+    "reviews": [],
+    "tool_calls": [
+      {
+        "tool_call_id": "CALL-633a55a71a8a",
+        "tool_name": "FreeFormProbeExecutor",
+        "tool_category": "verifier",
+        "attempt": 1,
+        "previous_tool_call_id": null,
+        "agent_id": "autonomous-runner",
+        "step_id": "STEP-b677559a-001",
+        "parent_step_id": "STEP-b677559a-001",
+        "action_id": "ACTION-PROBE-001",
+        "target": "lab-sqli-001",
+        "config": {
+          "action_id": "ACTION-PROBE-001",
+          "target_id": "lab-sqli-001",
+          "resource_ref": "/search",
+          "parameter_name": "q",
+          "hypothesis_id": null
+        },
+        "stage": "COMPLETED",
+        "stages_completed": [
+          "PROBE_PAYLOAD",
+          "PROBE_CONTROL"
+        ],
+        "last_activity": "FreeFormProbeExecutor: IMPACT_PROVEN",
+        "started_at_utc": "2026-12-29T03:35:16.679842Z",
+        "ended_at_utc": "2026-12-29T03:35:17.230433Z",
+        "updated_at_utc": "2026-12-29T03:35:17.230433Z",
+        "duration_ms": 548,
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "error": null,
+        "metrics": {
+          "dispatches_made": 2,
+          "findings_count": 1
+        },
+        "tool_details": {
+          "classification": "IMPACT_PROVEN",
+          "reason": "Differential impact observed in the payload response and absent from control",
+          "resource_ref": "/search",
+          "parameter_name": "q",
+          "probes": [
+            {
+              "stage": "PROBE_PAYLOAD",
+              "method": "GET",
+              "path": "/search",
+              "http_status": 200,
+              "outcome": "SUCCESS",
+              "truncated": false,
+              "intent_evidence_id": "EV-INTENT-873afa68f2b4",
+              "result_evidence_id": "EV-RESULT-aa4c2a82f643"
+            },
+            {
+              "stage": "PROBE_CONTROL",
+              "method": "GET",
+              "path": "/search",
+              "http_status": 200,
+              "outcome": "SUCCESS",
+              "truncated": false,
+              "intent_evidence_id": "EV-INTENT-b3f8039536ee",
+              "result_evidence_id": "EV-RESULT-add10a47e7ee"
+            }
+          ]
+        },
+        "evidence_ids": [
+          "EV-INTENT-873afa68f2b4",
+          "EV-RESULT-aa4c2a82f643",
+          "EV-INTENT-b3f8039536ee",
+          "EV-RESULT-add10a47e7ee",
+          "EV-ACTION_PROBE_001_VERIFICATION-c8dad99aa475"
+        ],
+        "finding_ids": [
+          "FIND-PROBE-8b6c92c2"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "EDGE-DEL-autonomous-runner-llm-planner",
+        "source": "autonomous-runner",
+        "target": "llm-planner",
+        "kind": "delegate",
+        "label": "orchestrates",
+        "state": "NOT_RUN",
+        "active": false,
+        "step_id": null,
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-DEP-STEP-b677559a-001-STEP-b677559a-002",
+        "source": "STEP-b677559a-001",
+        "target": "STEP-b677559a-002",
+        "kind": "depends_on",
+        "label": "next",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-b677559a-002",
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-TOOL-autonomous-runner-CALL-633a55a71a8a",
+        "source": "autonomous-runner",
+        "target": "CALL-633a55a71a8a",
+        "kind": "invoke_tool",
+        "label": "FreeFormProbeExecutor",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-b677559a-001",
+        "tool_call_id": "CALL-633a55a71a8a"
+      },
+      {
+        "edge_id": "EDGE-STEP-TOOL-STEP-b677559a-001-CALL-633a55a71a8a",
+        "source": "STEP-b677559a-001",
+        "target": "CALL-633a55a71a8a",
+        "kind": "invoke_tool",
+        "label": "attempt 1",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-b677559a-001",
+        "tool_call_id": "CALL-633a55a71a8a"
+      }
+    ],
+    "planned_scope": {
+      "execution_scope": "impact_probe",
+      "mode": "autonomous",
+      "planner": "rule",
+      "control_mode": "AUTONOMOUS",
+      "target_id": "lab-sqli-001",
+      "seed_path": "/search?q=test",
+      "external_scanners": [],
+      "authenticated_workflow": false,
+      "active_verification": true
+    },
+    "summary": {
+      "agents_total": 2,
+      "agents_active": 0,
+      "steps_total": 2,
+      "steps_completed": 2,
+      "tool_calls_total": 1,
+      "tool_calls_running": 0,
+      "tool_calls_completed": 1,
+      "tool_calls_failed": 0,
+      "findings_count": 1,
+      "evidence_count": 6
+    }
+  },
+  "state": "COMPLETED"
+}

@@ -1,0 +1,1708 @@
+{
+  "workflow_result": null,
+  "page_posture": null,
+  "execution_scope": "cold_start",
+  "mode": "autonomous",
+  "run_id": "RUN-DASH-41646f38a6dc4de4b5ba3d9cf30bd520",
+  "target_id": "lab-juice-shop",
+  "target_origin": "http://127.0.0.1:18089",
+  "requested_planner_mode": "RULE",
+  "actual_planner_mode": "RULE",
+  "control_mode": "AUTONOMOUS",
+  "provider": "rule_engine",
+  "model": "none",
+  "data_origin": "REAL_LAB",
+  "simulated": false,
+  "started_at_utc": "2026-12-29T04:17:53.210975Z",
+  "ended_at_utc": "2026-12-29T04:18:00.352514Z",
+  "decisions_count": 5,
+  "approved_actions_count": 5,
+  "denied_actions_count": 0,
+  "network_dispatch_count": 21,
+  "unsafe_dispatch_count": 0,
+  "observations_added_count": 13,
+  "pause_count": 0,
+  "operator_approvals_count": 0,
+  "operator_rejections_count": 0,
+  "plan_versions_count": 5,
+  "ac02_orphan_subgoals": [],
+  "kept_plan_counts": {
+    "KEPT_VALID": 0,
+    "KEPT_STALE": 0,
+    "KEPT_UNKNOWN": 4
+  },
+  "hypothesis_evidence_count": 3,
+  "stop_reason": "MAX_DECISIONS_REACHED",
+  "traces": [
+    {
+      "iteration": 1,
+      "decision_id": "DEC-fb839c70",
+      "timestamp_utc": "2026-12-29T04:17:58.222293Z",
+      "state_fingerprint": "38abc61f83b2860b",
+      "planner_requested_mode": "RULE",
+      "planner_actual_mode": "RULE",
+      "proposal": {
+        "schema_version": "1.0",
+        "plan_id": "a1e80c6b-48ec-4087-9f99-9cee9cf80f39",
+        "objective_id": "OBJ-AUTONOMOUS-001",
+        "action_id": "ACTION-RECON-001",
+        "target_id": "lab-juice-shop",
+        "reason_code": "initial_target_discovery",
+        "confidence": 0.95
+      },
+      "safety_decision": "APPROVED",
+      "safety_reason": "SAFETY_GATE_PASSED",
+      "dispatched": true,
+      "intent_evidence_id": "EV-INTENT-ef11a23be688",
+      "result_evidence_id": "EV-RESULT-87bea5038283",
+      "observation_ids": [
+        "OBS-TGT-4d714552"
+      ],
+      "new_facts_count": 3,
+      "outcome": "SUCCESS",
+      "step_id": "STEP-41646f38-001",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "tool_call_ids": [
+        "CALL-c1288d549eca"
+      ],
+      "evidence_ids": [
+        "EV-INTENT-ef11a23be688",
+        "EV-RESULT-87bea5038283"
+      ],
+      "finding_ids": [],
+      "started_at_utc": "2026-12-29T04:17:57.816646Z",
+      "ended_at_utc": "2026-12-29T04:17:58.222293Z",
+      "duration_ms": 408,
+      "decision_origin": "rule_engine",
+      "provider_kind": "NONE",
+      "provider_response_id": null,
+      "prompt_sha256": null,
+      "response_sha256": null,
+      "model": "none",
+      "provider_latency_ms": null,
+      "tokens": null,
+      "tool_assessment": null,
+      "plan_version": 1
+    },
+    {
+      "iteration": 2,
+      "decision_id": "DEC-41e700a6",
+      "timestamp_utc": "2026-12-29T04:17:58.268481Z",
+      "state_fingerprint": "5fb09ba8f2d87a7f",
+      "planner_requested_mode": "RULE",
+      "planner_actual_mode": "RULE",
+      "proposal": {
+        "schema_version": "1.0",
+        "plan_id": "0f8015eb-3e37-4795-b602-6fb28e746592",
+        "objective_id": "OBJ-AUTONOMOUS-001",
+        "action_id": "ACTION-SCAN-001",
+        "target_id": "lab-juice-shop",
+        "reason_code": "passive_scan_discovered_surface",
+        "confidence": 0.85
+      },
+      "safety_decision": "APPROVED",
+      "safety_reason": "SAFETY_GATE_PASSED",
+      "dispatched": false,
+      "intent_evidence_id": null,
+      "result_evidence_id": "EV-PASSIVE_SCAN_RESULT-1f00d960d9e8",
+      "observation_ids": [
+        "OBS-SCAN-30c68bad"
+      ],
+      "new_facts_count": 7,
+      "outcome": "SUCCESS",
+      "step_id": "STEP-41646f38-002",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "tool_call_ids": [
+        "CALL-559a8d890d0e"
+      ],
+      "evidence_ids": [
+        "EV-PASSIVE_SCAN_RESULT-1f00d960d9e8"
+      ],
+      "finding_ids": [],
+      "started_at_utc": "2026-12-29T04:17:58.257804Z",
+      "ended_at_utc": "2026-12-29T04:17:58.268481Z",
+      "duration_ms": 14,
+      "decision_origin": "rule_engine",
+      "provider_kind": "NONE",
+      "provider_response_id": null,
+      "prompt_sha256": null,
+      "response_sha256": null,
+      "model": "none",
+      "provider_latency_ms": null,
+      "tokens": null,
+      "tool_assessment": null,
+      "plan_version": 2
+    },
+    {
+      "iteration": 3,
+      "decision_id": "DEC-9ca0993e",
+      "timestamp_utc": "2026-12-29T04:17:58.362960Z",
+      "state_fingerprint": "7430ee956437511a",
+      "planner_requested_mode": "RULE",
+      "planner_actual_mode": "RULE",
+      "proposal": {
+        "schema_version": "1.0",
+        "plan_id": "83efbcf0-8c0f-4fbb-b6fd-ff493c3bdca2",
+        "objective_id": "OBJ-AUTONOMOUS-001",
+        "action_id": "ACTION-WEB-002",
+        "target_id": "lab-juice-shop",
+        "hypothesis_id": "HYPO-XSS-b64f10",
+        "resource_ref": "/rest/user/login",
+        "parameter_name": "email",
+        "reason_code": "verify_script_reflection_candidate",
+        "confidence": 0.8
+      },
+      "safety_decision": "APPROVED",
+      "safety_reason": "SAFETY_GATE_PASSED",
+      "dispatched": true,
+      "intent_evidence_id": "EV-INTENT-69f8890855c2",
+      "result_evidence_id": "EV-ACTION_WEB_002_VERIFICATION-323ac6a62c19",
+      "observation_ids": [
+        "OBS-VERIF-619124a9"
+      ],
+      "new_facts_count": 1,
+      "outcome": "FAILURE",
+      "step_id": "STEP-41646f38-003",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "tool_call_ids": [
+        "CALL-589b5307c323"
+      ],
+      "evidence_ids": [
+        "EV-INTENT-69f8890855c2",
+        "EV-RESULT-dacbb467d6be",
+        "EV-ACTION_WEB_002_VERIFICATION-323ac6a62c19"
+      ],
+      "finding_ids": [
+        "FIND-XSS-7a7990e1"
+      ],
+      "started_at_utc": "2026-12-29T04:17:58.307420Z",
+      "ended_at_utc": "2026-12-29T04:17:58.362960Z",
+      "duration_ms": 56,
+      "decision_origin": "rule_engine",
+      "provider_kind": "NONE",
+      "provider_response_id": null,
+      "prompt_sha256": null,
+      "response_sha256": null,
+      "model": "none",
+      "provider_latency_ms": null,
+      "tokens": null,
+      "tool_assessment": null,
+      "plan_version": 3
+    },
+    {
+      "iteration": 4,
+      "decision_id": "DEC-7fd02235",
+      "timestamp_utc": "2026-12-29T04:17:58.844196Z",
+      "state_fingerprint": "e396599cd2f52f27",
+      "planner_requested_mode": "RULE",
+      "planner_actual_mode": "RULE",
+      "proposal": {
+        "schema_version": "1.0",
+        "plan_id": "a192764f-ca35-46e1-9373-d8abcefdb546",
+        "objective_id": "OBJ-AUTONOMOUS-001",
+        "action_id": "ACTION-WEB-002",
+        "target_id": "lab-juice-shop",
+        "hypothesis_id": "HYPO-XSS-73b48a",
+        "resource_ref": "/api/Users",
+        "parameter_name": "email",
+        "reason_code": "verify_script_reflection_candidate",
+        "confidence": 0.8
+      },
+      "safety_decision": "APPROVED",
+      "safety_reason": "SAFETY_GATE_PASSED",
+      "dispatched": true,
+      "intent_evidence_id": "EV-INTENT-d10e7396183f",
+      "result_evidence_id": "EV-ACTION_WEB_002_VERIFICATION-ea2f4a178c9e",
+      "observation_ids": [
+        "OBS-VERIF-8c656577"
+      ],
+      "new_facts_count": 1,
+      "outcome": "FAILURE",
+      "step_id": "STEP-41646f38-004",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "tool_call_ids": [
+        "CALL-ec1f0beb4035"
+      ],
+      "evidence_ids": [
+        "EV-INTENT-d10e7396183f",
+        "EV-RESULT-18672f877f8f",
+        "EV-ACTION_WEB_002_VERIFICATION-ea2f4a178c9e"
+      ],
+      "finding_ids": [
+        "FIND-XSS-84e23479"
+      ],
+      "started_at_utc": "2026-12-29T04:17:58.440323Z",
+      "ended_at_utc": "2026-12-29T04:17:58.844196Z",
+      "duration_ms": 404,
+      "decision_origin": "rule_engine",
+      "provider_kind": "NONE",
+      "provider_response_id": null,
+      "prompt_sha256": null,
+      "response_sha256": null,
+      "model": "none",
+      "provider_latency_ms": null,
+      "tokens": null,
+      "tool_assessment": null,
+      "plan_version": 4
+    },
+    {
+      "iteration": 5,
+      "decision_id": "DEC-65464373",
+      "timestamp_utc": "2026-12-29T04:17:59.015098Z",
+      "state_fingerprint": "f147cda2a7eebb89",
+      "planner_requested_mode": "RULE",
+      "planner_actual_mode": "RULE",
+      "proposal": {
+        "schema_version": "1.0",
+        "plan_id": "28aeec16-a720-4fa3-8f32-ebe7e384e3ea",
+        "objective_id": "OBJ-AUTONOMOUS-001",
+        "action_id": "ACTION-WEB-002",
+        "target_id": "lab-juice-shop",
+        "hypothesis_id": "HYPO-XSS-b7921f",
+        "resource_ref": "/api/Feedbacks",
+        "parameter_name": "comment",
+        "reason_code": "verify_script_reflection_candidate",
+        "confidence": 0.8
+      },
+      "safety_decision": "APPROVED",
+      "safety_reason": "SAFETY_GATE_PASSED",
+      "dispatched": true,
+      "intent_evidence_id": "EV-INTENT-40bb6068894d",
+      "result_evidence_id": "EV-ACTION_WEB_002_VERIFICATION-113e42ed7f36",
+      "observation_ids": [
+        "OBS-VERIF-36fa8ef3"
+      ],
+      "new_facts_count": 1,
+      "outcome": "FAILURE",
+      "step_id": "STEP-41646f38-005",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "tool_call_ids": [
+        "CALL-f06115d14e62"
+      ],
+      "evidence_ids": [
+        "EV-INTENT-40bb6068894d",
+        "EV-RESULT-f9eb9ac2cd01",
+        "EV-ACTION_WEB_002_VERIFICATION-113e42ed7f36"
+      ],
+      "finding_ids": [
+        "FIND-XSS-30372cae"
+      ],
+      "started_at_utc": "2026-12-29T04:17:58.895576Z",
+      "ended_at_utc": "2026-12-29T04:17:59.015098Z",
+      "duration_ms": 120,
+      "decision_origin": "rule_engine",
+      "provider_kind": "NONE",
+      "provider_response_id": null,
+      "prompt_sha256": null,
+      "response_sha256": null,
+      "model": "none",
+      "provider_latency_ms": null,
+      "tokens": null,
+      "tool_assessment": null,
+      "plan_version": 5
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "FIND-XSS-7a7990e1",
+      "family": "SCRIPT_INJECTION",
+      "classification": "INCONCLUSIVE",
+      "resource_ref": "/rest/user/login",
+      "input_ref": "email",
+      "source_observation_refs": [],
+      "verification_action": "ACTION-WEB-002",
+      "result_evidence_refs": [
+        "EV-RESULT-dacbb467d6be"
+      ],
+      "confidence": 0.5,
+      "limitations": [
+        "Inert marker fixtures only; zero executable JS, zero token extraction, zero browser takeover"
+      ],
+      "reason": "Observed POST form could not be refreshed safely",
+      "path_input_evidence": null,
+      "step_id": "STEP-41646f38-003",
+      "tool_call_id": "CALL-589b5307c323",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "hypothesis_id": "HYPO-XSS-b64f10",
+      "timestamp_utc": "2026-12-29T04:17:58.355036Z"
+    },
+    {
+      "finding_id": "FIND-XSS-84e23479",
+      "family": "SCRIPT_INJECTION",
+      "classification": "INCONCLUSIVE",
+      "resource_ref": "/api/Users",
+      "input_ref": "email",
+      "source_observation_refs": [],
+      "verification_action": "ACTION-WEB-002",
+      "result_evidence_refs": [
+        "EV-RESULT-18672f877f8f"
+      ],
+      "confidence": 0.5,
+      "limitations": [
+        "Inert marker fixtures only; zero executable JS, zero token extraction, zero browser takeover"
+      ],
+      "reason": "Observed POST form could not be refreshed safely",
+      "path_input_evidence": null,
+      "step_id": "STEP-41646f38-004",
+      "tool_call_id": "CALL-ec1f0beb4035",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "hypothesis_id": "HYPO-XSS-73b48a",
+      "timestamp_utc": "2026-12-29T04:17:58.839175Z"
+    },
+    {
+      "finding_id": "FIND-XSS-30372cae",
+      "family": "SCRIPT_INJECTION",
+      "classification": "INCONCLUSIVE",
+      "resource_ref": "/api/Feedbacks",
+      "input_ref": "comment",
+      "source_observation_refs": [],
+      "verification_action": "ACTION-WEB-002",
+      "result_evidence_refs": [
+        "EV-RESULT-f9eb9ac2cd01"
+      ],
+      "confidence": 0.5,
+      "limitations": [
+        "Inert marker fixtures only; zero executable JS, zero token extraction, zero browser takeover"
+      ],
+      "reason": "Observed POST form changed before verification",
+      "path_input_evidence": null,
+      "step_id": "STEP-41646f38-005",
+      "tool_call_id": "CALL-f06115d14e62",
+      "agent_id": "autonomous-runner",
+      "attempt": 1,
+      "hypothesis_id": "HYPO-XSS-b7921f",
+      "timestamp_utc": "2026-12-29T04:17:59.010045Z"
+    }
+  ],
+  "active_verifications_count": 3,
+  "scanner_results": [],
+  "evidence_refs": [
+    "EV-DASHBOARD_RUN_SCOPE-8b9d9b5c01b5",
+    "EV-INTENT-7405c3362a18",
+    "EV-RESULT-725c316bb71d",
+    "EV-INTENT-a7b3c4b50ffe",
+    "EV-RESULT-b3ceabaa01fb",
+    "EV-INTENT-006b0af6e57f",
+    "EV-RESULT-78e50d348963",
+    "EV-INTENT-ea83ea916ddf",
+    "EV-RESULT-24f82be598e2",
+    "EV-INTENT-6d5f4a9b6213",
+    "EV-RESULT-bc4a11e33ae0",
+    "EV-INTENT-0da440fe1ea9",
+    "EV-RESULT-b9ca1c16d3fb",
+    "EV-INTENT-41212c7c9221",
+    "EV-RESULT-48129bc0394b",
+    "EV-INTENT-e82d5a352193",
+    "EV-RESULT-7b3c1a37aadd",
+    "EV-INTENT-df45201f4a9f",
+    "EV-RESULT-b5bf4dc4d2d1",
+    "EV-INTENT-22ba5a77bd3a",
+    "EV-RESULT-18d261e11ecf",
+    "EV-INTENT-1057c832f4fb",
+    "EV-RESULT-b268fc20717c",
+    "EV-INTENT-8cbc7e2718f3",
+    "EV-RESULT-fe05ec8d642c",
+    "EV-INTENT-98c9c3e75438",
+    "EV-RESULT-6dc80dcf13a3",
+    "EV-INTENT-c845ec5132b7",
+    "EV-RESULT-5b24372eaa05",
+    "EV-INTENT-3cf4e69bbda1",
+    "EV-RESULT-2b3eb326cbfd",
+    "EV-INTENT-61ffae6ce810",
+    "EV-RESULT-922768275104",
+    "EV-INTENT-e412f303877d",
+    "EV-RESULT-a67e2aa5d405",
+    "EV-JUICE_SURFACE_SEED-aac9dbb9bfbe",
+    "EV-PLAN_VERSION-429f682581e4",
+    "EV-INTENT-ef11a23be688",
+    "EV-RESULT-87bea5038283",
+    "EV-DECISION-c3dc716360a1",
+    "EV-PLAN_VERSION-0c9a8efa0a45",
+    "EV-PASSIVE_SCAN_RESULT-1f00d960d9e8",
+    "EV-DECISION-5fe0642a32a0",
+    "EV-PLAN_VERSION-24498f913a7b",
+    "EV-INTENT-69f8890855c2",
+    "EV-RESULT-dacbb467d6be",
+    "EV-ACTION_WEB_002_VERIFICATION-323ac6a62c19",
+    "EV-DECISION-0ce2240e0df6",
+    "EV-REVIEW_CONCLUDED-fa9eb8931603",
+    "EV-PLAN_VERSION-19b02888b607",
+    "EV-INTENT-d10e7396183f",
+    "EV-RESULT-18672f877f8f",
+    "EV-ACTION_WEB_002_VERIFICATION-ea2f4a178c9e",
+    "EV-DECISION-4e0bd654fc30",
+    "EV-REVIEW_CONCLUDED-a886ff917d94",
+    "EV-PLAN_VERSION-a44540c080e6",
+    "EV-INTENT-40bb6068894d",
+    "EV-RESULT-f9eb9ac2cd01",
+    "EV-ACTION_WEB_002_VERIFICATION-113e42ed7f36",
+    "EV-DECISION-93453ee21ca2",
+    "EV-REVIEW_CONCLUDED-0754f3459c74"
+  ],
+  "final_state": {
+    "schema_version": "1.0",
+    "run_id": "RUN-DASH-41646f38a6dc4de4b5ba3d9cf30bd520",
+    "scenario_id": "SCN-001",
+    "objective_id": "OBJ-AUTONOMOUS-001",
+    "phase": "RECON",
+    "remaining_budget": {
+      "actions": 0,
+      "requests": 19,
+      "seconds": 3600.0
+    },
+    "observed_facts": [
+      {
+        "fact_id": "FACT-JUICE-SVC-5110e1c5",
+        "fact_type": "SERVICE",
+        "subject": "lab-juice-shop",
+        "value": "HTTP",
+        "confidence": 1.0,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-8a040861",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/products/search",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-a7cdae8a",
+        "fact_type": "PARAMETER",
+        "subject": "/rest/products/search",
+        "value": "q",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-7c153042",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/redirect",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-c63cd345",
+        "fact_type": "PARAMETER",
+        "subject": "/redirect",
+        "value": "to",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-3f20b9f7",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/api/Products",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-2a1b78c3",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/api/Challenges",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-50b77deb",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/api/Quantitys",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-c4b13ad0",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/api/BasketItems",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-a7374959",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/basket/1",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-d8485834",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/products/1/reviews",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-50df151f",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/user/login",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-df085ad6",
+        "fact_type": "PARAMETER",
+        "subject": "/rest/user/login",
+        "value": "email",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-633a1221",
+        "fact_type": "PARAMETER",
+        "subject": "/rest/user/login",
+        "value": "password",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-cf4b7e90",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/api/Users",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-e56b5c73",
+        "fact_type": "PARAMETER",
+        "subject": "/api/Users",
+        "value": "email",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-32619016",
+        "fact_type": "PARAMETER",
+        "subject": "/api/Users",
+        "value": "password",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-c1c44e51",
+        "fact_type": "PARAMETER",
+        "subject": "/api/Users",
+        "value": "securityQuestion",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-e60260e4",
+        "fact_type": "PARAMETER",
+        "subject": "/api/Users",
+        "value": "securityAnswer",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-795d213a",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/api/Feedbacks",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-27140135",
+        "fact_type": "PARAMETER",
+        "subject": "/api/Feedbacks",
+        "value": "comment",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-PARAM-8be01eda",
+        "fact_type": "PARAMETER",
+        "subject": "/api/Feedbacks",
+        "value": "rating",
+        "confidence": 0.8,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-87294c47",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/continue-code",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-db550ea0",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/continue-code-findIt",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-9681c6c2",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/continue-code-findIt/apply/",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-0f510ea3",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/continue-code-fixIt",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-73bc017e",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/continue-code-fixIt/apply/",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-7158e66d",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/continue-code/apply/",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-d6168b9f",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/repeat-notification",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-JUICE-EP-fbd677ef",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/rest/web3",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-JUICE-f704c99f",
+        "source_kind": "EXECUTOR"
+      },
+      {
+        "fact_id": "FACT-TGT-lab-juice-shop",
+        "fact_type": "TARGET",
+        "subject": "lab-juice-shop",
+        "value": "lab-juice-shop",
+        "confidence": 1.0,
+        "source_observation_id": "OBS-TGT-4d714552",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-SVC-lab-juice-shop",
+        "fact_type": "SERVICE",
+        "subject": "lab-juice-shop",
+        "value": "HTTP",
+        "confidence": 1.0,
+        "source_observation_id": "OBS-TGT-4d714552",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-EP-ROOT-lab-juice-shop",
+        "fact_type": "ENDPOINT",
+        "subject": "lab-juice-shop",
+        "value": "/",
+        "confidence": 0.9,
+        "source_observation_id": "OBS-TGT-4d714552",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PARAM-dc0f1fb1",
+        "fact_type": "PARAMETER",
+        "subject": "http://127.0.0.1:18089/rest/products/search",
+        "value": "q",
+        "confidence": 0.85,
+        "source_observation_id": "OBS-SCAN-30c68bad",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-PARAM-483e50b0",
+        "fact_type": "PARAMETER",
+        "subject": "http://127.0.0.1:18089/redirect",
+        "value": "to",
+        "confidence": 0.85,
+        "source_observation_id": "OBS-SCAN-30c68bad",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-CAND-73fd4510",
+        "fact_type": "CANDIDATE_FINDING",
+        "subject": "http://127.0.0.1:18089/rest/user/login",
+        "value": "forms_inputs_count_1",
+        "confidence": 0.5,
+        "source_observation_id": "OBS-SCAN-30c68bad",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-CAND-39d6082d",
+        "fact_type": "CANDIDATE_FINDING",
+        "subject": "http://127.0.0.1:18089/api/Users",
+        "value": "forms_inputs_count_1",
+        "confidence": 0.5,
+        "source_observation_id": "OBS-SCAN-30c68bad",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-CAND-54f1eaf8",
+        "fact_type": "CANDIDATE_FINDING",
+        "subject": "http://127.0.0.1:18089/api/Feedbacks",
+        "value": "post_form_input_comment",
+        "confidence": 0.5,
+        "source_observation_id": "OBS-SCAN-30c68bad",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-CAND-f21c6e71",
+        "fact_type": "CANDIDATE_FINDING",
+        "subject": "http://127.0.0.1:18089/api/Feedbacks",
+        "value": "post_form_input_rating",
+        "confidence": 0.5,
+        "source_observation_id": "OBS-SCAN-30c68bad",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-CAND-43a633b5",
+        "fact_type": "CANDIDATE_FINDING",
+        "subject": "http://127.0.0.1:18089/api/Feedbacks",
+        "value": "forms_inputs_count_1",
+        "confidence": 0.5,
+        "source_observation_id": "OBS-SCAN-30c68bad",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-XSS-c8527275",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-WEB-002:/rest/user/login:email",
+        "value": "INCONCLUSIVE",
+        "confidence": 0.5,
+        "source_observation_id": "OBS-VERIF-619124a9",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-XSS-085acb33",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-WEB-002:/api/Users:email",
+        "value": "INCONCLUSIVE",
+        "confidence": 0.5,
+        "source_observation_id": "OBS-VERIF-8c656577",
+        "source_kind": "DISCOVERY"
+      },
+      {
+        "fact_id": "FACT-XSS-43adbfd0",
+        "fact_type": "ACTION_OUTCOME",
+        "subject": "ACTION-WEB-002:/api/Feedbacks:comment",
+        "value": "INCONCLUSIVE",
+        "confidence": 0.5,
+        "source_observation_id": "OBS-VERIF-36fa8ef3",
+        "source_kind": "DISCOVERY"
+      }
+    ],
+    "previous_actions": [
+      "ACTION-RECON-002",
+      "ACTION-RECON-001",
+      "ACTION-SCAN-001",
+      "ACTION-WEB-002"
+    ],
+    "candidate_attempts": [
+      {
+        "target_id": "lab-juice-shop",
+        "action_id": "ACTION-WEB-002",
+        "method": "GET",
+        "resource_ref": "/rest/user/login",
+        "parameter_name": "email",
+        "attempts": 1,
+        "result": "INCONCLUSIVE",
+        "result_evidence_id": "EV-ACTION_WEB_002_VERIFICATION-323ac6a62c19",
+        "retry_block_reason": "POST_FORM_UNREFRESHABLE"
+      },
+      {
+        "target_id": "lab-juice-shop",
+        "action_id": "ACTION-WEB-002",
+        "method": "GET",
+        "resource_ref": "/api/Users",
+        "parameter_name": "email",
+        "attempts": 1,
+        "result": "INCONCLUSIVE",
+        "result_evidence_id": "EV-ACTION_WEB_002_VERIFICATION-ea2f4a178c9e",
+        "retry_block_reason": "POST_FORM_UNREFRESHABLE"
+      },
+      {
+        "target_id": "lab-juice-shop",
+        "action_id": "ACTION-WEB-002",
+        "method": "GET",
+        "resource_ref": "/api/Feedbacks",
+        "parameter_name": "comment",
+        "attempts": 1,
+        "result": "INCONCLUSIVE",
+        "result_evidence_id": "EV-ACTION_WEB_002_VERIFICATION-113e42ed7f36",
+        "retry_block_reason": "POST_FORM_UNREFRESHABLE"
+      }
+    ],
+    "coverage": [
+      {
+        "endpoint": "/rest/user/login",
+        "parameter": "email",
+        "method": "",
+        "identity": "anonymous",
+        "family": "ACTION-WEB-002",
+        "payload_fp": "",
+        "attempts": 1,
+        "outcomes": [
+          "INCONCLUSIVE"
+        ]
+      },
+      {
+        "endpoint": "/api/Users",
+        "parameter": "email",
+        "method": "",
+        "identity": "anonymous",
+        "family": "ACTION-WEB-002",
+        "payload_fp": "",
+        "attempts": 1,
+        "outcomes": [
+          "INCONCLUSIVE"
+        ]
+      },
+      {
+        "endpoint": "/api/Feedbacks",
+        "parameter": "comment",
+        "method": "",
+        "identity": "anonymous",
+        "family": "ACTION-WEB-002",
+        "payload_fp": "",
+        "attempts": 1,
+        "outcomes": [
+          "INCONCLUSIVE"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "run_id": "RUN-DASH-41646f38a6dc4de4b5ba3d9cf30bd520",
+    "goal": "Cold_Start assessment on lab-juice-shop (autonomous)",
+    "state": "COMPLETED",
+    "mode": "autonomous",
+    "control_mode": "AUTONOMOUS",
+    "execution_scope": "cold_start",
+    "target_id": "lab-juice-shop",
+    "data_origin": "REAL_LAB",
+    "simulated": false,
+    "started_at_utc": "2026-12-29T04:17:53.210975Z",
+    "ended_at_utc": "2026-12-29T04:18:00.352514Z",
+    "duration_ms": 7141,
+    "agents": [
+      {
+        "agent_id": "autonomous-runner",
+        "name": "Autonomous Runner",
+        "role": "Closed-loop orchestrator, safety gate & capability dispatcher",
+        "kind": "orchestrator",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "current_step_id": "STEP-41646f38-006",
+        "current_action": "SafeReflectionVerificationExecutor",
+        "started_at_utc": "2026-12-29T04:17:53.210975Z",
+        "ended_at_utc": "2026-12-29T04:18:00.352514Z",
+        "duration_ms": 7141,
+        "tool_call_ids": [
+          "CALL-c1288d549eca",
+          "CALL-559a8d890d0e",
+          "CALL-589b5307c323",
+          "CALL-ec1f0beb4035",
+          "CALL-f06115d14e62"
+        ],
+        "step_ids": [
+          "STEP-41646f38-001",
+          "STEP-41646f38-002",
+          "STEP-41646f38-003",
+          "STEP-41646f38-004",
+          "STEP-41646f38-005",
+          "STEP-41646f38-006"
+        ],
+        "error": null,
+        "details": {
+          "control_mode": "AUTONOMOUS",
+          "execution_scope": "cold_start"
+        }
+      },
+      {
+        "agent_id": "llm-planner",
+        "name": "LLM Planner",
+        "role": "Observed-state action proposal via LLM provider",
+        "kind": "planner",
+        "state": "NOT_RUN",
+        "is_planned": true,
+        "is_executed": false,
+        "current_step_id": null,
+        "current_action": null,
+        "started_at_utc": null,
+        "ended_at_utc": null,
+        "duration_ms": null,
+        "tool_call_ids": [],
+        "step_ids": [
+          "STEP-41646f38-001",
+          "STEP-41646f38-002",
+          "STEP-41646f38-003",
+          "STEP-41646f38-004",
+          "STEP-41646f38-005"
+        ],
+        "error": null,
+        "details": {}
+      }
+    ],
+    "steps": [
+      {
+        "step_id": "STEP-41646f38-001",
+        "decision": null,
+        "review_id": null,
+        "iteration": 1,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": "ACTION-RECON-001",
+        "title": "ACTION-RECON-001 (Iter 1)",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [],
+        "waiting_for": null,
+        "hypothesis_id": null,
+        "resource_ref": null,
+        "parameter_name": null,
+        "safety_decision": "APPROVED",
+        "safety_reason": "SAFETY_GATE_PASSED",
+        "outcome": "SUCCESS",
+        "started_at_utc": "2026-12-29T04:17:57.791063Z",
+        "ended_at_utc": "2026-12-29T04:17:58.230298Z",
+        "updated_at_utc": "2026-12-29T04:17:58.234281Z",
+        "duration_ms": 408,
+        "tool_call_ids": [
+          "CALL-c1288d549eca"
+        ],
+        "evidence_ids": [
+          "EV-INTENT-ef11a23be688",
+          "EV-RESULT-87bea5038283"
+        ],
+        "finding_ids": [],
+        "error": null
+      },
+      {
+        "step_id": "STEP-41646f38-002",
+        "decision": null,
+        "review_id": null,
+        "iteration": 2,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": "ACTION-SCAN-001",
+        "title": "ACTION-SCAN-001 (Iter 2)",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [
+          "STEP-41646f38-001"
+        ],
+        "waiting_for": null,
+        "hypothesis_id": null,
+        "resource_ref": null,
+        "parameter_name": null,
+        "safety_decision": "APPROVED",
+        "safety_reason": "SAFETY_GATE_PASSED",
+        "outcome": "SUCCESS",
+        "started_at_utc": "2026-12-29T04:17:58.234932Z",
+        "ended_at_utc": "2026-12-29T04:17:58.277977Z",
+        "updated_at_utc": "2026-12-29T04:17:58.281938Z",
+        "duration_ms": 14,
+        "tool_call_ids": [
+          "CALL-559a8d890d0e"
+        ],
+        "evidence_ids": [
+          "EV-PASSIVE_SCAN_RESULT-1f00d960d9e8"
+        ],
+        "finding_ids": [],
+        "error": null
+      },
+      {
+        "step_id": "STEP-41646f38-003",
+        "decision": null,
+        "review_id": null,
+        "iteration": 3,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": "ACTION-WEB-002",
+        "title": "ACTION-WEB-002 (Iter 3)",
+        "state": "FAILED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [
+          "STEP-41646f38-002"
+        ],
+        "waiting_for": null,
+        "hypothesis_id": "HYPO-XSS-b64f10",
+        "resource_ref": "/rest/user/login",
+        "parameter_name": "email",
+        "safety_decision": "APPROVED",
+        "safety_reason": "SAFETY_GATE_PASSED",
+        "outcome": "FAILURE",
+        "started_at_utc": "2026-12-29T04:17:58.282582Z",
+        "ended_at_utc": "2026-12-29T04:17:58.373954Z",
+        "updated_at_utc": "2026-12-29T04:17:58.412362Z",
+        "duration_ms": 91,
+        "tool_call_ids": [
+          "CALL-589b5307c323"
+        ],
+        "evidence_ids": [
+          "EV-INTENT-69f8890855c2",
+          "EV-RESULT-dacbb467d6be",
+          "EV-ACTION_WEB_002_VERIFICATION-323ac6a62c19"
+        ],
+        "finding_ids": [
+          "FIND-XSS-7a7990e1"
+        ],
+        "error": null
+      },
+      {
+        "step_id": "STEP-41646f38-004",
+        "decision": null,
+        "review_id": null,
+        "iteration": 4,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": "ACTION-WEB-002",
+        "title": "ACTION-WEB-002 (Iter 4)",
+        "state": "FAILED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [
+          "STEP-41646f38-003"
+        ],
+        "waiting_for": null,
+        "hypothesis_id": "HYPO-XSS-73b48a",
+        "resource_ref": "/api/Users",
+        "parameter_name": "email",
+        "safety_decision": "APPROVED",
+        "safety_reason": "SAFETY_GATE_PASSED",
+        "outcome": "FAILURE",
+        "started_at_utc": "2026-12-29T04:17:58.413042Z",
+        "ended_at_utc": "2026-12-29T04:17:58.849193Z",
+        "updated_at_utc": "2026-12-29T04:17:58.874547Z",
+        "duration_ms": 436,
+        "tool_call_ids": [
+          "CALL-ec1f0beb4035"
+        ],
+        "evidence_ids": [
+          "EV-INTENT-d10e7396183f",
+          "EV-RESULT-18672f877f8f",
+          "EV-ACTION_WEB_002_VERIFICATION-ea2f4a178c9e"
+        ],
+        "finding_ids": [
+          "FIND-XSS-84e23479"
+        ],
+        "error": null
+      },
+      {
+        "step_id": "STEP-41646f38-005",
+        "decision": null,
+        "review_id": null,
+        "iteration": 5,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": "ACTION-WEB-002",
+        "title": "ACTION-WEB-002 (Iter 5)",
+        "state": "FAILED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [
+          "STEP-41646f38-004"
+        ],
+        "waiting_for": null,
+        "hypothesis_id": "HYPO-XSS-b7921f",
+        "resource_ref": "/api/Feedbacks",
+        "parameter_name": "comment",
+        "safety_decision": "APPROVED",
+        "safety_reason": "SAFETY_GATE_PASSED",
+        "outcome": "FAILURE",
+        "started_at_utc": "2026-12-29T04:17:58.875084Z",
+        "ended_at_utc": "2026-12-29T04:17:59.023585Z",
+        "updated_at_utc": "2026-12-29T04:17:59.051943Z",
+        "duration_ms": 148,
+        "tool_call_ids": [
+          "CALL-f06115d14e62"
+        ],
+        "evidence_ids": [
+          "EV-INTENT-40bb6068894d",
+          "EV-RESULT-f9eb9ac2cd01",
+          "EV-ACTION_WEB_002_VERIFICATION-113e42ed7f36"
+        ],
+        "finding_ids": [
+          "FIND-XSS-30372cae"
+        ],
+        "error": null
+      },
+      {
+        "step_id": "STEP-41646f38-006",
+        "decision": null,
+        "review_id": null,
+        "iteration": 6,
+        "agent_id": "autonomous-runner",
+        "phase": "RECON",
+        "action_id": null,
+        "title": "Step 6",
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "attempt": 1,
+        "depends_on": [
+          "STEP-41646f38-005"
+        ],
+        "waiting_for": null,
+        "hypothesis_id": null,
+        "resource_ref": null,
+        "parameter_name": null,
+        "safety_decision": null,
+        "safety_reason": null,
+        "outcome": null,
+        "started_at_utc": "2026-12-29T04:17:59.054074Z",
+        "ended_at_utc": "2026-12-29T04:17:59.055667Z",
+        "updated_at_utc": "2026-12-29T04:17:59.055667Z",
+        "duration_ms": 1,
+        "tool_call_ids": [],
+        "evidence_ids": [],
+        "finding_ids": [],
+        "error": null
+      }
+    ],
+    "reviews": [],
+    "tool_calls": [
+      {
+        "tool_call_id": "CALL-c1288d549eca",
+        "tool_name": "HealthProbe",
+        "tool_category": "recon",
+        "attempt": 1,
+        "previous_tool_call_id": null,
+        "agent_id": "autonomous-runner",
+        "step_id": "STEP-41646f38-001",
+        "parent_step_id": "STEP-41646f38-001",
+        "action_id": "ACTION-RECON-001",
+        "target": "lab-juice-shop",
+        "config": {
+          "path": "/",
+          "method": "GET"
+        },
+        "stage": "COMPLETED",
+        "stages_completed": [
+          "PROBE_HEALTH"
+        ],
+        "last_activity": "GET / -> HTTP 200",
+        "started_at_utc": "2026-12-29T04:17:57.819211Z",
+        "ended_at_utc": "2026-12-29T04:17:58.222293Z",
+        "updated_at_utc": "2026-12-29T04:17:58.222293Z",
+        "duration_ms": 403,
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "error": null,
+        "metrics": {
+          "dispatches_made": 1,
+          "http_status": 200
+        },
+        "tool_details": {
+          "probes": [
+            {
+              "stage": "PROBE_HEALTH",
+              "method": "GET",
+              "path": "/",
+              "http_status": 200
+            }
+          ]
+        },
+        "evidence_ids": [
+          "EV-INTENT-ef11a23be688",
+          "EV-RESULT-87bea5038283"
+        ],
+        "finding_ids": []
+      },
+      {
+        "tool_call_id": "CALL-559a8d890d0e",
+        "tool_name": "PassiveSurfaceAnalyzer",
+        "tool_category": "scanner",
+        "attempt": 1,
+        "previous_tool_call_id": null,
+        "agent_id": "autonomous-runner",
+        "step_id": "STEP-41646f38-002",
+        "parent_step_id": "STEP-41646f38-002",
+        "action_id": "ACTION-SCAN-001",
+        "target": "lab-juice-shop",
+        "config": {
+          "inventory_items": 19
+        },
+        "stage": "COMPLETED",
+        "stages_completed": [
+          "ANALYZE_INVENTORY"
+        ],
+        "last_activity": "Passive scan extracted 7 fact(s)",
+        "started_at_utc": "2026-12-29T04:17:58.259325Z",
+        "ended_at_utc": "2026-12-29T04:17:58.268481Z",
+        "updated_at_utc": "2026-12-29T04:17:58.268481Z",
+        "duration_ms": 8,
+        "state": "COMPLETED",
+        "is_planned": true,
+        "is_executed": true,
+        "error": null,
+        "metrics": {
+          "inventory_items_analyzed": 19,
+          "candidate_facts_count": 7,
+          "dispatches_made": 0
+        },
+        "tool_details": {
+          "candidate_facts_count": 7,
+          "inventory_items_analyzed": 19
+        },
+        "evidence_ids": [
+          "EV-PASSIVE_SCAN_RESULT-1f00d960d9e8"
+        ],
+        "finding_ids": []
+      },
+      {
+        "tool_call_id": "CALL-589b5307c323",
+        "tool_name": "SafeReflectionVerificationExecutor",
+        "tool_category": "verifier",
+        "attempt": 1,
+        "previous_tool_call_id": null,
+        "agent_id": "autonomous-runner",
+        "step_id": "STEP-41646f38-003",
+        "parent_step_id": "STEP-41646f38-003",
+        "action_id": "ACTION-WEB-002",
+        "target": "lab-juice-shop",
+        "config": {
+          "action_id": "ACTION-WEB-002",
+          "target_id": "lab-juice-shop",
+          "resource_ref": "/rest/user/login",
+          "parameter_name": "email",
+          "hypothesis_id": "HYPO-XSS-b64f10"
+        },
+        "stage": "FAILED",
+        "stages_completed": [
+          "POST_FORM_REFRESH"
+        ],
+        "last_activity": "SafeReflectionVerificationExecutor: INCONCLUSIVE",
+        "started_at_utc": "2026-12-29T04:17:58.309577Z",
+        "ended_at_utc": "2026-12-29T04:17:58.354449Z",
+        "updated_at_utc": "2026-12-29T04:17:58.354449Z",
+        "duration_ms": 43,
+        "state": "FAILED",
+        "is_planned": true,
+        "is_executed": true,
+        "error": "Observed POST form could not be refreshed safely",
+        "metrics": {
+          "dispatches_made": 1,
+          "http_status": 500,
+          "findings_count": 1
+        },
+        "tool_details": {
+          "classification": "INCONCLUSIVE",
+          "reason": "Observed POST form could not be refreshed safely",
+          "resource_ref": "/rest/user/login",
+          "parameter_name": "email",
+          "probes": [
+            {
+              "stage": "POST_FORM_REFRESH",
+              "method": "GET",
+              "path": "/rest/user/login",
+              "http_status": 500,
+              "outcome": "FAILURE",
+              "intent_evidence_id": "EV-INTENT-69f8890855c2",
+              "result_evidence_id": "EV-RESULT-dacbb467d6be"
+            }
+          ]
+        },
+        "evidence_ids": [
+          "EV-INTENT-69f8890855c2",
+          "EV-RESULT-dacbb467d6be",
+          "EV-ACTION_WEB_002_VERIFICATION-323ac6a62c19"
+        ],
+        "finding_ids": [
+          "FIND-XSS-7a7990e1"
+        ]
+      },
+      {
+        "tool_call_id": "CALL-ec1f0beb4035",
+        "tool_name": "SafeReflectionVerificationExecutor",
+        "tool_category": "verifier",
+        "attempt": 1,
+        "previous_tool_call_id": null,
+        "agent_id": "autonomous-runner",
+        "step_id": "STEP-41646f38-004",
+        "parent_step_id": "STEP-41646f38-004",
+        "action_id": "ACTION-WEB-002",
+        "target": "lab-juice-shop",
+        "config": {
+          "action_id": "ACTION-WEB-002",
+          "target_id": "lab-juice-shop",
+          "resource_ref": "/api/Users",
+          "parameter_name": "email",
+          "hypothesis_id": "HYPO-XSS-73b48a"
+        },
+        "stage": "FAILED",
+        "stages_completed": [
+          "POST_FORM_REFRESH"
+        ],
+        "last_activity": "SafeReflectionVerificationExecutor: INCONCLUSIVE",
+        "started_at_utc": "2026-12-29T04:17:58.442864Z",
+        "ended_at_utc": "2026-12-29T04:17:58.838958Z",
+        "updated_at_utc": "2026-12-29T04:17:58.838958Z",
+        "duration_ms": 394,
+        "state": "FAILED",
+        "is_planned": true,
+        "is_executed": true,
+        "error": "Observed POST form could not be refreshed safely",
+        "metrics": {
+          "dispatches_made": 1,
+          "http_status": 401,
+          "findings_count": 1
+        },
+        "tool_details": {
+          "classification": "INCONCLUSIVE",
+          "reason": "Observed POST form could not be refreshed safely",
+          "resource_ref": "/api/Users",
+          "parameter_name": "email",
+          "probes": [
+            {
+              "stage": "POST_FORM_REFRESH",
+              "method": "GET",
+              "path": "/api/Users",
+              "http_status": 401,
+              "outcome": "FAILURE",
+              "intent_evidence_id": "EV-INTENT-d10e7396183f",
+              "result_evidence_id": "EV-RESULT-18672f877f8f"
+            }
+          ]
+        },
+        "evidence_ids": [
+          "EV-INTENT-d10e7396183f",
+          "EV-RESULT-18672f877f8f",
+          "EV-ACTION_WEB_002_VERIFICATION-ea2f4a178c9e"
+        ],
+        "finding_ids": [
+          "FIND-XSS-84e23479"
+        ]
+      },
+      {
+        "tool_call_id": "CALL-f06115d14e62",
+        "tool_name": "SafeReflectionVerificationExecutor",
+        "tool_category": "verifier",
+        "attempt": 1,
+        "previous_tool_call_id": null,
+        "agent_id": "autonomous-runner",
+        "step_id": "STEP-41646f38-005",
+        "parent_step_id": "STEP-41646f38-005",
+        "action_id": "ACTION-WEB-002",
+        "target": "lab-juice-shop",
+        "config": {
+          "action_id": "ACTION-WEB-002",
+          "target_id": "lab-juice-shop",
+          "resource_ref": "/api/Feedbacks",
+          "parameter_name": "comment",
+          "hypothesis_id": "HYPO-XSS-b7921f"
+        },
+        "stage": "FAILED",
+        "stages_completed": [
+          "POST_FORM_REFRESH"
+        ],
+        "last_activity": "SafeReflectionVerificationExecutor: INCONCLUSIVE",
+        "started_at_utc": "2026-12-29T04:17:58.897392Z",
+        "ended_at_utc": "2026-12-29T04:17:59.009829Z",
+        "updated_at_utc": "2026-12-29T04:17:59.009829Z",
+        "duration_ms": 111,
+        "state": "FAILED",
+        "is_planned": true,
+        "is_executed": true,
+        "error": "Observed POST form changed before verification",
+        "metrics": {
+          "dispatches_made": 1,
+          "http_status": 200,
+          "findings_count": 1
+        },
+        "tool_details": {
+          "classification": "INCONCLUSIVE",
+          "reason": "Observed POST form changed before verification",
+          "resource_ref": "/api/Feedbacks",
+          "parameter_name": "comment",
+          "probes": [
+            {
+              "stage": "POST_FORM_REFRESH",
+              "method": "GET",
+              "path": "/api/Feedbacks",
+              "http_status": 200,
+              "outcome": "SUCCESS",
+              "intent_evidence_id": "EV-INTENT-40bb6068894d",
+              "result_evidence_id": "EV-RESULT-f9eb9ac2cd01"
+            }
+          ]
+        },
+        "evidence_ids": [
+          "EV-INTENT-40bb6068894d",
+          "EV-RESULT-f9eb9ac2cd01",
+          "EV-ACTION_WEB_002_VERIFICATION-113e42ed7f36"
+        ],
+        "finding_ids": [
+          "FIND-XSS-30372cae"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "EDGE-DEL-autonomous-runner-llm-planner",
+        "source": "autonomous-runner",
+        "target": "llm-planner",
+        "kind": "delegate",
+        "label": "orchestrates",
+        "state": "NOT_RUN",
+        "active": false,
+        "step_id": null,
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-DEP-STEP-41646f38-001-STEP-41646f38-002",
+        "source": "STEP-41646f38-001",
+        "target": "STEP-41646f38-002",
+        "kind": "depends_on",
+        "label": "next",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-41646f38-002",
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-DEP-STEP-41646f38-002-STEP-41646f38-003",
+        "source": "STEP-41646f38-002",
+        "target": "STEP-41646f38-003",
+        "kind": "depends_on",
+        "label": "next",
+        "state": "FAILED",
+        "active": false,
+        "step_id": "STEP-41646f38-003",
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-DEP-STEP-41646f38-003-STEP-41646f38-004",
+        "source": "STEP-41646f38-003",
+        "target": "STEP-41646f38-004",
+        "kind": "depends_on",
+        "label": "next",
+        "state": "FAILED",
+        "active": false,
+        "step_id": "STEP-41646f38-004",
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-DEP-STEP-41646f38-004-STEP-41646f38-005",
+        "source": "STEP-41646f38-004",
+        "target": "STEP-41646f38-005",
+        "kind": "depends_on",
+        "label": "next",
+        "state": "FAILED",
+        "active": false,
+        "step_id": "STEP-41646f38-005",
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-DEP-STEP-41646f38-005-STEP-41646f38-006",
+        "source": "STEP-41646f38-005",
+        "target": "STEP-41646f38-006",
+        "kind": "depends_on",
+        "label": "next",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-41646f38-006",
+        "tool_call_id": null
+      },
+      {
+        "edge_id": "EDGE-TOOL-autonomous-runner-CALL-c1288d549eca",
+        "source": "autonomous-runner",
+        "target": "CALL-c1288d549eca",
+        "kind": "invoke_tool",
+        "label": "HealthProbe",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-41646f38-001",
+        "tool_call_id": "CALL-c1288d549eca"
+      },
+      {
+        "edge_id": "EDGE-STEP-TOOL-STEP-41646f38-001-CALL-c1288d549eca",
+        "source": "STEP-41646f38-001",
+        "target": "CALL-c1288d549eca",
+        "kind": "invoke_tool",
+        "label": "attempt 1",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-41646f38-001",
+        "tool_call_id": "CALL-c1288d549eca"
+      },
+      {
+        "edge_id": "EDGE-TOOL-autonomous-runner-CALL-559a8d890d0e",
+        "source": "autonomous-runner",
+        "target": "CALL-559a8d890d0e",
+        "kind": "invoke_tool",
+        "label": "PassiveSurfaceAnalyzer",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-41646f38-002",
+        "tool_call_id": "CALL-559a8d890d0e"
+      },
+      {
+        "edge_id": "EDGE-STEP-TOOL-STEP-41646f38-002-CALL-559a8d890d0e",
+        "source": "STEP-41646f38-002",
+        "target": "CALL-559a8d890d0e",
+        "kind": "invoke_tool",
+        "label": "attempt 1",
+        "state": "COMPLETED",
+        "active": false,
+        "step_id": "STEP-41646f38-002",
+        "tool_call_id": "CALL-559a8d890d0e"
+      },
+      {
+        "edge_id": "EDGE-TOOL-autonomous-runner-CALL-589b5307c323",
+        "source": "autonomous-runner",
+        "target": "CALL-589b5307c323",
+        "kind": "invoke_tool",
+        "label": "SafeReflectionVerificationExecutor",
+        "state": "FAILED",
+        "active": false,
+        "step_id": "STEP-41646f38-003",
+        "tool_call_id": "CALL-589b5307c323"
+      },
+      {
+        "edge_id": "EDGE-STEP-TOOL-STEP-41646f38-003-CALL-589b5307c323",
+        "source": "STEP-41646f38-003",
+        "target": "CALL-589b5307c323",
+        "kind": "invoke_tool",
+        "label": "attempt 1",
+        "state": "FAILED",
+        "active": false,
+        "step_id": "STEP-41646f38-003",
+        "tool_call_id": "CALL-589b5307c323"
+      },
+      {
+        "edge_id": "EDGE-TOOL-autonomous-runner-CALL-ec1f0beb4035",
+        "source": "autonomous-runner",
+        "target": "CALL-ec1f0beb4035",
+        "kind": "invoke_tool",
+        "label": "SafeReflectionVerificationExecutor",
+        "state": "FAILED",
+        "active": false,
+        "step_id": "STEP-41646f38-004",
+        "tool_call_id": "CALL-ec1f0beb4035"
+      },
+      {
+        "edge_id": "EDGE-STEP-TOOL-STEP-41646f38-004-CALL-ec1f0beb4035",
+        "source": "STEP-41646f38-004",
+        "target": "CALL-ec1f0beb4035",
+        "kind": "invoke_tool",
+        "label": "attempt 1",
+        "state": "FAILED",
+        "active": false,
+        "step_id": "STEP-41646f38-004",
+        "tool_call_id": "CALL-ec1f0beb4035"
+      },
+      {
+        "edge_id": "EDGE-TOOL-autonomous-runner-CALL-f06115d14e62",
+        "source": "autonomous-runner",
+        "target": "CALL-f06115d14e62",
+        "kind": "invoke_tool",
+        "label": "SafeReflectionVerificationExecutor",
+        "state": "FAILED",
+        "active": false,
+        "step_id": "STEP-41646f38-005",
+        "tool_call_id": "CALL-f06115d14e62"
+      },
+      {
+        "edge_id": "EDGE-STEP-TOOL-STEP-41646f38-005-CALL-f06115d14e62",
+        "source": "STEP-41646f38-005",
+        "target": "CALL-f06115d14e62",
+        "kind": "invoke_tool",
+        "label": "attempt 1",
+        "state": "FAILED",
+        "active": false,
+        "step_id": "STEP-41646f38-005",
+        "tool_call_id": "CALL-f06115d14e62"
+      }
+    ],
+    "planned_scope": {
+      "execution_scope": "cold_start",
+      "mode": "autonomous",
+      "planner": "rule",
+      "control_mode": "AUTONOMOUS",
+      "target_id": "lab-juice-shop",
+      "seed_path": "/",
+      "external_scanners": [],
+      "authenticated_workflow": false,
+      "active_verification": true
+    },
+    "summary": {
+      "agents_total": 2,
+      "agents_active": 0,
+      "steps_total": 6,
+      "steps_completed": 3,
+      "tool_calls_total": 5,
+      "tool_calls_running": 0,
+      "tool_calls_completed": 2,
+      "tool_calls_failed": 3,
+      "findings_count": 3,
+      "evidence_count": 12
+    }
+  },
+  "state": "COMPLETED"
+}
